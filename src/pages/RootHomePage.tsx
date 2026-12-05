@@ -17,6 +17,7 @@ import { ROOT_REGIONAL_FAQS } from '../data/business-profile';
 import type { LocationEntity } from '../data/entities';
 import { GUIDE_ARTICLES_DATA } from '../data/guides-data';
 import { LOCATIONS_DATA } from '../data/locations-data';
+import { NEIGHBORHOODS_DATA } from '../data/neighborhoods-data';
 import { withSiteBasePath } from '../data/page-registry';
 import {
   getAvailableServicesForLocation,
@@ -394,6 +395,26 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="discovery-panel" style={{ marginTop: '2rem' }}>
+            <h3 className="discovery-panel-title" style={{ marginBottom: '0.5rem' }}>
+              Explore All 12 Dedicated North Alabama Neighborhood Cleaning Pages
+            </h3>
+            <p className="discovery-panel-desc" style={{ marginBottom: '1rem' }}>
+              Select your specific community for tailored home-architecture care notes, local ZIP
+              dispatch schedules, and neighborhood FAQs.
+            </p>
+            <div className="discovery-chip-grid">
+              {NEIGHBORHOODS_DATA.map((nh) => (
+                <a key={nh.slug} href={nh.urlPath} className="discovery-location-chip">
+                  <MapPinIcon size={12} className="text-coral" />
+                  <span>
+                    {nh.name} ({nh.zipCodes.join('/')})
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>

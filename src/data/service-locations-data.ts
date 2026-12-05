@@ -407,9 +407,9 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
       },
     ],
     seo: {
-      title: 'Move-Out Cleaning in Huntsville, AL | Mojo Cleaning',
+      title: 'Move-Out Cleaning in Huntsville, AL (56-Point) | Mojo',
       metaDescription:
-        'Book inspection-ready 56-point move-out cleaning in Huntsville, AL. Inside oven, fridge, cabinets, closets & baseboards with itemized receipts and guarantee.',
+        'Inspection-ready 56-point move-out cleaning in Huntsville, AL. Inside oven, fridge, cabinets, closets & baseboards with itemized receipts & guarantee.',
       canonicalPath: '/huntsville-al/services/move-out-cleaning/',
       primaryIntent: 'Hire an inspection-ready move-out cleaning service in Huntsville, AL',
       primaryQuery: 'move-out cleaning huntsville al',
@@ -428,9 +428,9 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
     urlPath: '/huntsville-al/services/post-construction-cleaning/',
     isAvailable: true,
     publicationStatus: 'published',
-    headline: 'Post-Construction Cleaning in Huntsville, Alabama',
+    headline: 'Post-Construction & Renovation Cleaning in Huntsville, AL',
     subheadline:
-      'Specialized HEPA drywall dust extraction and fixture detailing after kitchen/bath remodels and custom home builds in Huntsville.',
+      'Specialized HEPA drywall dust extraction and fixture detailing after kitchen/bath remodels, post-renovation work, and custom builds in Huntsville.',
     introParagraphs: [
       'From historic home additions and kitchen remodels in Blossomwood, Five Points, and Twickenham to newly built residences in Northeast and South Huntsville, construction projects leave behind ultra-fine drywall dust that settles on every horizontal and vertical surface.',
       'Mojo Cleaning’s Post-Construction Cleaning service in Huntsville, AL uses a multi-pass HEPA dry-capture and damp microfiber protocol to remove sheetrock dust from inside new cabinetry, drawers, closet shelves, light fixtures, window sills, baseboards, and hardwood or LVP floors.',
@@ -508,9 +508,9 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
       },
     ],
     seo: {
-      title: 'Post-Construction Cleaning in Huntsville, AL | Mojo Cleaning',
+      title: 'Post-Construction & Renovation Cleaning Huntsville | Mojo',
       metaDescription:
-        'Specialized post-construction & renovation cleaning in Huntsville, AL. Multi-pass HEPA drywall dust removal, cabinet interiors, and scratch-safe floor care.',
+        'Post-construction & post-renovation cleaning in Huntsville, AL (35801–35811). Multi-pass HEPA drywall dust removal, cabinets & scratch-safe floor care.',
       canonicalPath: '/huntsville-al/services/post-construction-cleaning/',
       primaryIntent: 'Hire a post-construction or post-remodel cleaning company in Huntsville, AL',
       primaryQuery: 'post-construction cleaning huntsville al',
@@ -1021,9 +1021,9 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
       },
     ],
     seo: {
-      title: 'Post-Construction Cleaning in Madison, AL | Mojo Cleaning',
+      title: 'Post-Construction Cleaning Madison, AL | Mojo Cleaning',
       metaDescription:
-        'Professional post-construction & renovation cleaning in Madison, AL (35756, 35757, 35758). Fine HEPA drywall dust extraction, cabinet interiors & floor care.',
+        'Post-construction & new-build cleaning in Madison, AL (35756–35758): Clift Farm, Town Madison & County Line Rd. HEPA drywall dust removal & guarantee.',
       canonicalPath: '/madison-al/services/post-construction-cleaning/',
       primaryIntent: 'Book post-construction or after-remodel house cleaning in Madison, AL',
       primaryQuery: 'post-construction cleaning madison al',

@@ -298,6 +298,7 @@ export function evaluatePageOpportunityScore(params: {
   const intentDistinctness =
     params.pageType === 'location_home' ||
     params.pageType === 'location_service_detail' ||
+    params.pageType === 'neighborhood_detail' ||
     params.pageType === 'guide_article'
       ? 20
       : 18;
@@ -421,7 +422,8 @@ export function evaluatePageIndexability(page: {
     page.pageType === 'location_reviews' ||
     page.pageType === 'location_faqs' ||
     page.pageType === 'location_contact' ||
-    page.pageType === 'location_quote'
+    page.pageType === 'location_quote' ||
+    page.pageType === 'neighborhood_detail'
   ) {
     sitemapFile = 'sitemap-locations.xml';
   }

@@ -202,6 +202,44 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({ location }) => {
         </div>
       </section>
 
+      {/* 1B. Local City Context & Dispatch Guide (Differentiates Each City FAQ Hub) */}
+      <section className="editorial-section bg-warm-cream" aria-labelledby="faq-local-context-heading">
+        <div className="container">
+          <div className="editorial-split-layout">
+            <div>
+              <div className="section-eyebrow">
+                <MojoSparkle className="text-coral" size={14} />
+                <span>{location.name} Local Home-Care Context</span>
+              </div>
+              <h2 id="faq-local-context-heading" className="section-title">
+                How our service works across {location.fullStateName}.
+              </h2>
+              {location.localIntroduction.map((para, idx) => (
+                <p key={idx} className="editorial-body-text">
+                  {para}
+                </p>
+              ))}
+              <p className="editorial-body-text">{location.localHousingContext}</p>
+              <p className="editorial-body-text">{location.commuteAndLifestyleContext}</p>
+            </div>
+            <aside className="verified-facts-card" aria-label={`${location.name} neighborhood summary`}>
+              <h3 className="verified-facts-title">{location.city} Neighborhoods &amp; Priorities</h3>
+              <ul className="compact-check-list">
+                {location.neighborhoods.map((hood) => (
+                  <li key={hood}>
+                    <CheckCircleIcon size={14} className="text-coral" />
+                    <span>{hood}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="editorial-body-text" style={{ marginTop: '0.85rem' }}>
+                {location.serviceAvailabilityNote}
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       {/* 2. Filterable FAQ Directory */}
       <section className="editorial-section" aria-labelledby="faq-directory-heading">
         <div className="container">

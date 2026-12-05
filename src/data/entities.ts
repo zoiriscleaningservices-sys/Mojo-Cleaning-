@@ -257,6 +257,7 @@ export type PageType =
   | 'location_faqs'
   | 'location_contact'
   | 'location_quote'
+  | 'neighborhood_detail'
   | 'locations_directory'
   | 'guides_hub'
   | 'guide_article'
@@ -391,6 +392,7 @@ export interface PageEntity {
   locationId?: LocationId;
   serviceId?: ServiceId;
   serviceLocationId?: string;
+  neighborhoodSlug?: string;
   guideSlug?: string;
   legalSlug?: 'privacy-policy' | 'terms';
   jsonLd: Record<string, unknown>[];

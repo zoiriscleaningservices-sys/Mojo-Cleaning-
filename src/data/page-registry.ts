@@ -12,6 +12,7 @@ import {
 import type { BreadcrumbItem, FaqEntity, LocationEntity, PageEntity } from './entities';
 import { GUIDE_ARTICLES_DATA } from './guides-data';
 import { DEFAULT_LOCATION_ID, LOCATIONS_BY_ID, LOCATIONS_DATA } from './locations-data';
+import { NEIGHBORHOODS_DATA } from './neighborhoods-data';
 import {
   evaluatePageIndexability,
   evaluatePageOpportunityScore,
@@ -724,6 +725,62 @@ function createAllPages(): PageEntity[] {
         ],
       });
     }
+  }
+
+  // 4.5. Dedicated Hyper-Local Neighborhood Pages (5 verified high-demand North Alabama neighborhoods)
+  for (const nh of NEIGHBORHOODS_DATA) {
+    if (nh.publicationStatus !== 'published') continue;
+    const parentLoc = LOCATIONS_BY_ID[nh.parentLocationId] ?? defaultLoc;
+    const parentHomePath = getLocationHomePath(parentLoc.id);
+    const canonicalUrl = `${SITE_ORIGIN}${nh.urlPath}`;
+    const breadcrumbs: BreadcrumbItem[] = [
+      { label: 'Mojo Cleaning', href: '/' },
+      { label: parentLoc.name, href: parentHomePath },
+      { label: nh.name, href: nh.urlPath },
+    ];
+    const neighborhoodServiceSchema: Record<string, unknown> = {
+      '@type': 'Service',
+      '@id': `${canonicalUrl}#service`,
+      name: nh.h1,
+      serviceType: 'Residential House Cleaning',
+      description: nh.metaDescription,
+      url: canonicalUrl,
+      provider: {
+        '@id': `${SITE_ORIGIN}/#organization`,
+      },
+      areaServed: {
+        '@type': 'Place',
+        name: nh.displayArea,
+      },
+    };
+    const faqSchema = buildFaqSchema(canonicalUrl, nh.faqs);
+    const graph: Record<string, unknown>[] = [
+      buildOrganizationSchema(parentLoc),
+      siteSchema,
+      buildWebPageSchema(canonicalUrl, nh.title, nh.metaDescription),
+      buildBreadcrumbSchema(canonicalUrl, breadcrumbs),
+      neighborhoodServiceSchema,
+    ];
+    if (faqSchema) graph.push(faqSchema);
+
+    pages.push({
+      path: nh.urlPath,
+      pageType: 'neighborhood_detail',
+      locationId: parentLoc.id,
+      neighborhoodSlug: nh.slug,
+      title: nh.title,
+      metaDescription: nh.metaDescription,
+      canonicalUrl,
+      h1: nh.h1,
+      robots: 'index, follow',
+      publicationStatus: nh.publicationStatus,
+      primarySearchIntent: 'location',
+      primaryTargetQuery: nh.primaryQuery,
+      relatedQueryGroup: nh.secondaryQueries,
+      lastModified: nh.lastModified,
+      breadcrumbs,
+      jsonLd: [{ '@context': 'https://schema.org', '@graph': graph }],
+    });
   }
 
   // 5. Informational & Comparison Resource Guides Hub (/guides/)

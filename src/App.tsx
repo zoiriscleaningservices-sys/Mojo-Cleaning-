@@ -23,6 +23,7 @@ import { FaqsPage } from './pages/FaqsPage';
 import { GuideArticlePage, GuidesHubPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
 import { LocationsIndexPage } from './pages/LocationsIndexPage';
+import { NeighborhoodPage } from './pages/NeighborhoodPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RequestQuotePage } from './pages/RequestQuotePage';
 import { ReviewsPage } from './pages/ReviewsPage';
@@ -31,6 +32,7 @@ import { SeoDashboardPage } from './pages/SeoDashboardPage';
 import { ServiceLocationPage } from './pages/ServiceLocationPage';
 import { ServicesIndexPage } from './pages/ServicesIndexPage';
 import type { GuideSlug } from './data/guides-data';
+import { NEIGHBORHOODS_BY_SLUG, type NeighborhoodSlug } from './data/neighborhoods-data';
 import { resolveActiveLocationId } from './utils/location-routing';
 
 interface AppProps {
@@ -328,6 +330,16 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
             selectedServiceId={queryService || selectedServiceId}
           />
         );
+      case 'neighborhood_detail': {
+        const nh = currentPage.neighborhoodSlug
+          ? NEIGHBORHOODS_BY_SLUG[currentPage.neighborhoodSlug as NeighborhoodSlug]
+          : undefined;
+        if (nh) {
+          const parentLoc = LOCATIONS_BY_ID[nh.parentLocationId] || activeLocation;
+          return <NeighborhoodPage neighborhood={nh} parentLocation={parentLoc} />;
+        }
+        return <NotFoundPage activeLocationId={activeLocation.id} />;
+      }
       case 'locations_directory':
         return <LocationsIndexPage />;
       case 'guides_hub':

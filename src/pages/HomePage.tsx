@@ -24,6 +24,7 @@ import { MojoMascotFigure, SectionMascotBanner } from '../components/MojoMascot'
 import { ResidentialServicesSuite } from '../components/ResidentialServicesSuite';
 import { VERIFIED_REVIEWS } from '../data/business-profile';
 import type { LocationEntity, ServiceId } from '../data/entities';
+import { getNeighborhoodsForLocation } from '../data/neighborhoods-data';
 import {
   getLocationAboutPath,
   getLocationChecklistPath,
@@ -63,6 +64,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const faqsHref = getLocationFaqsPath(location.id);
   const contactHref = getLocationContactPath(location.id);
   const quoteHref = getLocationQuotePath(location.id);
+  const featuredNeighborhoods = getNeighborhoodsForLocation(location.id);
 
   return (
     <>
@@ -584,6 +586,30 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {location.localHousingContext}
               </p>
               <p className="editorial-body-text">{location.commuteAndLifestyleContext}</p>
+
+              {featuredNeighborhoods.length > 0 ? (
+                <div style={{ marginTop: '1.25rem' }}>
+                  <h4
+                    style={{
+                      fontSize: '0.95rem',
+                      fontWeight: 700,
+                      marginBottom: '0.65rem',
+                    }}
+                  >
+                    Dedicated {location.city} Neighborhood Cleaning Pages:
+                  </h4>
+                  <div className="discovery-chip-grid">
+                    {featuredNeighborhoods.map((nh) => (
+                      <a key={nh.slug} href={nh.urlPath} className="discovery-location-chip">
+                        <MapPinIcon size={12} className="text-coral" />
+                        <span>
+                          {nh.name} ({nh.zipCodes.join('/')})
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
             </div>
 
             <aside className="verified-facts-card" aria-label={`${location.name} coverage summary`}>

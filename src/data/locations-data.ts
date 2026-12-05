@@ -206,7 +206,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       },
     ],
     seo: {
-      title: 'House Cleaning in Huntsville, AL | Mojo Cleaning',
+      title: 'House Cleaning & Cleaners in Huntsville, AL | Mojo Cleaning',
       metaDescription:
         'Insured house cleaning in Huntsville, AL (35801–35811): Village of Providence, Jones Valley, Monte Sano & Mt. Carmel. 56-point checklist & guarantee.',
       canonicalPath: '/huntsville-al/',

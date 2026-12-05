@@ -144,6 +144,47 @@ export const ChecklistPage: React.FC<ChecklistPageProps> = ({ location }) => {
         </div>
       </section>
 
+      {/* 1B. Local Surface & Architecture Checklist Guidance */}
+      <section
+        className="editorial-section bg-warm-cream"
+        aria-labelledby="checklist-local-notes-heading"
+      >
+        <div className="container">
+          <div className="section-header-split">
+            <div>
+              <div className="section-eyebrow">
+                <MojoSparkle className="text-coral" size={14} />
+                <span>Tailored for {location.name} Residences</span>
+              </div>
+              <h2 id="checklist-local-notes-heading" className="section-title">
+                How we adapt our 56-point checklist for {location.city} homes.
+              </h2>
+            </div>
+            <p className="section-subtitle">{location.localHousingContext}</p>
+          </div>
+
+          <div className="discovery-pillars-grid">
+            {location.homepageContent.valuePropPillars.map((pillar) => (
+              <article key={pillar.title} className="discovery-panel">
+                <div className="section-eyebrow" style={{ marginBottom: '0.5rem' }}>
+                  <CheckCircleIcon size={13} className="text-coral" />
+                  <span>{pillar.metricOrBadge}</span>
+                </div>
+                <h3 className="discovery-panel-title">{pillar.title}</h3>
+                <p className="discovery-panel-desc">{pillar.description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="local-guidance-callout" style={{ marginTop: '1.5rem' }}>
+            <p className="editorial-body-text" style={{ margin: 0 }}>
+              <strong>{location.name} Local Scheduling &amp; Coverage:</strong>{' '}
+              {location.commuteAndLifestyleContext} {location.serviceAvailabilityNote}
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* 2. Complete Interactive 56-Point Room-by-Room Matrix */}
       <section className="editorial-section" aria-labelledby="full-checklist-heading">
         <div className="container">

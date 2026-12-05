@@ -149,6 +149,40 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ location }) => {
         </div>
       </section>
 
+      {/* 2B. Local Quality & Accountability Standards in This City */}
+      <section className="editorial-section bg-warm-cream" aria-labelledby="reviews-local-standards-heading">
+        <div className="container">
+          <div className="editorial-split-layout">
+            <div>
+              <div className="section-eyebrow">
+                <MojoSparkle className="text-coral" size={14} />
+                <span>{location.name} Service Accountability</span>
+              </div>
+              <h2 id="reviews-local-standards-heading" className="section-title">
+                {location.aboutContent.localCommitmentHeading}
+              </h2>
+              {location.aboutContent.localCommitmentParagraphs.map((para, idx) => (
+                <p key={idx} className="editorial-body-text">
+                  {para}
+                </p>
+              ))}
+              <p className="editorial-body-text">{location.localHousingContext}</p>
+            </div>
+            <aside className="verified-facts-card" aria-label={`${location.name} local standards`}>
+              <h3 className="verified-facts-title">Why {location.city} Clients Rebook Mojo</h3>
+              <dl className="verified-facts-dl">
+                {location.aboutContent.standardsList.map((std) => (
+                  <div key={std.title}>
+                    <dt>{std.title}</dt>
+                    <dd>{std.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       {/* 3. 48-Hour Happiness Guarantee Section */}
       <GuaranteeSection />
 

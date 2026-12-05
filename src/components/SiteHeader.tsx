@@ -100,9 +100,9 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ currentPath, activeLocat
         <div className="container header-inner">
           <div className="header-brand-cluster">
             <a
-              href={nav.homeHref}
+              href="/"
               className="brand-logo-link"
-              aria-label={`Mojo Cleaning ${nav.locationName} — Return to ${nav.locationCity} homepage`}
+              aria-label="Mojo Cleaning — North Alabama Residential Cleaning Homepage"
             >
               <picture>
                 <source srcSet={withSiteBasePath('/images/mojo-logo.webp')} type="image/webp" />
@@ -116,10 +116,14 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ currentPath, activeLocat
                 />
               </picture>
             </a>
-            <span className="header-location-pill" aria-label={`Active location: ${nav.locationName}`}>
+            <a
+              href={nav.homeHref}
+              className="header-location-pill"
+              aria-label={`Active location: ${nav.locationName} — view local hub`}
+            >
               <MapPinIcon size={12} className="text-coral" />
-              <span>{nav.locationName}</span>
-            </span>
+              <span>{currentPath === '/' ? 'North Alabama' : nav.locationName}</span>
+            </a>
           </div>
 
           <nav className="desktop-nav" aria-label={`${nav.locationName} Primary Navigation`}>

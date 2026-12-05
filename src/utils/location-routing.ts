@@ -120,14 +120,10 @@ export function getLocationContactPath(locationId: LocationId): string {
 
 export function getLocationQuotePath(
   locationId: LocationId,
-  preselectedServiceId?: ServiceId
+  _preselectedServiceId?: ServiceId
 ): string {
   const loc = getLocationEntity(locationId);
-  const base = `/${loc.slug}/request-a-quote/`;
-  if (preselectedServiceId && loc.availableServiceIds.includes(preselectedServiceId)) {
-    return `${base}?service=${preselectedServiceId}`;
-  }
-  return base;
+  return `/${loc.slug}/request-a-quote/`;
 }
 
 export function buildLocationNavigation(locationId: LocationId): NavigationConfiguration {

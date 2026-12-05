@@ -1,10 +1,12 @@
 import React from 'react';
 import { BUSINESS_INFO } from '../config/business';
 import type { LocationId } from '../data/entities';
+import { LOCATIONS_DATA } from '../data/locations-data';
 import { withSiteBasePath } from '../data/page-registry';
 import {
   buildLocationNavigation,
   getLocationEntity,
+  getLocationHomePath,
 } from '../utils/location-routing';
 import {
   ArrowRightIcon,
@@ -33,9 +35,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ activeLocationId }) => {
           {/* Section A: Brand */}
           <div className="footer-col-brand">
             <a
-              href={nav.homeHref}
+              href="/"
               className="footer-logo-plaque"
-              aria-label={`Mojo Cleaning ${activeLocation.name} — Return to ${activeLocation.city} homepage`}
+              aria-label="Mojo Cleaning — Return to North Alabama Homepage"
             >
               <picture>
                 <source srcSet={withSiteBasePath('/images/mojo-logo.webp')} type="image/webp" />
@@ -99,6 +101,11 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ activeLocationId }) => {
               <li>
                 <a href={nav.faqsHref} className="footer-link">
                   FAQs
+                </a>
+              </li>
+              <li>
+                <a href="/guides/" className="footer-link">
+                  Cleaning Guides
                 </a>
               </li>
               <li>
@@ -168,18 +175,27 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ activeLocationId }) => {
           </div>
         </div>
 
-        {/* Section F: Global Location Directory Link */}
+        {/* Section F: Global Location Directory & Direct City Hub Links */}
         <div
           className="footer-location-directory-bar"
           role="region"
-          aria-label="Global Location Directory Navigation"
+          aria-label="North Alabama Service Areas Navigation"
         >
-          <div className="footer-location-directory-info">
+          <div className="footer-location-directory-info" style={{ flexWrap: 'wrap', gap: '0.5rem 0.85rem' }}>
             <MapPinIcon size={16} className="text-coral" />
             <span>
-              You are browsing the dedicated <strong>{activeLocation.fullStateName}</strong>{' '}
-              experience. Looking for another North Alabama community?
+              <strong>North Alabama Service Areas:</strong>
             </span>
+            {LOCATIONS_DATA.map((loc) => (
+              <a
+                key={loc.id}
+                href={getLocationHomePath(loc.id)}
+                className="footer-legal-link"
+                style={{ fontWeight: loc.id === activeLocation.id ? 700 : 500 }}
+              >
+                {loc.name}
+              </a>
+            ))}
           </div>
           <a href={nav.allLocationsHref} className="footer-see-all-locations-link">
             <span>See All Locations</span>

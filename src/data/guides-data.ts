@@ -66,7 +66,7 @@ export const GUIDE_ARTICLES_DATA: GuideArticleEntity[] = [
     id: 'guide_pricing_factors',
     slug: 'house-cleaning-pricing-guide-huntsville-al',
     urlPath: '/guides/house-cleaning-pricing-guide-huntsville-al/',
-    title: 'How House Cleaning Pricing Works in Huntsville, AL | Mojo Cleaning Guide',
+    title: 'House Cleaning Pricing Guide: Huntsville, AL | Mojo Cleaning',
     metaDescription:
       'Understand the verified factors that determine residential house cleaning estimates in Huntsville, Madison, Hampton Cove, Owens Cross Roads & Athens, AL.',
     h1: 'How Residential House Cleaning Pricing & Estimates Work in Huntsville & North Alabama',
@@ -194,7 +194,7 @@ export const GUIDE_ARTICLES_DATA: GuideArticleEntity[] = [
     id: 'guide_deep_vs_recurring',
     slug: 'deep-cleaning-vs-recurring-cleaning',
     urlPath: '/guides/deep-cleaning-vs-recurring-cleaning/',
-    title: 'Deep Cleaning vs. Recurring Cleaning: 47-Point vs. 37-Point Scope | Mojo Cleaning',
+    title: 'Deep vs. Recurring Cleaning: 47 vs. 37 Points | Mojo Cleaning',
     metaDescription:
       'Compare Mojo Cleaning’s 47-point Deep House Cleaning against our 37-point Recurring Residential Cleaning to choose the right service for your home.',
     h1: 'Deep House Cleaning vs. Recurring Cleaning: Room-by-Room Scope Comparison',
@@ -309,7 +309,7 @@ export const GUIDE_ARTICLES_DATA: GuideArticleEntity[] = [
     id: 'guide_move_out_inspection',
     slug: 'move-out-cleaning-inspection-guide',
     urlPath: '/guides/move-out-cleaning-inspection-guide/',
-    title: 'Move-In & Move-Out Cleaning Guide: 56-Point Inspection Prep | Mojo Cleaning',
+    title: 'Move-In & Move-Out Cleaning Guide (56-Point) | Mojo Cleaning',
     metaDescription:
       'Prepare for your final landlord walkthrough, lease turnover, or real estate closing in Huntsville & Madison, AL with our 56-point empty-home cleaning guide.',
     h1: 'Move-In & Move-Out Cleaning Guide: Passing Your Final Walkthrough in North Alabama',
@@ -384,7 +384,7 @@ export const GUIDE_ARTICLES_DATA: GuideArticleEntity[] = [
     id: 'guide_post_construction',
     slug: 'post-construction-dust-removal-guide',
     urlPath: '/guides/post-construction-dust-removal-guide/',
-    title: 'Post-Construction Cleaning Guide: Drywall Dust Removal | Mojo Cleaning',
+    title: 'Post-Construction Dust Removal Guide | Mojo Cleaning',
     metaDescription:
       'Learn how Mojo Cleaning removes fine drywall dust, cabinet sawdust, and window stickers after new home construction or remodeling in North Alabama.',
     h1: 'Post-Construction & Renovation Cleaning Guide: Moving In After the Builders Leave',
@@ -452,7 +452,7 @@ export const GUIDE_ARTICLES_DATA: GuideArticleEntity[] = [
     id: 'guide_evaluate_company',
     slug: 'how-to-choose-insured-house-cleaning-service',
     urlPath: '/guides/how-to-choose-insured-house-cleaning-service/',
-    title: 'How to Choose an Insured House Cleaning Company in North Alabama | Mojo Cleaning',
+    title: 'How to Choose Insured House Cleaners in AL | Mojo Cleaning',
     metaDescription:
       'Learn the 6 verification standards every Huntsville & Madison homeowner should check before hiring a residential house cleaning service.',
     h1: 'How to Evaluate an Insured & Bonded House Cleaning Company in North Alabama',

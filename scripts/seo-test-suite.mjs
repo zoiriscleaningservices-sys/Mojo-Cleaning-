@@ -74,8 +74,18 @@ function runSeoTestSuite() {
     }
   }
 
-  // Discover all compiled route index.html files in dist/
-  const allCompiledRoutes = collectHtmlFiles(distDir);
+  // Discover all compiled route index.html files in dist/ (separating app routes from static legacy redirect stubs)
+  const allDiscoveredHtml = collectHtmlFiles(distDir);
+  const redirectStubRoutes = [];
+  const allCompiledRoutes = [];
+  for (const item of allDiscoveredHtml) {
+    const rawHtml = fs.readFileSync(item.filePath, 'utf-8');
+    if (rawHtml.includes('<meta name="mojo-redirect-stub"')) {
+      redirectStubRoutes.push({ ...item, rawHtml });
+    } else {
+      allCompiledRoutes.push(item);
+    }
+  }
   const routeMap = new Map(allCompiledRoutes.map((r) => [r.routePath, r.filePath]));
 
   // Expected counts: 75 indexable pages + 1 /seo-dashboard/ (noindex) + 1 /404/ (noindex) = 77 route directories
@@ -83,7 +93,20 @@ function runSeoTestSuite() {
     '1. URL & Routing',
     'Compiled HTML route count',
     allCompiledRoutes.length === 77,
-    `Found ${allCompiledRoutes.length} pre-rendered route index.html files in dist/ (expected 77: 75 indexable + /seo-dashboard/ + /404/).`
+    `Found ${allCompiledRoutes.length} pre-rendered route index.html files in dist/ (expected 77: 75 indexable + /seo-dashboard/ + /404/) + ${redirectStubRoutes.length} static GitHub Pages redirect stubs.`
+  );
+
+  // Verify the 3 critical GSC legacy 404 paths have static GitHub Pages redirect stubs
+  const requiredLegacyStubs = ['/Contact_us/', '/terms-and-conditions/', '/cleaning-checklist/'];
+  const stubPathSet = new Set(redirectStubRoutes.map((s) => s.routePath));
+  const missingLegacyStubs = requiredLegacyStubs.filter((p) => !stubPathSet.has(p));
+  recordTest(
+    '1. URL & Routing',
+    'Static GitHub Pages redirect stubs exist for GSC legacy 404 URLs (/Contact_us/, /terms-and-conditions/, /cleaning-checklist/)',
+    missingLegacyStubs.length === 0,
+    missingLegacyStubs.length === 0
+      ? `All ${requiredLegacyStubs.length} critical GSC 404 legacy URLs have static redirect stubs (${redirectStubRoutes.length} total stubs).`
+      : `Missing static redirect stubs: ${missingLegacyStubs.join(', ')}`
   );
 
   // Check dist/404.html exists at root
@@ -291,6 +314,11 @@ function runSeoTestSuite() {
         continue;
       }
       if (rawHref.startsWith('/')) {
+        if (rawHref.includes('?')) {
+          nonCanonicalInternalLinks.push(
+            `${routePath} contains query-string internal link "${rawHref}"`
+          );
+        }
         const cleanPath = rawHref.split('#')[0].split('?')[0];
         const normalizedTarget = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
         if (legacyRedirectSources.has(cleanPath) || legacyRedirectSources.has(normalizedTarget)) {
@@ -357,21 +385,12 @@ function runSeoTestSuite() {
       : canonicalErrors.join('; ')
   );
 
-  // Check similarity across indexable pages
+  // Check similarity across ALL indexable pages (including / vs /huntsville-al/)
   const indexableParsed = parsedPages.filter((p) => !p.isNoindexRoute);
   let highOverlapPairs = 0;
   let maxSimilarity = 0;
   for (let i = 0; i < indexableParsed.length; i++) {
     for (let j = i + 1; j < indexableParsed.length; j++) {
-      // Skip comparing / and /huntsville-al/ since / is the flagship gateway operating in Huntsville default context
-      if (
-        (indexableParsed[i].routePath === '/' &&
-          indexableParsed[j].routePath === '/huntsville-al/') ||
-        (indexableParsed[i].routePath === '/huntsville-al/' &&
-          indexableParsed[j].routePath === '/')
-      ) {
-        continue;
-      }
       const sim = computeJaccardSimilarity(
         indexableParsed[i].shingles,
         indexableParsed[j].shingles

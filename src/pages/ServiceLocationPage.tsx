@@ -105,7 +105,7 @@ export const ServiceLocationPage: React.FC<ServiceLocationPageProps> = ({
   const homeHref = getLocationHomePath(location.id);
   const servicesHref = getLocationServicesPath(location.id);
   const checklistHref = getLocationChecklistPath(location.id);
-  const quoteHref = `${getLocationQuotePath(location.id)}?service=${service.slug}`;
+  const quoteHref = getLocationQuotePath(location.id);
 
   const breadcrumbs = [
     { label: location.name, href: homeHref },

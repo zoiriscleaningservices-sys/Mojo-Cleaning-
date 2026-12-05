@@ -33,6 +33,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       'Jones Valley & Valley Hill (35802)',
       'South Huntsville & English Village (35803)',
       'Village of Providence & Research Park (35806)',
+      'Mt. Carmel & Flint River Communities (35811)',
     ],
     directoryCardSummary:
       'Residential cleaning services across our flagship Huntsville hub—covering Twickenham, Five Points, Blossomwood, Monte Sano, Jones Valley, South Huntsville, and the Village of Providence.',
@@ -207,7 +208,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
     seo: {
       title: 'House Cleaning in Huntsville, AL | Mojo Cleaning',
       metaDescription:
-        'Explore professional house cleaning in Huntsville, AL, with Mojo Cleaning. Insured residential cleaners offering recurring, deep, and move-in/out cleaning with a 48-hour guarantee.',
+        'Insured house cleaning in Huntsville, AL (35801–35811): Village of Providence, Jones Valley, Monte Sano & Mt. Carmel. 56-point checklist & guarantee.',
       canonicalPath: '/huntsville-al/',
       primaryIntent: 'Hire a reliable local house cleaning service in Huntsville, AL',
       primaryQuery: 'house cleaning huntsville al',
@@ -418,7 +419,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
     seo: {
       title: 'House Cleaning in Madison, AL | Mojo Cleaning',
       metaDescription:
-        'Explore professional house cleaning in Madison, AL (35756, 35757, 35758) with Mojo Cleaning. Insured residential cleaners offering recurring, deep, and move-in/out service.',
+        'Insured house cleaning in Madison, AL (35756–35758): recurring, deep, move-in/out & post-construction cleaning. 56-point checklist & 48-hr guarantee.',
       canonicalPath: '/madison-al/',
       primaryIntent: 'Hire a residential house cleaning service in Madison, AL',
       primaryQuery: 'house cleaning madison al',
@@ -628,7 +629,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
     seo: {
       title: 'House Cleaning in Hampton Cove, AL | Mojo Cleaning',
       metaDescription:
-        'Explore custom residential house cleaning in Hampton Cove & McMullen Cove, AL (35763) with Mojo Cleaning. Recurring care, 47-point deep cleans, and move-in/out service.',
+        'Custom house cleaning in Hampton Cove & McMullen Cove, AL (35763). Recurring care, 47-point deep cleans, move-in/out & post-construction detailing.',
       canonicalPath: '/hampton-cove-al/',
       primaryIntent: 'Book a dependable residential cleaning service in Hampton Cove, AL',
       primaryQuery: 'house cleaning hampton cove al',
@@ -837,7 +838,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
     seo: {
       title: 'House Cleaning in Owens Cross Roads, AL | Mojo Cleaning',
       metaDescription:
-        'Explore residential house cleaning in Owens Cross Roads, AL (35763) with Mojo Cleaning. Recurring home care, deep cleaning, move-in/out & post-construction detailing.',
+        'Insured house cleaning in Owens Cross Roads & Big Cove, AL (35763). Recurring care, deep cleaning, move-in/out & post-construction dust removal.',
       canonicalPath: '/owens-cross-roads-al/',
       primaryIntent: 'Hire a residential cleaning company in Owens Cross Roads, AL',
       primaryQuery: 'house cleaning owens cross roads al',

@@ -26,6 +26,7 @@ import { LocationsIndexPage } from './pages/LocationsIndexPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RequestQuotePage } from './pages/RequestQuotePage';
 import { ReviewsPage } from './pages/ReviewsPage';
+import { RootHomePage } from './pages/RootHomePage';
 import { SeoDashboardPage } from './pages/SeoDashboardPage';
 import { ServiceLocationPage } from './pages/ServiceLocationPage';
 import { ServicesIndexPage } from './pages/ServicesIndexPage';
@@ -283,6 +284,9 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
   const renderMainView = () => {
     switch (currentPage.pageType) {
       case 'location_home':
+        if (currentPage.path === '/') {
+          return <RootHomePage primaryLocation={LOCATIONS_BY_ID['huntsville-al']} />;
+        }
         return (
           <HomePage
             location={activeLocation}

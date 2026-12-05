@@ -4,7 +4,11 @@
  * plus custom 404 and complete legacy 301 redirect mappings.
  */
 
-import { GENERAL_BUSINESS_FAQS, VERIFIED_BUSINESS_PROFILE } from './business-profile';
+import {
+  GENERAL_BUSINESS_FAQS,
+  ROOT_REGIONAL_FAQS,
+  VERIFIED_BUSINESS_PROFILE,
+} from './business-profile';
 import type { BreadcrumbItem, FaqEntity, LocationEntity, PageEntity } from './entities';
 import { GUIDE_ARTICLES_DATA } from './guides-data';
 import { DEFAULT_LOCATION_ID, LOCATIONS_BY_ID, LOCATIONS_DATA } from './locations-data';
@@ -248,23 +252,23 @@ function createAllPages(): PageEntity[] {
   const siteSchema = buildWebSiteSchema();
   const pages: PageEntity[] = [];
 
-  // 1. Root Flagship Gateway (/) — operates in primary Huntsville isolated context
+  // 1. Root Flagship Regional Gateway (/) — distinct North Alabama hub linking directly to all 5 cities
   const defaultLoc = LOCATIONS_BY_ID[DEFAULT_LOCATION_ID];
   {
     const path = '/';
     const canonicalUrl = `${SITE_ORIGIN}/`;
-    const title = 'House Cleaning Service in Huntsville, AL | Mojo Cleaning';
+    const title = 'House Cleaning Service in Huntsville & North AL | Mojo Cleaning';
     const metaDescription =
-      'Discover professional residential house cleaning in Huntsville, AL from Mojo Cleaning. Explore our 56-point room-by-room checklist, 48-hour guarantee, and request a quote.';
-    const h1 = 'Residential House Cleaning in Huntsville, Alabama';
-    const breadcrumbs: BreadcrumbItem[] = [{ label: 'Mojo Cleaning', href: '/huntsville-al/' }];
+      'Insured residential house cleaning in Huntsville, Madison, Hampton Cove, Owens Cross Roads & Athens, AL. 56-point checklist & 48-hour guarantee.';
+    const h1 = 'House Cleaning Service in Huntsville & North Alabama';
+    const breadcrumbs: BreadcrumbItem[] = [{ label: 'Mojo Cleaning', href: '/' }];
     const graph: Record<string, unknown>[] = [
-      buildOrganizationSchema(defaultLoc),
+      buildOrganizationSchema(),
       siteSchema,
       buildWebPageSchema(canonicalUrl, title, metaDescription),
       buildBreadcrumbSchema(canonicalUrl, breadcrumbs),
     ];
-    const faqSchema = buildFaqSchema(canonicalUrl, defaultLoc.faqs);
+    const faqSchema = buildFaqSchema(canonicalUrl, ROOT_REGIONAL_FAQS);
     if (faqSchema) graph.push(faqSchema);
 
     pages.push({
@@ -286,11 +290,14 @@ function createAllPages(): PageEntity[] {
   {
     const path = '/locations/';
     const canonicalUrl = `${SITE_ORIGIN}${path}`;
-    const title = 'Service Areas Directory | North Alabama House Cleaning | Mojo Cleaning';
+    const title = 'North Alabama Cleaning Service Areas | Mojo Cleaning';
     const metaDescription =
-      'Select your community to enter Mojo Cleaning’s dedicated residential cleaning experience for Huntsville, Madison, Hampton Cove, Owens Cross Roads, or Athens, AL.';
+      'Explore Mojo Cleaning’s five verified North Alabama service areas: Huntsville, Madison, Hampton Cove, Owens Cross Roads, and Athens, AL.';
     const h1 = 'North Alabama House Cleaning Service Areas';
-    const breadcrumbs: BreadcrumbItem[] = [{ label: 'All Service Locations', href: '/locations/' }];
+    const breadcrumbs: BreadcrumbItem[] = [
+      { label: 'Mojo Cleaning', href: '/' },
+      { label: 'All Service Locations', href: '/locations/' },
+    ];
     const graph: Record<string, unknown>[] = [
       buildOrganizationSchema(),
       siteSchema,
@@ -418,8 +425,8 @@ function createAllPages(): PageEntity[] {
     // 4b. Location About Page (/{loc}/about/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${aboutPath}`;
-      const title = `About Mojo Cleaning in ${loc.name} | Insured House Cleaners`;
-      const metaDescription = `Learn how Mojo Cleaning LLC serves ${loc.fullStateName} (${loc.zipCodes.join(', ')}) with background-checked house cleaners, a 56-point checklist, and a 48-hour guarantee.`;
+      const title = `About Mojo Cleaning in ${loc.name} | Insured Cleaners`;
+      const metaDescription = `Learn how Mojo Cleaning serves ${loc.name} with background-checked house cleaners, a 56-point room checklist, supplies included & 48-hr guarantee.`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: loc.name, href: homePath },
         { label: `About Mojo Cleaning (${loc.city})`, href: aboutPath },
@@ -453,7 +460,7 @@ function createAllPages(): PageEntity[] {
     {
       const canonicalUrl = `${SITE_ORIGIN}${servicesPath}`;
       const title = `Cleaning Services in ${loc.name} | Mojo Cleaning`;
-      const metaDescription = `Compare all verified Mojo Cleaning residential cleaning services in ${loc.fullStateName}: Recurring Cleaning, 47-Point Deep Cleaning, Move-In/Out & Post-Construction.`;
+      const metaDescription = `Compare all 5 Mojo Cleaning services in ${loc.name}: Recurring, 47-Point Deep Cleaning, Move-In, Move-Out & Post-Construction. Insured & guaranteed.`;
       const h1 = `Cleaning Services in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: loc.name, href: homePath },
@@ -546,8 +553,8 @@ function createAllPages(): PageEntity[] {
     // 4e. Location 56-Point Cleaning Checklist Page (/{loc}/checklist/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${checklistPath}`;
-      const title = `56-Point House Cleaning Checklist in ${loc.name} | Mojo Cleaning`;
-      const metaDescription = `Compare Mojo Cleaning’s room-by-room 56-point residential checklist in ${loc.name}: 37-task Recurring Standard, 47-task Deep Clean & 56-task Move-In/Out reset.`;
+      const title = `56-Point Cleaning Checklist (${loc.name}) | Mojo Cleaning`;
+      const metaDescription = `Compare Mojo Cleaning’s 56-point checklist in ${loc.name}: 37-task Recurring, 47-task Deep Clean & 56-task Move-In/Out reset. Request a free quote.`;
       const h1 = `56-Point House Cleaning Checklist in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: loc.name, href: homePath },
@@ -581,8 +588,8 @@ function createAllPages(): PageEntity[] {
     // 4f. Location Reviews Page (/{loc}/reviews/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${reviewsPath}`;
-      const title = `Client Reviews & 48-Hour Guarantee in ${loc.name} | Mojo Cleaning`;
-      const metaDescription = `Read verified client testimonials and see how Mojo Cleaning backs every residential appointment in ${loc.fullStateName} with our 48-Hour Happiness Guarantee.`;
+      const title = `Mojo Cleaning Reviews in ${loc.name} | 48-Hr Guarantee`;
+      const metaDescription = `Read verified client reviews and see how Mojo Cleaning backs every residential visit in ${loc.name} with our 48-Hour Happiness Guarantee.`;
       const h1 = `Client Reviews & 48-Hour Guarantee in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: loc.name, href: homePath },
@@ -616,8 +623,8 @@ function createAllPages(): PageEntity[] {
     // 4g. Location FAQs Page (/{loc}/faqs/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${faqsPath}`;
-      const title = `House Cleaning FAQs in ${loc.name} | Pricing & Service Guide | Mojo Cleaning`;
-      const metaDescription = `Answers to common questions about house cleaning in ${loc.fullStateName} (${loc.zipCodes.join(', ')}): pricing factors, supplies, pet-safe options, and quotes.`;
+      const title = `${loc.city}, AL House Cleaning FAQs | Mojo Cleaning`;
+      const metaDescription = `Answers to top house cleaning FAQs in ${loc.name}: pricing factors, 56-point checklist, supplies included, pet-safe options & quote scheduling.`;
       const h1 = `House Cleaning Questions Answered in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: loc.name, href: homePath },
@@ -651,8 +658,8 @@ function createAllPages(): PageEntity[] {
     // 4h. Location Contact Page (/{loc}/contact/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${contactPath}`;
-      const title = `Contact Mojo Cleaning in ${loc.name} | Call (256) 418-8199`;
-      const metaDescription = `Contact Mojo Cleaning for residential cleaning in ${loc.fullStateName} (${loc.zipCodes.join(', ')}). Call or text (256) 418-8199, email our team, or request a quote.`;
+      const title = `Contact Mojo Cleaning (${loc.name}) | (256) 418-8199`;
+      const metaDescription = `Contact Mojo Cleaning for house cleaning in ${loc.name}. Call or text (256) 418-8199, email our local team, or request a transparent quote online.`;
       const h1 = `Contact Mojo Cleaning in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: loc.name, href: homePath },
@@ -686,8 +693,8 @@ function createAllPages(): PageEntity[] {
     // 4i. Location Request a Quote Page (/{loc}/request-a-quote/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${quotePath}`;
-      const title = `Request a House Cleaning Quote in ${loc.name} | Mojo Cleaning`;
-      const metaDescription = `Request your custom residential cleaning quote in ${loc.fullStateName} (${loc.zipCodes.join(', ')}). Insured & bonded team backed by our 48-Hour Happiness Guarantee.`;
+      const title = `Get a Cleaning Quote in ${loc.name} | Mojo Cleaning`;
+      const metaDescription = `Request your free residential cleaning quote in ${loc.name}. Insured & bonded team, supplies included, backed by our 48-Hour Happiness Guarantee.`;
       const h1 = `Request a House Cleaning Quote in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: loc.name, href: homePath },
@@ -723,12 +730,12 @@ function createAllPages(): PageEntity[] {
   {
     const path = '/guides/';
     const canonicalUrl = `${SITE_ORIGIN}${path}`;
-    const title = 'House Cleaning Guides, Checklists & Pricing Factors | Mojo Cleaning';
+    const title = 'North Alabama House Cleaning Guides | Mojo Cleaning';
     const metaDescription =
-      'Explore verified North Alabama residential cleaning guides from Mojo Cleaning: pricing factors, 47-point deep vs. 37-point recurring comparisons, move-out prep & more.';
+      'Verified North Alabama cleaning guides from Mojo Cleaning: pricing factors, deep vs. recurring scope, move-out prep & post-construction dust removal.';
     const h1 = 'North Alabama Residential Cleaning Guides & Homeowner Resources';
     const breadcrumbs: BreadcrumbItem[] = [
-      { label: 'Huntsville, AL', href: '/huntsville-al/' },
+      { label: 'Mojo Cleaning', href: '/' },
       { label: 'Cleaning Guides & Resources', href: '/guides/' },
     ];
     pages.push({
@@ -896,8 +903,8 @@ function createAllPages(): PageEntity[] {
         `${page.h1.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim()}`,
       contentSource: 'centralized_verified_entities_registry',
       contentVerificationStatus: 'verified',
-      lastModified: page.lastModified || '2026-10-26',
-      lastQualityReviewDate: '2026-10-26',
+      lastModified: page.lastModified || '2026-12-05',
+      lastQualityReviewDate: '2026-12-05',
       internalLinkStatus: decision.canIndex
         ? 'linked_in_navigation_and_body'
         : 'unlinked_admin',

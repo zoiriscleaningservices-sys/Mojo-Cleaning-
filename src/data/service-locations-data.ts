@@ -1127,7 +1127,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
     seo: {
       title: 'Recurring House Cleaning in Hampton Cove, AL | Mojo Cleaning',
       metaDescription:
-        'Weekly, biweekly, and monthly recurring house cleaning in Hampton Cove & McMullen Cove, AL (35763). Custom room checklists, insured specialists & 48-hour guarantee.',
+        'Weekly, biweekly & monthly recurring house cleaning in Hampton Cove & McMullen Cove, AL (35763). Insured team, supplies included & 48-hour guarantee.',
       canonicalPath: '/hampton-cove-al/services/recurring-residential-cleaning/',
       primaryIntent: 'Book recurring house cleaning in Hampton Cove or McMullen Cove, AL',
       primaryQuery: 'recurring house cleaning hampton cove al',
@@ -1228,7 +1228,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
     seo: {
       title: 'Deep House Cleaning in Hampton Cove, AL | Mojo Cleaning',
       metaDescription:
-        'Explore our 47-point deep house cleaning in Hampton Cove & McMullen Cove, AL (35763). Custom cabinetry, baseboards, frameless glass showers & fixtures detailed.',
+        '47-point deep house cleaning in Hampton Cove & McMullen Cove, AL (35763). Hand-wiped baseboards, custom cabinetry, glass showers & pendant care.',
       canonicalPath: '/hampton-cove-al/services/deep-house-cleaning/',
       primaryIntent: 'Book a 47-point deep house cleaning service in Hampton Cove, AL',
       primaryQuery: 'deep house cleaning hampton cove al',
@@ -1736,7 +1736,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
     seo: {
       title: 'Deep House Cleaning in Owens Cross Roads, AL | Mojo Cleaning',
       metaDescription:
-        'Book a 47-point deep house cleaning in Owens Cross Roads & Big Cove, AL (35763). Hand-wiped baseboards, cabinet fronts, showers & floors with a 48-hour guarantee.',
+        '47-point deep house cleaning in Owens Cross Roads & Big Cove, AL (35763). Hand-wiped baseboards, cabinets, showers & floors. 48-hour guarantee.',
       canonicalPath: '/owens-cross-roads-al/services/deep-house-cleaning/',
       primaryIntent: 'Book a one-time or seasonal deep house cleaning in Owens Cross Roads, AL',
       primaryQuery: 'deep house cleaning owens cross roads al',
@@ -1838,7 +1838,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
     seo: {
       title: 'Move-In Cleaning in Owens Cross Roads, AL | Mojo Cleaning',
       metaDescription:
-        '56-point empty-home move-in cleaning in Owens Cross Roads & Big Cove, AL (35763). Inside cabinets, drawers, closets, oven & fridge sanitized before you unpack.',
+        '56-point empty-home move-in cleaning in Owens Cross Roads & Big Cove, AL (35763). Inside cabinets, drawers, closets, oven & fridge sanitized.',
       canonicalPath: '/owens-cross-roads-al/services/move-in-cleaning/',
       primaryIntent: 'Book a pre-move-in house cleaning service in Owens Cross Roads, AL',
       primaryQuery: 'move-in cleaning owens cross roads al',

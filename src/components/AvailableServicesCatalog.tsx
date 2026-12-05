@@ -268,7 +268,7 @@ export const AvailableServicesCatalog: React.FC<AvailableServicesCatalogProps> =
             location.id,
             service.linkedServiceId
           );
-          const serviceQuoteHref = `${quoteHref}?service=${service.linkedServiceId}`;
+          const serviceQuoteHref = quoteHref;
 
           return (
             <article key={service.id} className="modern-service-card">

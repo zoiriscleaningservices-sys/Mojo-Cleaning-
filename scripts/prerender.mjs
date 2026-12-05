@@ -96,13 +96,38 @@ function injectPageMetadataAndMarkup(templateHtml, page, renderedMarkup, depth =
   return rewriteHtmlAssetsRelativeToDepth(html, depth);
 }
 
+function generateStaticRedirectHtml(fromPath, toPath) {
+  const targetUrl = `${SITE_ORIGIN}${toPath}`;
+  const safeTarget = escapeHtmlAttr(targetUrl);
+  const safeFrom = escapeHtmlAttr(fromPath);
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting to Mojo Cleaning</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="mojo-redirect-stub" content="${safeFrom}" />
+    <link rel="canonical" href="${safeTarget}" />
+    <meta http-equiv="refresh" content="0; url=${safeTarget}" />
+    <script>
+      window.location.replace(${JSON.stringify(targetUrl)});
+    </script>
+  </head>
+  <body style="font-family: system-ui, -apple-system, sans-serif; padding: 2rem; color: #1d283a;">
+    <p>This page has moved to <a href="${safeTarget}">${safeTarget}</a>.</p>
+  </body>
+</html>
+`;
+}
+
 /**
  * PHASE 7 — SITEMAP GENERATOR (Strictly <loc> and registry <lastmod>, no artificial priority/changefreq)
  */
 function generateUrlsetXml(pages) {
   const urlsXml = pages
     .map((p) => {
-      const lastmod = p.lastModified || '2026-10-26';
+      const lastmod = p.lastModified || '2026-12-05';
       return `  <url>
     <loc>${p.canonicalUrl}</loc>
     <lastmod>${lastmod}</lastmod>
@@ -251,7 +276,8 @@ async function runPrerender() {
     `Generated sitemap_index.xml + 5 child sitemaps (${indexablePages.length} canonical indexable URLs).`
   );
 
-  // 4. Generate _redirects for legacy route preservation
+  // 4. Generate _redirects AND static GitHub Pages redirect stubs for legacy route preservation
+  const publishedPathSet = new Set(PUBLISHED_PAGES.map((p) => p.path.toLowerCase()));
   const redirectLines = Object.entries(LEGACY_REDIRECTS || {}).flatMap(([fromPath, toPath]) => {
     const cleanFrom = fromPath.endsWith('/') && fromPath !== '/' ? fromPath.slice(0, -1) : fromPath;
     return [`${cleanFrom} ${toPath} 301`, `${cleanFrom}/ ${toPath} 301`];
@@ -260,6 +286,35 @@ async function runPrerender() {
   const redirectsContent = `# Legacy route preservation & location-isolated 301 redirects for mojocleaningservice.com\n${uniqueRedirectLines.join('\n')}\n`;
   fs.writeFileSync(path.join(distDir, '_redirects'), redirectsContent, 'utf-8');
   fs.writeFileSync(path.join(publicDir, '_redirects'), redirectsContent, 'utf-8');
+
+  // Deduplicate legacy redirect paths case-insensitively (prefer mixed-case keys like /Contact_us/ for Linux GitHub Pages)
+  const staticRedirectTargets = new Map();
+  for (const [fromPath, toPath] of Object.entries(LEGACY_REDIRECTS || {})) {
+    const lowerKey = fromPath.toLowerCase();
+    if (publishedPathSet.has(lowerKey)) continue;
+    const existing = staticRedirectTargets.get(lowerKey);
+    const hasUppercase = /[A-Z]/.test(fromPath);
+    if (!existing || hasUppercase) {
+      staticRedirectTargets.set(lowerKey, { fromPath, toPath });
+    }
+  }
+
+  const legacyTopLevelDirs = new Set();
+  for (const { fromPath, toPath } of staticRedirectTargets.values()) {
+    const relativeSegments = fromPath.replace(/^\/|\/$/g, '');
+    if (!relativeSegments) continue;
+    legacyTopLevelDirs.add(relativeSegments.split('/')[0]);
+    const stubDir = path.join(distDir, relativeSegments);
+    fs.mkdirSync(stubDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(stubDir, 'index.html'),
+      generateStaticRedirectHtml(fromPath, toPath),
+      'utf-8'
+    );
+  }
+  console.log(
+    `Generated ${staticRedirectTargets.size} static GitHub Pages redirect stubs (including /Contact_us/, /terms-and-conditions/, /cleaning-checklist/).`
+  );
 
   // 5. Write .nojekyll and CNAME so GitHub Pages serves all folders and custom apex domain without redirects
   fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf-8');
@@ -283,6 +338,8 @@ async function runPrerender() {
     'privacy-policy',
     'terms',
     '404',
+    'contact_us',
+    ...legacyTopLevelDirs,
   ];
   for (const dirName of rootStaticDirsToClean) {
     fs.rmSync(path.join(rootDir, dirName), { recursive: true, force: true });
@@ -292,8 +349,12 @@ async function runPrerender() {
     copyRecursiveSync(path.join(distDir, entry), path.join(rootDir, entry));
   }
 
-  // Clean up temporary SSR build folder
-  fs.rmSync(ssrOutDir, { recursive: true, force: true });
+  // Clean up temporary SSR build folder (resilient to Windows OneDrive file locking)
+  try {
+    fs.rmSync(ssrOutDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  } catch {
+    // OneDrive may briefly hold a handle on .ssr-temp (already gitignored)
+  }
   console.log(
     `Static pre-rendering complete (${PUBLISHED_PAGES.length} published routes + 404.html + GitHub Pages root sync).`
   );

@@ -505,3 +505,48 @@ export const GENERAL_BUSINESS_FAQS: FaqEntity[] = [
     publicationStatus: 'published',
   },
 ];
+
+export const ROOT_REGIONAL_FAQS: FaqEntity[] = [
+  {
+    id: 'faq-root-reg-1',
+    question: 'Which North Alabama cities and counties does Mojo Cleaning serve?',
+    answer:
+      'Mojo Cleaning dispatches insured, background-checked residential cleaning teams across five primary North Alabama hubs in Madison and Limestone Counties: Huntsville (35801–35811), Madison (35756–35758), Hampton Cove and McMullen Cove (35763), Owens Cross Roads and Big Cove (35763), and Athens (35611, 35613).',
+    category: 'general',
+    publicationStatus: 'published',
+  },
+  {
+    id: 'faq-root-reg-2',
+    question:
+      'Do you cover neighborhoods like Village of Providence, Jones Valley, Monte Sano, Mt. Carmel, and Big Cove?',
+    answer:
+      'Yes. Our weekday routes regularly serve Village of Providence and Research Park (35806), Jones Valley and South Huntsville (35802–35803), Monte Sano, Blossomwood, Twickenham, and Five Points (35801), Mt. Carmel and Flint River communities (35811), Big Cove and Hampton Cove (35763), and Clift Farm and Town Madison (35756–35758).',
+    category: 'location',
+    publicationStatus: 'published',
+  },
+  {
+    id: 'faq-root-reg-3',
+    question:
+      'How do I choose between Recurring, Deep, Move-In/Out, and Post-Construction Cleaning?',
+    answer:
+      'Choose our 37-point Recurring Cleaning for ongoing weekly, biweekly, or monthly upkeep; our 47-point Deep House Cleaning for first-time resets, baseboards, and cabinet fronts; our 56-point Move-In or Move-Out Cleaning for empty homes including inside ovens, refrigerators, cabinets, and closets; and our HEPA Post-Construction Cleaning after remodeling or new home builds.',
+    category: 'service',
+    publicationStatus: 'published',
+  },
+  {
+    id: 'faq-root-reg-4',
+    question: 'What affects the price of a house cleaning estimate in Huntsville and Madison?',
+    answer:
+      'Every estimate is customized around your home’s square footage, bedroom and bathroom count, current condition, selected checklist tier (37-point, 47-point, or 56-point), and visit frequency. Request a free quote online or call (256) 418-8199 for transparent, no-obligation pricing before we schedule.',
+    category: 'pricing_booking',
+    publicationStatus: 'published',
+  },
+  {
+    id: 'faq-root-reg-5',
+    question: 'What is included in Mojo Cleaning’s 48-Hour Happiness Guarantee?',
+    answer:
+      'If any task on your agreed residential checklist is missed or falls short of expectations, simply call or message our office within 48 hours of your appointment and our team will return promptly to re-clean that area at no additional charge.',
+    category: 'guarantee_trust',
+    publicationStatus: 'published',
+  },
+];

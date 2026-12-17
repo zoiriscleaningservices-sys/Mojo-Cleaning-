@@ -39,7 +39,15 @@ export const NeighborhoodPage: React.FC<NeighborhoodPageProps> = ({
   const checklistHref = getLocationChecklistPath(parentLocation.id);
   const quoteHref = getLocationQuotePath(parentLocation.id);
   const allLocationServices = getAvailableServicesForLocation(parentLocation.id);
-  const otherNeighborhoods = NEIGHBORHOODS_DATA.filter((n) => n.slug !== neighborhood.slug);
+  const sameCityNeighborhoods = NEIGHBORHOODS_DATA.filter(
+    (n) => n.parentLocationId === parentLocation.id && n.slug !== neighborhood.slug
+  );
+  const nearbyRegionalNeighborhoods = NEIGHBORHOODS_DATA.filter(
+    (n) =>
+      n.parentLocationId !== parentLocation.id &&
+      parentLocation.nearbyLocationIds.includes(n.parentLocationId)
+  ).slice(0, 6);
+  const otherNeighborhoods = [...sameCityNeighborhoods, ...nearbyRegionalNeighborhoods];
 
   const breadcrumbs = [
     { label: 'Mojo Cleaning', href: '/' },

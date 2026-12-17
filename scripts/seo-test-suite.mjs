@@ -88,12 +88,12 @@ function runSeoTestSuite() {
   }
   const routeMap = new Map(allCompiledRoutes.map((r) => [r.routePath, r.filePath]));
 
-  // Expected counts: 100 indexable pages + /seo-dashboard/ + /404/ = 102 route directories
+  // Expected counts: 125 indexable pages + /seo-dashboard/ + /404/ = 127 route directories
   recordTest(
     '1. URL & Routing',
     'Compiled HTML route count',
-    allCompiledRoutes.length === 102,
-    `Found ${allCompiledRoutes.length} pre-rendered route index.html files in dist/ (expected 102: 100 indexable + /seo-dashboard/ + /404/) + ${redirectStubRoutes.length} static GitHub Pages redirect stubs.`
+    allCompiledRoutes.length === 127,
+    `Found ${allCompiledRoutes.length} pre-rendered route index.html files in dist/ (expected 127: 125 indexable + /seo-dashboard/ + /404/) + ${redirectStubRoutes.length} static GitHub Pages redirect stubs.`
   );
 
   // Verify the 3 critical GSC legacy 404 paths have static GitHub Pages redirect stubs
@@ -344,35 +344,35 @@ function runSeoTestSuite() {
 
   recordTest(
     '2. Metadata & Indexability',
-    'Robots directives match centralized policy (100 indexable, 2 noindex)',
+    'Robots directives match centralized policy (125 indexable, 2 noindex)',
     metadataErrors.length === 0,
     metadataErrors.length === 0
-      ? 'All 100 indexable pages have index, follow; /404/ and /seo-dashboard/ have noindex, nofollow.'
+      ? 'All 125 indexable pages have index, follow; /404/ and /seo-dashboard/ have noindex, nofollow.'
       : metadataErrors.join('; ')
   );
 
   recordTest(
     '2. Metadata & Indexability',
-    'Zero duplicate <title> tags across all 100 indexable pages',
+    'Zero duplicate <title> tags across all 125 indexable pages',
     duplicateTitles.length === 0,
     duplicateTitles.length === 0
-      ? `100/100 unique titles verified.`
+      ? `125/125 unique titles verified.`
       : duplicateTitles.join('; ')
   );
 
   recordTest(
     '2. Metadata & Indexability',
-    'Zero duplicate <h1> headings across all 100 indexable pages',
+    'Zero duplicate <h1> headings across all 125 indexable pages',
     duplicateH1s.length === 0,
-    duplicateH1s.length === 0 ? `100/100 unique H1s verified.` : duplicateH1s.join('; ')
+    duplicateH1s.length === 0 ? `125/125 unique H1s verified.` : duplicateH1s.join('; ')
   );
 
   recordTest(
     '2. Metadata & Indexability',
-    'Zero duplicate <meta name="description"> tags across all 100 indexable pages',
+    'Zero duplicate <meta name="description"> tags across all 125 indexable pages',
     duplicateDescriptions.length === 0,
     duplicateDescriptions.length === 0
-      ? `100/100 unique meta descriptions verified.`
+      ? `125/125 unique meta descriptions verified.`
       : duplicateDescriptions.join('; ')
   );
 
@@ -407,7 +407,7 @@ function runSeoTestSuite() {
     'Substantive word count, verified business facts & anti-doorway similarity check',
     contentErrors.length === 0 && highOverlapPairs === 0,
     contentErrors.length === 0
-      ? `All 100 indexable pages have >=180 words, zero placeholders, verified phone, and 0 near-duplicate city/service pairs (max 4-gram Jaccard similarity: ${(maxSimilarity * 100).toFixed(1)}%).`
+      ? `All 125 indexable pages have >=180 words, zero placeholders, verified phone, and 0 near-duplicate city/service pairs (max 4-gram Jaccard similarity: ${(maxSimilarity * 100).toFixed(1)}%).`
       : contentErrors.join('; ')
   );
 
@@ -462,18 +462,18 @@ function runSeoTestSuite() {
     }
   }
 
-  if (allSitemapLocs.size !== 100) {
+  if (allSitemapLocs.size !== 125) {
     sitemapErrors.push(
-      `Total URLs across child sitemaps is ${allSitemapLocs.size} (expected 100 indexable canonical URLs)`
+      `Total URLs across child sitemaps is ${allSitemapLocs.size} (expected 125 indexable canonical URLs)`
     );
   }
 
   recordTest(
     '4. XML Sitemaps',
-    'sitemap_index.xml + 5 segmented child sitemaps validate with 100 canonical indexable URLs and 0 noindex/redirect URLs',
+    'sitemap_index.xml + 5 segmented child sitemaps validate with 125 canonical indexable URLs and 0 noindex/redirect URLs',
     sitemapErrors.length === 0,
     sitemapErrors.length === 0
-      ? 'sitemap_index.xml and all 5 child sitemaps (100 total URLs) passed XML, canonical, and lastmod validation.'
+      ? 'sitemap_index.xml and all 5 child sitemaps (125 total URLs) passed XML, canonical, and lastmod validation.'
       : sitemapErrors.join('; ')
   );
 
@@ -513,7 +513,7 @@ function runSeoTestSuite() {
     brokenInternalLinks.length === 0 &&
       nonCanonicalInternalLinks.length === 0 &&
       orphanIndexablePages.length === 0
-      ? '0 broken internal links, 0 non-canonical internal links, and 0 orphan indexable pages across all 100 indexable routes.'
+      ? '0 broken internal links, 0 non-canonical internal links, and 0 orphan indexable pages across all 125 indexable routes.'
       : [
           ...brokenInternalLinks,
           ...nonCanonicalInternalLinks,
@@ -527,7 +527,7 @@ function runSeoTestSuite() {
     'Schema.org JSON-LD (@graph: LocalBusiness, WebSite, WebPage, BreadcrumbList, Service, Article, FAQPage)',
     schemaErrors.length === 0,
     schemaErrors.length === 0
-      ? 'All 100 indexable pages contain valid, conflict-free Schema.org JSON-LD graphs.'
+      ? 'All 125 indexable pages contain valid, conflict-free Schema.org JSON-LD graphs.'
       : schemaErrors.join('; ')
   );
 
@@ -543,7 +543,7 @@ function runSeoTestSuite() {
     process.exit(1);
   } else {
     console.log(
-      `ALL ${testResults.length} TECHNICAL SEO TEST SUITES PASSED (100 Indexable Pages, 2 Noindex Routes, 5 Child Sitemaps, 0 Orphans).`
+      `ALL ${testResults.length} TECHNICAL SEO TEST SUITES PASSED (125 Indexable Pages, 2 Noindex Routes, 5 Child Sitemaps, 0 Orphans).`
     );
   }
 }

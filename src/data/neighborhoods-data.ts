@@ -18,7 +18,22 @@ export type NeighborhoodSlug =
   | 'clift-farm'
   | 'town-madison'
   | 'rainbow-mountain'
-  | 'mcmullen-cove';
+  | 'mcmullen-cove'
+  | 'downtown-huntsville'
+  | 'green-mountain'
+  | 'the-ledges'
+  | 'research-park'
+  | 'english-village'
+  | 'north-huntsville'
+  | 'heritage-plantation'
+  | 'mill-creek'
+  | 'downtown-madison'
+  | 'edgewater'
+  | 'canebrake'
+  | 'downtown-athens'
+  | 'east-athens'
+  | 'cove-estates'
+  | 'natures-cove';
 
 export interface NeighborhoodEntity {
   slug: NeighborhoodSlug;
@@ -1420,6 +1435,1716 @@ export const NEIGHBORHOODS_DATA: NeighborhoodEntity[] = [
     ],
     publicationStatus: 'published',
     lastModified: '2026-12-05',
+  },
+  {
+    slug: 'downtown-huntsville',
+    parentLocationId: 'huntsville-al',
+    urlPath: '/huntsville-al/downtown-huntsville/',
+    name: 'Downtown Huntsville & Lowe Mill',
+    displayArea: 'Downtown Huntsville & West Huntsville, AL',
+    zipCodes: ['35801', '35805'],
+    corridors: [
+      'Courthouse Square, Big Spring Park & CityCentre Lofts',
+      'Lowe Mill ARTS & Entertainment & Merrimack Village',
+      'Governors Drive West, Campus 805 & Stovehouse Corridor',
+      'Clinton Avenue, Holmes Avenue & Urban Townhomes (35801 / 35805)',
+    ],
+    title: 'House Cleaning in Downtown Huntsville & Lowe Mill | Mojo',
+    metaDescription:
+      'Insured house, condo & loft cleaning in Downtown Huntsville & Lowe Mill (35801, 35805). Recurring, deep & lease move-out cleans with 48-hr guarantee.',
+    h1: 'House & Condo Cleaning in Downtown Huntsville & Lowe Mill',
+    eyebrow: 'Downtown Core, Lofts & West Huntsville • 35801 / 35805',
+    heroLead:
+      'Punctual, insured residential cleaning for Downtown Huntsville lofts, Courthouse Square condos, modern townhomes, and restored mill-village cottages around Lowe Mill, Merrimack, and Campus 805 (35801 & 35805).',
+    primaryQuery: 'house cleaning downtown huntsville al',
+    secondaryQueries: [
+      'condo cleaning downtown huntsville 35801',
+      'apartment cleaning huntsville al 35805',
+      'maid service lowe mill west huntsville',
+      'move out cleaning downtown huntsville lofts',
+    ],
+    architectureHeading:
+      'Built for Urban Lofts, Historic Mill Cottages & Walkable Downtown Living',
+    architectureParagraphs: [
+      'Living near Big Spring Park, Courthouse Square, Lowe Mill, or Stovehouse places you steps from Huntsville’s best dining, arts, and workplaces—yet compact urban floor plans, exposed brick lofts, polished concrete floors, and restored 1900s mill cottages collect street dust and kitchen grease quickly.',
+      'In Downtown and West Huntsville (35801 and 35805), parking coordination, elevator or key-fob entry, and efficient quiet equipment matter just as much as spotless baseboards. Our insured two-specialist crews bring compact commercial HEPA vacuums, clean color-coded microfiber cloths, and surface-safe neutral solutions suited to sealed concrete, quartz islands, and historic pine floors.',
+      'Whether you need recurring biweekly upkeep while working downtown, a 47-point seasonal Deep Clean for a Merrimack bungalow, or a 56-point Move-Out turnover with an itemized lease receipt, Mojo Cleaning delivers transparent quotes and our 48-Hour Happiness Guarantee.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'Lofts & Condos',
+        title: 'Key-Fob, Concierge & Elevator Coordination',
+        detail:
+          'We coordinate downtown parking, keypad codes, and building access instructions smoothly so busy professionals return to a reset condo or townhome.',
+      },
+      {
+        badge: 'Mixed Urban Finishes',
+        title: 'Concrete, Exposed Brick & Historic Pine Care',
+        detail:
+          'HEPA dust extraction clears fine urban grit from window ledges, open shelving, stainless appliances, and modern tiled baths without leaving chemical film.',
+      },
+      {
+        badge: 'West Huntsville Leases',
+        title: 'Inspection-Ready 56-Point Turnovers',
+        detail:
+          'Ending a lease near CityCentre, MidCity, or Lowe Mill? We clean inside ovens, refrigerators, cabinets, closets, and blinds with itemized receipts.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Effortless weekly or biweekly 37-point maintenance for Downtown Huntsville condos, lofts, and West Huntsville cottages.',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point top-to-bottom reset detailing kitchen cabinet exteriors, range hoods, shower glass, blinds, and baseboards in 35801 and 35805.',
+      },
+      {
+        serviceId: 'move-out-cleaning',
+        localAngle:
+          '56-point vacant apartment, condo, and bungalow move-out cleaning with itemized documentation for property managers.',
+      },
+    ],
+    schedulingNote:
+      'Direct central dispatch across Downtown Huntsville, Merrimack & Lowe Mill (35801 & 35805) Monday–Friday and Saturdays by appointment—zero travel fees.',
+    faqs: [
+      {
+        id: 'faq-nh-dhsv-1',
+        question: 'Do you clean downtown condos, lofts, and apartments in 35801 and 35805?',
+        answer:
+          'Yes. We clean condos, urban lofts, multi-level townhomes, and restored mill cottages throughout Downtown Huntsville, Big Spring Park, Lowe Mill, and Campus 805.',
+        category: 'location',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-dhsv-2',
+        question: 'How does building access or parking work for Downtown Huntsville cleanings?',
+        answer:
+          'Simply include visitor-parking notes, keypad codes, or key-fob pickup instructions in your quote request so our vetted crew arrives prepared and punctual.',
+        category: 'pricing_booking',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-dhsv-3',
+        question: 'Do you offer Move-Out cleaning for West Huntsville rental properties?',
+        answer:
+          'Yes—our 56-point Move-Out Cleaning covers inside cabinets, drawers, closets, oven, and refrigerator, and includes an itemized receipt for your landlord.',
+        category: 'service',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-dhsv-4',
+        question: 'Are your supplies safe for sealed concrete and older mill-house wood floors?',
+        answer:
+          'Yes. We vacuum dust with soft-brush HEPA heads first, then damp-mop with residue-free pH-neutral cleaners that protect sealed concrete, LVP, and historic wood.',
+        category: 'service',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'green-mountain',
+    parentLocationId: 'huntsville-al',
+    urlPath: '/huntsville-al/green-mountain/',
+    name: 'Green Mountain',
+    displayArea: 'Green Mountain, Huntsville, AL',
+    zipCodes: ['35803'],
+    corridors: [
+      'Green Mountain Road & South Shawdee Road',
+      'Madison County Nature Trail & Sky Lake Area',
+      'Riverview, Timberline & Mountain Ridge Estates',
+      'South Huntsville Mountain Approach (35803)',
+    ],
+    title: 'House Cleaning on Green Mountain, Huntsville (35803) | Mojo',
+    metaDescription:
+      'Insured house cleaning on Green Mountain, Huntsville (35803). HEPA mountain pollen & dust removal, hardwood & stone care with 48-hr guarantee.',
+    h1: 'House Cleaning Service on Green Mountain, Huntsville (35803)',
+    eyebrow: 'Green Mountain & Nature Trail • South Huntsville (35803)',
+    heroLead:
+      'Specialized, unhurried residential house cleaning for wooded retreats, mountain-view homes, and custom estates atop Green Mountain Road and South Shawdee Road (35803). Zero mountain surcharges and our 48-Hour Happiness Guarantee.',
+    primaryQuery: 'house cleaning green mountain huntsville al',
+    secondaryQueries: [
+      'house cleaners green mountain 35803',
+      'maid service green mountain road huntsville',
+      'deep house cleaning green mountain al',
+      'move in cleaning green mountain huntsville',
+    ],
+    architectureHeading:
+      'Mountain-Ready Allergen Control & Natural Finish Care Atop Green Mountain',
+    architectureParagraphs: [
+      'Perched high above South Huntsville around the Madison County Nature Trail and Sky Lake, Green Mountain (35803) offers tranquil forested acreage, cathedral ceilings, panoramic decks, stone fireplaces, and custom multi-level homes that feel worlds away from city traffic.',
+      'Wooded ridge living brings distinct cleaning needs: dense spring oak and pine pollen along expansive window sills, tracked trail grit and red clay at mudroom entries, and high-elevation cobwebs or dust settling on ceiling fans, beams, and recessed glass.',
+      'Mojo Cleaning dispatches vetted two-specialist teams up Green Mountain Road with zero extra mountain travel fees. We pair commercial HEPA filtration with barely damp microfiber wood care and pH-neutral stone cleaners to preserve your hardwoods, granite, and glass views year-round.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'Wooded Ridge Climate',
+        title: 'HEPA Pollen, Leaf-Grit & Window-Sill Detailing',
+        detail:
+          'We trap mountain pollen and fine outdoor dust inside sealed HEPA filtration rather than kicking allergens back onto wood furniture and sills.',
+      },
+      {
+        badge: 'Custom Mountain Homes',
+        title: 'Wide-Plank Hardwoods, Stone & Sunrooms',
+        detail:
+          'Residue-free damp microfiber mopping and non-abrasive stone solutions protect natural timber, slate entries, sunroom glass, and master spa baths.',
+      },
+      {
+        badge: 'Zero Mountain Surcharge',
+        title: 'Dependable 35803 Weekday Routing',
+        detail:
+          'Enjoy consistent weekday or Saturday-by-appointment scheduling across Green Mountain Rd and South Shawdee Rd with transparent upfront estimates.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point seasonal mountain reset ideal after spring pollen or autumn leaf drops—detailing sills, baseboards, blinds, ceiling fans, and shower glass.',
+      },
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Weekly or biweekly 37-point care keeping mountain entryways, open kitchens, wood floors, and guest baths effortlessly spotless.',
+      },
+      {
+        serviceId: 'post-construction-cleaning',
+        localAngle:
+          'Multi-pass HEPA dust extraction for custom Green Mountain new builds, sunroom additions, and kitchen/bath renovations.',
+      },
+    ],
+    schedulingNote:
+      'Direct South Huntsville mountain dispatch across Green Mountain (35803) Monday–Friday (8:00 AM – 6:00 PM) and Saturdays by appointment with zero surcharge.',
+    faqs: [
+      {
+        id: 'faq-nh-gm-1',
+        question: 'Do you charge an extra travel fee for homes atop Green Mountain (35803)?',
+        answer:
+          'No. Green Mountain is part of our verified Huntsville 35803 service area—there are zero mountain travel fees along Green Mountain Road or South Shawdee Road.',
+        category: 'location',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-gm-2',
+        question: 'Are your cleaners equipped for larger custom homes with sunrooms and high dust areas?',
+        answer:
+          'Yes. Our teams bring extension dusters for accessible fans and moldings, HEPA vacuums, and customizable room checklists tailored to multi-level mountain homes.',
+        category: 'service',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-gm-3',
+        question: 'Can you use septic-safe, eco-friendly products in our Green Mountain home?',
+        answer:
+          'Absolutely. Biodegradable, non-toxic, eco-conscious cleaning solutions safe for septic systems, pets, and families are available anytime upon request.',
+        category: 'general',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-gm-4',
+        question: 'Can we rotate guest suites or lower-level walkout rooms on biweekly visits?',
+        answer:
+          'Yes! We customize recurring checklists so active living floors are detailed every visit while guest suites or basement rooms rotate on your preferred schedule.',
+        category: 'pricing_booking',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'the-ledges',
+    parentLocationId: 'huntsville-al',
+    urlPath: '/huntsville-al/the-ledges/',
+    name: 'The Ledges',
+    displayArea: 'The Ledges, Huntsville, AL',
+    zipCodes: ['35802'],
+    corridors: [
+      'The Ledges Private Golf Community & Castle Down Drive',
+      'Huntsville Mountain Crest & Valley-View Estates',
+      'Carl T. Jones Drive Mountain Gate Approach',
+      'Jones Valley & Southeast Mountain Estates (35802)',
+    ],
+    title: 'House Cleaning in The Ledges, Huntsville, AL (35802) | Mojo',
+    metaDescription:
+      'Discreet, insured estate house cleaning in The Ledges, Huntsville (35802). Gated access, marble & hardwood care, 56-point checklist & 48-hr guarantee.',
+    h1: 'Estate House Cleaning in The Ledges, Huntsville, AL (35802)',
+    eyebrow: 'The Ledges Private Estates • Huntsville Mountain (35802)',
+    heroLead:
+      'Quiet, white-glove residential cleaning tailored to custom gated estates inside The Ledges atop Huntsville Mountain (35802). Background-checked teams skilled with marble, custom millwork, chef’s kitchens, and secure gate-house entry.',
+    primaryQuery: 'house cleaning the ledges huntsville al',
+    secondaryQueries: [
+      'luxury maid service the ledges 35802',
+      'estate house cleaners huntsville mountain al',
+      'deep house cleaning the ledges huntsville',
+      'move in cleaning the ledges 35802',
+    ],
+    architectureHeading:
+      'Hospitality-Grade Surface Stewardship for Huntsville Mountain’s Premier Estates',
+    architectureParagraphs: [
+      'Overlooking Jones Valley and the Tennessee Valley from the crest of Huntsville Mountain, residences in The Ledges (35802) showcase extraordinary craftsmanship—custom limestone and marble vanities, butler’s pantries, Sub-Zero and Wolf chef’s kitchens, hand-scraped wide-plank hardwoods, coffered ceilings, and sweeping valley-view glass.',
+      'Preserving luxury surfaces requires discipline, patience, and material knowledge. Abrasive pads dull unlacquered brass, acidic bath sprays etch honed marble, and hurried visits miss pantry shelving, glass pendants, and tall crown millwork.',
+      'Mojo Cleaning pairs discreet, background-screened, insured specialists with written room-by-room standards customized to your estate’s exact floor plan—including seamless gate-house authorization, suite rotation, and our 48-Hour Happiness Guarantee.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'Private Gate-House Protocol',
+        title: 'Discreet, Vetted Estate Routing',
+        detail:
+          'We coordinate directly with The Ledges security gate instructions and smart-lock schedules for punctual, respectful arrivals every week.',
+      },
+      {
+        badge: 'Fine Architectural Finishes',
+        title: 'Marble, Limestone, Brass & White Oak Safe',
+        detail:
+          'We use pH-neutral stone solutions, fresh color-coded microfiber, and gladly apply any homeowner-preferred specialty marble sealer or wood conditioner.',
+      },
+      {
+        badge: '4,000–7,000+ Sq. Ft. Plans',
+        title: 'Tailored Wing & Guest-Suite Rotation',
+        detail:
+          'Keep main entertaining spaces, gourmet kitchens, and primary suites pristine weekly while rotating guest wings, wine rooms, or lower levels on schedule.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Bespoke weekly or biweekly estate stewardship protecting chef’s kitchens, stone baths, glass pendants, and formal living spaces.',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point architectural deep detailing before entertaining, club tournaments, or seasonal resets throughout The Ledges.',
+      },
+      {
+        serviceId: 'move-in-cleaning',
+        localAngle:
+          '56-point empty-estate sanitization covering butler’s pantries, double ovens, walk-in closets, cabinetry, and blinds before move-in day.',
+      },
+    ],
+    schedulingNote:
+      'Priority Southeast Huntsville dispatch for The Ledges (35802) Monday–Friday (8:00 AM – 6:00 PM) and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-ledges-1',
+        question: 'How does Mojo Cleaning handle gated security access at The Ledges?',
+        answer:
+          'Once you authorize Mojo Cleaning LLC with The Ledges gate house or share arrival instructions, we keep your security protocol documented confidentially for seamless recurring entry.',
+        category: 'location',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-ledges-2',
+        question: 'Are your cleaning teams insured and background-checked for high-value estates?',
+        answer:
+          'Yes. Mojo Cleaning LLC carries full general liability coverage, vets every specialist thoroughly before hire, and trains teams on delicate stone and fine-wood protocols.',
+        category: 'guarantee_trust',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-ledges-3',
+        question: 'Can you use our preferred specialty stone or stainless cleaners on custom appliances?',
+        answer:
+          'Absolutely. While we bring professional pH-neutral stone and microfiber supplies, we are always glad to use homeowner-provided specialty conditioners on marble or luxury ranges.',
+        category: 'service',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-ledges-4',
+        question: 'How are multi-level estates in The Ledges quoted?',
+        answer:
+          'Every Ledges home receives a tailored written estimate based on active rooms, square footage, and custom detail priorities—never a generic rushed template.',
+        category: 'pricing_booking',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'research-park',
+    parentLocationId: 'huntsville-al',
+    urlPath: '/huntsville-al/research-park/',
+    name: 'Research Park & MidCity',
+    displayArea: 'Cummings Research Park & MidCity, Huntsville, AL',
+    zipCodes: ['35805', '35806'],
+    corridors: [
+      'Cummings Research Park, Explorer Blvd & Sparkman Drive',
+      'MidCity District, Orion Amphitheater & University Drive (US-72)',
+      'Bridge Street Town Centre & Old Madison Pike',
+      'Redstone Gate 9 & West Huntsville Commuter Neighborhoods (35805 / 35806)',
+    ],
+    title: 'House Cleaning Near Research Park & MidCity (35806) | Mojo',
+    metaDescription:
+      'Insured house, townhome & apartment cleaning near Cummings Research Park, MidCity & Bridge Street (35805, 35806). Keyless entry & 48-hr guarantee.',
+    h1: 'House & Apartment Cleaning Near Research Park & MidCity (35806)',
+    eyebrow: 'Cummings Research Park, MidCity & Bridge Street • 35805 / 35806',
+    heroLead:
+      'Reliable, keyless-friendly residential cleaning for aerospace engineers, defense professionals, and households around Cummings Research Park, MidCity District, Bridge Street, and Old Madison Pike (35805 & 35806).',
+    primaryQuery: 'house cleaning research park huntsville al',
+    secondaryQueries: [
+      'apartment cleaning midcity huntsville 35806',
+      'house cleaners near bridge street huntsville',
+      'maid service 35806 huntsville al',
+      'move out cleaning research park huntsville',
+    ],
+    architectureHeading:
+      'Built for Busy Research Park Commuters, MidCity Residences & Redstone Gate 9 Moves',
+    architectureParagraphs: [
+      'Surrounding the nation’s second-largest research park, the MidCity and Bridge Street corridor (35805 and 35806) pulses with engineers, software teams, aerospace contractors, and corporate transfers working long weekday hours near Explorer Boulevard, Old Madison Pike, and Redstone Gate 9.',
+      'Residential spaces here range from luxury MidCity apartments and modern three-story townhomes to established brick ranches off Sparkman Drive and Rideout Road. When demanding project sprints or travel schedules pile up, kitchen counters, glass showers, and dust along blinds quickly steal your precious weekend recovery time.',
+      'Mojo Cleaning makes home care effortless in 35805 and 35806: share a temporary smart-lock or building code, pick our 37-point Recurring, 47-point Deep, or 56-point Move-In/Move-Out checklist, and walk back in after work to a freshly sanitized residence.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'Gate 9 & Research Park',
+        title: 'Workday Smart-Lock & Friday Reset Slots',
+        detail:
+          'Return from Cummings Research Park or Redstone Arsenal to spotless kitchens, vacuumed floors, and fresh bathrooms without losing a minute of your weekend.',
+      },
+      {
+        badge: 'MidCity & Bridge Street',
+        title: 'Apartments, Townhomes & Single-Family Homes',
+        detail:
+          'Whether you live in a sleek two-bedroom MidCity flat or a four-bedroom home off Old Madison Pike, our written scope scales cleanly to your space.',
+      },
+      {
+        badge: 'Corporate & Defense Transfers',
+        title: '56-Point Move-In & Move-Out Turnovers',
+        detail:
+          'Relocating to or from Huntsville for an engineering role? We clean inside cabinets, closets, ovens, and fridges and provide itemized landlord receipts.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Hands-off weekly or biweekly 37-point maintenance built for Research Park and Gate 9 professionals—no long-term contracts.',
+      },
+      {
+        serviceId: 'move-out-cleaning',
+        localAngle:
+          '56-point inspection-ready apartment, townhome, and rental move-out clean near MidCity, Bridge Street, and UAH.',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          'One-time 47-point deep reset tackling shower buildup, baseboards, kitchen cabinet fronts, and blinds before guests or recurring visits.',
+      },
+    ],
+    schedulingNote:
+      'Direct West Huntsville coverage across Research Park, MidCity, Bridge Street & ZIPs 35805/35806 Monday–Friday and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-rp-1',
+        question: 'Do you clean apartments and townhomes near MidCity and Bridge Street (35806)?',
+        answer:
+          'Yes! We regularly clean apartments, townhomes, and single-family homes throughout MidCity, Bridge Street, Old Madison Pike, and the Cummings Research Park corridor (35805 & 35806).',
+        category: 'location',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-rp-2',
+        question: 'Can your team clean while I am working on-site at Research Park or Redstone Gate 9?',
+        answer:
+          'Yes. Most clients in 35805 and 35806 provide a smart-lock code or building access instructions so we clean during business hours and lock up securely.',
+        category: 'pricing_booking',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-rp-3',
+        question: 'Do you work around remote/work-from-home office setups?',
+        answer:
+          'Absolutely. If you have a home office call during your appointment, just let our specialists know—we clean surrounding rooms first and quietly work around your meeting window.',
+        category: 'general',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-rp-4',
+        question: 'Do I get an itemized receipt for a 35806 apartment move-out inspection?',
+        answer:
+          'Yes. Every 56-point Move-Out Clean includes a detailed digital receipt covering inside oven, refrigerator, cabinets, closets, and blinds.',
+        category: 'service',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'english-village',
+    parentLocationId: 'huntsville-al',
+    urlPath: '/huntsville-al/english-village/',
+    name: 'English Village & Weatherly Heights',
+    displayArea: 'English Village & Weatherly Heights, Huntsville, AL',
+    zipCodes: ['35802', '35803'],
+    corridors: [
+      'English Village, Whitesburg Drive & Airport Road South',
+      'Weatherly Road, Weatherly Heights & Willowbrook',
+      'Lily Flagg Road & Mountain Gap Corridor',
+      'Southeast Huntsville Brick Estates & Ranches (35802 / 35803)',
+    ],
+    title: 'House Cleaning: English Village & Weatherly Heights | Mojo',
+    metaDescription:
+      'Insured house cleaning in English Village & Weatherly Heights, Huntsville (35802, 35803). Hardwood, kitchen & deep trim care with 48-hr guarantee.',
+    h1: 'House Cleaning in English Village & Weatherly Heights, Huntsville',
+    eyebrow: 'English Village, Whitesburg & Weatherly Heights • 35802 / 35803',
+    heroLead:
+      'Consistent, checklist-driven residential cleaning for classic brick colonials, renovated mid-century ranches, and multi-generational family homes in English Village, Weatherly Heights, and Whitesburg (35802 & 35803).',
+    primaryQuery: 'house cleaning english village huntsville al',
+    secondaryQueries: [
+      'house cleaners weatherly heights huntsville',
+      'maid service whitesburg drive huntsville 35802',
+      'deep cleaning english village 35803',
+      'recurring house cleaning willowbrook huntsville',
+    ],
+    architectureHeading:
+      'Thorough Care for Classic Southeast Huntsville Brick Homes & Renovated Family Spaces',
+    architectureParagraphs: [
+      'Bordered by mature tree-lined streets along Whitesburg Drive, Weatherly Road, and Lily Flagg, English Village and Weatherly Heights (35802 and 35803) are treasured for spacious brick homes, paneled dens, formal dining rooms, generous basements, and lovingly updated kitchens and baths.',
+      'Many homes in this Southeast Huntsville corridor combine original oak hardwoods and wide painted trim with remodeled quartz islands and tiled walk-in showers. Keeping both vintage woodwork and busy family rooms looking crisp takes methodical hand-detailing rather than a rushed once-over.',
+      'Mojo Cleaning sends background-checked, insured two-specialist crews across English Village and Weatherly Heights every week with HEPA vacuums, wood-safe microfiber mopping, and our transparent 37-point, 47-point, or 56-point room checklists.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'Established Brick Homes',
+        title: 'Wainscoting, Trim & Original Oak Hardwoods',
+        detail:
+          'Barely damp microfiber pads keep classic oak flooring gleaming without moisture swelling, while Deep Cleans hand-wipe baseboards, doors, and built-ins.',
+      },
+      {
+        badge: 'Multi-Level Family Layouts',
+        title: 'Formal Rooms, Dens & Flexible Rotation',
+        detail:
+          'Tailor your recurring plan to prioritize kitchens, mudrooms, and primary baths while rotating lower-level dens or guest bedrooms as needed.',
+      },
+      {
+        badge: 'Remodel & Estate Transitions',
+        title: 'Pre-Listing Deep & Move-Out Detailing',
+        detail:
+          'Preparing an English Village residence for real estate photos or a closing? Our 47-point Deep and 56-point Move-Out cleans showcase every room cleanly.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Steady weekly or biweekly 37-point upkeep for English Village, Weatherly Heights, and Willowbrook households—zero contracts.',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point top-to-bottom refresh scrubbing tile grout, range hoods, cabinet fronts, window sills, and baseboards across 35802 and 35803.',
+      },
+      {
+        serviceId: 'post-construction-cleaning',
+        localAngle:
+          'HEPA drywall and sawdust removal tailored to kitchen, bath, and basement renovations in established Southeast Huntsville homes.',
+      },
+    ],
+    schedulingNote:
+      'Direct Southeast Huntsville routing across English Village, Weatherly Heights & Whitesburg (35802 / 35803) Monday–Friday and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-ev-1',
+        question: 'Do you serve all streets in English Village, Weatherly Heights, and Willowbrook?',
+        answer:
+          'Yes! Both 35802 and 35803—including English Village, Weatherly Heights, Whitesburg Drive, Willowbrook, and Lily Flagg—are inside our core Huntsville dispatch hub with zero travel fees.',
+        category: 'location',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-ev-2',
+        question: 'Can you clean around older tile bathrooms and original oak floors carefully?',
+        answer:
+          'Yes. Our specialists use non-abrasive cleaners on vintage ceramic tile and residue-free damp microfiber pads on hardwood flooring.',
+        category: 'service',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-ev-3',
+        question: 'Do you offer pre-listing deep cleans for Southeast Huntsville home sellers?',
+        answer:
+          'Yes—our 47-point Deep Clean (and 56-point Move-Out Clean once vacant) gets kitchens, baths, blinds, and baseboards photo-ready for listing day.',
+        category: 'service',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-ev-4',
+        question: 'What is covered by your 48-Hour Happiness Guarantee?',
+        answer:
+          'If any item on your agreed checklist in your English Village or Weatherly Heights home was missed, let us know within 48 hours and we return to re-clean it free.',
+        category: 'guarantee_trust',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'north-huntsville',
+    parentLocationId: 'huntsville-al',
+    urlPath: '/huntsville-al/north-huntsville/',
+    name: 'North Huntsville & Chase',
+    displayArea: 'North Huntsville & Chase, AL',
+    zipCodes: ['35810', '35811'],
+    corridors: [
+      'Winchester Road, Chase Road & Moores Mill Border',
+      'North Memorial Parkway & Mastin Lake Corridor',
+      'Alabama A&M University & Chapman Mountain Area',
+      'North & Northeast Huntsville Neighborhoods (35810 / 35811)',
+    ],
+    title: 'House Cleaning in North Huntsville & Chase (35810) | Mojo',
+    metaDescription:
+      'Insured house cleaning in North Huntsville, Chase & Winchester Rd (35810, 35811). Recurring care, deep cleans & move-in/out service. 48-hr guarantee.',
+    h1: 'House Cleaning Service in North Huntsville & Chase (35810, 35811)',
+    eyebrow: 'North Huntsville, Chase & Winchester Road • 35810 / 35811',
+    heroLead:
+      'Dependable, background-checked residential house cleaning across North Huntsville, Chase, Winchester Road, and Chapman Mountain neighborhoods in ZIP codes 35810 and 35811—all supplies included and zero travel fees.',
+    primaryQuery: 'house cleaning north huntsville al',
+    secondaryQueries: [
+      'house cleaners 35810 huntsville al',
+      'maid service winchester road huntsville',
+      'move out cleaning north huntsville 35810',
+      'deep house cleaning chase huntsville al',
+    ],
+    architectureHeading:
+      'Consistent Home Care Across Growing North Huntsville & Chase Communities',
+    architectureParagraphs: [
+      'Spanning established family neighborhoods near Chapman Mountain and Alabama A&M University to expanding subdivisions along Chase Road and Winchester Road, North Huntsville (35810 and 35811) combines quiet suburban lots with convenient access to Downtown Huntsville and Research Park.',
+      'Whether you live in a classic single-story brick ranch with original hardwoods or a newly built open-concept subdivision home off Winchester Road, daily dust, kitchen grease, and hard-water bathroom scale accumulate fast during busy work and school weeks.',
+      'Mojo Cleaning brings the same insured, documented 37-point Recurring, 47-point Deep, 56-point Move-In/Move-Out, and Post-Construction checklists across every street in 35810 and 35811—always fully stocked with HEPA vacuums and microfiber systems.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'Full 35810 & 35811 Coverage',
+        title: 'Direct Routing With Zero Travel Fees',
+        detail:
+          'We dispatch directly across North Huntsville, Chase, and Winchester Road Monday through Friday and Saturdays by appointment.',
+      },
+      {
+        badge: 'Every Home Stage',
+        title: 'Ranches, Townhomes & New Subdivisions',
+        detail:
+          'From post-construction drywall dust extraction in new Northeast builds to seasonal deep resets in classic brick homes, every quote matches your home.',
+      },
+      {
+        badge: 'Transparent & Insured',
+        title: 'Supplies Provided & 48-Hour Guarantee',
+        detail:
+          'No long-term contracts, no supply runs, optional eco-friendly pet-safe solutions, and our written 48-Hour Happiness Guarantee.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Affordable weekly, biweekly, or monthly 37-point upkeep keeping North Huntsville kitchens, baths, and floors consistently fresh.',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point intensive clean restoring baseboards, cabinet exteriors, range hoods, ceiling fans, and bathroom tile throughout 35810 and 35811.',
+      },
+      {
+        serviceId: 'move-out-cleaning',
+        localAngle:
+          '56-point vacant lease and home-sale turnover cleaning with itemized receipts for landlords and property managers.',
+      },
+    ],
+    schedulingNote:
+      'Verified Huntsville hub coverage across ZIP codes 35810 and 35811 Monday–Friday (8:00 AM – 6:00 PM) and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-nhsv-1',
+        question: 'Does Mojo Cleaning serve ZIP code 35810 as well as 35811?',
+        answer:
+          'Yes! Both 35810 and 35811—including North Huntsville, Chapman Mountain, Chase Road, and Winchester Road—are inside our verified Huntsville service area with zero travel fees.',
+        category: 'location',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-nhsv-2',
+        question: 'Can I book a one-time Deep Clean or Move-Out Clean in 35810 without recurring visits?',
+        answer:
+          'Yes. Every service—including our 47-point Deep Clean and 56-point Move-In/Move-Out Clean—can be booked as a standalone one-time appointment.',
+        category: 'pricing_booking',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-nhsv-3',
+        question: 'Do your cleaners bring their own vacuums, mops, and cleaning sprays?',
+        answer:
+          'Yes—we bring commercial HEPA vacuums, clean color-coded microfiber cloths, mop systems, and surface-safe cleaners (including non-toxic options on request).',
+        category: 'general',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-nhsv-4',
+        question: 'How soon can I receive a custom estimate for my North Huntsville home?',
+        answer:
+          'Complete our quick quote form below or call/text (256) 418-8199 with your home’s bedroom/bathroom count and preferred checklist tier for a fast written estimate.',
+        category: 'pricing_booking',
+        locationId: 'huntsville-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'heritage-plantation',
+    parentLocationId: 'madison-al',
+    urlPath: '/madison-al/heritage-plantation/',
+    name: 'Heritage Plantation & County Line',
+    displayArea: 'Heritage Plantation & County Line Rd, Madison, AL',
+    zipCodes: ['35756', '35758'],
+    corridors: [
+      'Heritage Plantation & Mill Road Subdivisions',
+      'County Line Road, Hardiman Road & Browns Ferry Road',
+      'West Madison Master-Planned Family Communities',
+      'James Clemens High School Corridor (35756 / 35758)',
+    ],
+    title: 'House Cleaning: Heritage Plantation, Madison (35758) | Mojo',
+    metaDescription:
+      'Insured house cleaning in Heritage Plantation & County Line Rd, Madison (35756, 35758). Family biweekly plans, 47-pt deep cleans & 48-hr guarantee.',
+    h1: 'House Cleaning in Heritage Plantation & County Line Rd, Madison',
+    eyebrow: 'Heritage Plantation & County Line Corridor • Madison (35756 / 35758)',
+    heroLead:
+      'Dependable, insured residential cleaning built for busy families in Heritage Plantation, Mill Road, and County Line Road communities in Madison (35756 & 35758). Consistent two-specialist teams, 56-point checklists, and our 48-Hour Guarantee.',
+    primaryQuery: 'house cleaning heritage plantation madison al',
+    secondaryQueries: [
+      'house cleaners county line road madison al',
+      'maid service mill road madison 35758',
+      'biweekly house cleaning heritage plantation al',
+      'deep cleaning west madison 35756',
+    ],
+    architectureHeading:
+      'Built for Spacious Two-Story Family Homes in Heritage Plantation & West Madison',
+    architectureParagraphs: [
+      'Centered along Mill Road and County Line Road near James Clemens High School, Heritage Plantation and surrounding West Madison subdivisions (35756 and 35758) are packed with active multi-bedroom brick homes featuring open kitchen islands, upstairs bonus rooms, playrooms, and 3-to-4+ bathrooms.',
+      'Between Madison City Schools calendars, sports practices, backyard pets, and commutes toward Research Park or I-565, weekend housecleaning quickly turns into a half-day chore. Standard rush-cleaners often overlook kitchen cabinet drips, kids’ bath grout, and dusty bonus-room baseboards.',
+      'Mojo Cleaning dispatches vetted Madison crews into Heritage Plantation and County Line Road every week—arriving fully stocked with HEPA vacuums, pet-friendly eco-options on request, and written 37-point, 47-point, or 56-point checklists.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'Multi-Bath Family Homes',
+        title: 'Kitchen Islands, Playrooms & Kids’ Baths',
+        detail:
+          'We sanitize kitchen prep surfaces, scrub soap scale in multiple tubs and showers, vacuum carpeted stairs edge-to-edge, and mop main-level floors streak-free.',
+      },
+      {
+        badge: 'Pet & Kid Friendly',
+        title: 'HEPA Hair Removal & Non-Toxic Sprays',
+        detail:
+          'Commercial HEPA filtration pulls fine pet dander from rugs and baseboards, with gentle non-toxic formulas available upon request for young families.',
+      },
+      {
+        badge: 'Zero Contracts',
+        title: 'Predictable Biweekly & Seasonal Resets',
+        detail:
+          'Start with a 47-point Deep Clean and switch to effortless weekly or biweekly care—pause or adjust anytime around family travel.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Our #1 Heritage Plantation service—consistent weekly or biweekly 37-point maintenance that hands your Saturday back to your family.',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point top-to-bottom refresh covering wide baseboards, kitchen cabinet exteriors, ceiling fans, blinds, and tile grout across 35756 and 35758.',
+      },
+      {
+        serviceId: 'move-in-cleaning',
+        localAngle:
+          '56-point empty-home sanitization inside every cabinet, pantry shelf, closet, oven, and fridge before relocating families unpack in West Madison.',
+      },
+    ],
+    schedulingNote:
+      'Regular Madison routes across Heritage Plantation, Mill Rd & County Line Rd (35756 / 35758) Monday–Friday and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-hp-1',
+        question: 'Do you serve both sides of County Line Road near Heritage Plantation?',
+        answer:
+          'Yes! We serve both the Madison County and Limestone County sides of County Line Road across 35756 and 35758, including Heritage Plantation and Mill Road neighborhoods.',
+        category: 'location',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-hp-2',
+        question: 'Can we start with a Deep Clean before switching to biweekly visits?',
+        answer:
+          'Yes—most Heritage Plantation families begin with a 47-point Deep Clean to reset baseboards, cabinet fronts, and showers, then maintain that standard on a biweekly 37-point plan.',
+        category: 'pricing_booking',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-hp-3',
+        question: 'Do you clean homes with multiple dogs or cats in Heritage Plantation?',
+        answer:
+          'Absolutely. We use HEPA vacuums for pet hair and offer non-toxic, eco-friendly product options—just include any pet-gate notes when requesting your estimate.',
+        category: 'general',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-hp-4',
+        question: 'Are your Madison cleaners insured and background-checked?',
+        answer:
+          'Yes. Mojo Cleaning LLC carries full liability insurance, vets every specialist thoroughly, and backs every visit with our 48-Hour Happiness Guarantee.',
+        category: 'guarantee_trust',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'mill-creek',
+    parentLocationId: 'madison-al',
+    urlPath: '/madison-al/mill-creek/',
+    name: 'Mill Creek & Balch Road',
+    displayArea: 'Mill Creek & Balch Rd, Madison, AL',
+    zipCodes: ['35758', '35757'],
+    corridors: [
+      'Mill Creek Crossing & Gillespie Road Subdivisions',
+      'Balch Road, Gooch Lane & Browns Ferry Road',
+      'Central & North-Central Madison Family Corridors',
+      'Madison Hospital & Highway 72 South Access (35758 / 35757)',
+    ],
+    title: 'House Cleaning in Mill Creek & Balch Rd, Madison | Mojo',
+    metaDescription:
+      'Insured house cleaning in Mill Creek, Balch Rd & Gillespie Rd, Madison (35758, 35757). Recurring, deep & move-in/out cleans backed by 48-hr guarantee.',
+    h1: 'House Cleaning Service in Mill Creek & Balch Rd, Madison, AL',
+    eyebrow: 'Mill Creek, Balch Rd & Gillespie Rd • Madison (35758 / 35757)',
+    heroLead:
+      'Thorough, dependable residential cleaning tailored to busy two-story family homes across Mill Creek, Balch Road, Gooch Lane, and Gillespie Road in Madison (35758 & 35757). All supplies provided and backed by our 48-Hour Guarantee.',
+    primaryQuery: 'house cleaning mill creek madison al',
+    secondaryQueries: [
+      'house cleaners balch road madison al',
+      'maid service gillespie road madison 35758',
+      'deep house cleaning mill creek 35758',
+      'move out cleaning balch road madison',
+    ],
+    architectureHeading:
+      'Methodical Top-to-Bottom Care for Active Mill Creek & Balch Road Households',
+    architectureParagraphs: [
+      'Tucked between Highway 72, Balch Road, and Gillespie Road, Mill Creek and its neighboring subdivisions form the family heart of Madison (35758 and 35757)—home to spacious brick colonials, craftsman two-stories, open family kitchens, and busy healthcare and engineering households.',
+      'High-traffic foyers, mudrooms, quartz kitchen islands, and multi-bath upstairs corridors take a beating during the school year. Rather than leaving missed corners or hazy mopping streaks, our trained two-specialist teams clean room by room from a written checklist.',
+      'From one-time 47-point Deep Cleans before hosting family to contract-free biweekly maintenance and 56-point Move-In/Move-Out turnovers, Mojo Cleaning keeps Mill Creek and Balch Road homes calm, sanitized, and welcoming.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'School-Year Rhythm',
+        title: 'Reliable Weekday & Friday Reset Windows',
+        detail:
+          'Lock in a predictable morning or afternoon window with keyless smart-lock entry so your home is completely refreshed before the weekend begins.',
+      },
+      {
+        badge: 'Hardwood, Tile & Carpet',
+        title: 'Multi-Surface Floor & Staircase Detailing',
+        detail:
+          'HEPA edge-vacuuming on stairs and rugs paired with residue-free damp microfiber mopping keeps hardwoods, LVP, and kitchen tile spotless.',
+      },
+      {
+        badge: 'Written Accountability',
+        title: '37-, 47- & 56-Point Checklists + Guarantee',
+        detail:
+          'Know every included task before arrival—and rely on our 48-Hour Happiness Guarantee if any item needs a complimentary touch-up.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Consistent weekly or biweekly 37-point cleaning designed for busy Mill Creek, Balch Rd, and Gillespie Rd families.',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point intensive refresh tackling cabinet doors, baseboards, ceiling fans, light switch plates, and bathroom grout lines.',
+      },
+      {
+        serviceId: 'move-out-cleaning',
+        localAngle:
+          '56-point vacant home sale and rental turnover cleaning across central Madison with itemized documentation.',
+      },
+    ],
+    schedulingNote:
+      'Dedicated central Madison routes across Mill Creek, Balch Rd & Gillespie Rd (35758 / 35757) Monday–Friday and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-mck-1',
+        question: 'Which neighborhoods around Balch Road and Gillespie Road do you cover?',
+        answer:
+          'We cover all subdivisions along Balch Road, Gillespie Road, Gooch Lane, Browns Ferry Road, and Mill Creek across ZIP codes 35758 and 35757.',
+        category: 'location',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-mck-2',
+        question: 'Can I customize which rooms are cleaned during recurring Madison appointments?',
+        answer:
+          'Yes! You can exclude unused guest bedrooms or bonus rooms—or rotate them periodically—so your recurring quote fits your household priorities.',
+        category: 'pricing_booking',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-mck-3',
+        question: 'Can you add inside-oven or inside-refrigerator cleaning to a Deep Clean?',
+        answer:
+          'Yes. Interior oven and refrigerator detailing are standard in Move-In/Move-Out cleans and available anytime as requested add-ons for Deep or Recurring visits.',
+        category: 'service',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-mck-4',
+        question: 'Do you bring eco-friendly cleaning supplies for households near Madison Hospital?',
+        answer:
+          'Yes—all equipment and supplies are provided, and non-toxic, pet-safe eco-friendly formulas are available upon request.',
+        category: 'general',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'downtown-madison',
+    parentLocationId: 'madison-al',
+    urlPath: '/madison-al/downtown-madison/',
+    name: 'Historic Downtown Madison',
+    displayArea: 'Historic Downtown Madison, AL',
+    zipCodes: ['35758'],
+    corridors: [
+      'Main Street, Wise Street & Historic Village District',
+      'Sullivan Street (AL-255) & Martin Street',
+      'Dublin Park & Old Madison Pike Corridor',
+      'Central Madison Restored Homes & Townhomes (35758)',
+    ],
+    title: 'House Cleaning in Downtown Madison, AL (35758) | Mojo',
+    metaDescription:
+      'Insured house cleaning in Historic Downtown Madison, Main St & Dublin Park (35758). Gentle wood & trim care, deep cleans & 48-hr guarantee.',
+    h1: 'House Cleaning in Historic Downtown Madison & Main St (35758)',
+    eyebrow: 'Historic Downtown Madison, Sullivan St & Dublin Park • 35758',
+    heroLead:
+      'Thoughtful, surface-safe residential house cleaning for restored historic homes, charming cottages, and townhomes around Main Street, Sullivan Street, and Dublin Park in Downtown Madison (35758).',
+    primaryQuery: 'house cleaning downtown madison al',
+    secondaryQueries: [
+      'house cleaners main street madison al',
+      'maid service sullivan street madison 35758',
+      'historic home cleaning madison al',
+      'deep cleaning dublin park madison al',
+    ],
+    architectureHeading:
+      'Attentive, Preservation-Minded Care for Downtown Madison’s Classic Homes & Cottages',
+    architectureParagraphs: [
+      'Anchored by tree-lined Main Street, historic 19th- and early-20th-century residences, renovated Southern cottages, and quiet streets around Dublin Park, Historic Downtown Madison (35758) pairs timeless village charm with walkable convenience.',
+      'Older wood floors, tall baseboards, vintage built-in cabinetry, and remodeled farmhouse kitchens benefit from calm, scratch-safe cleaning methods rather than harsh chemicals or overly wet string mops.',
+      'Mojo Cleaning brings insured, background-checked specialists into Downtown Madison every week—delivering barely damp microfiber floor care, careful hand-dusting around custom trim, and our documented 37-, 47-, or 56-point room checklists.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'Historic & Restored Charm',
+        title: 'Wood-Safe Floors, Built-Ins & Wide Baseboards',
+        detail:
+          'We vacuum dust with soft-bristle HEPA attachments and damp-mop with residue-free neutral solutions to protect original wood planks and painted trim.',
+      },
+      {
+        badge: 'Village & Townhome Living',
+        title: 'Right-Sized Quotes for Every Floor Plan',
+        detail:
+          'Whether your home is a cozy two-bedroom Main Street cottage or a multi-story restored Victorian, every quote matches your exact rooms and needs.',
+      },
+      {
+        badge: 'Renovation & Turnover Ready',
+        title: 'Post-Remodel & Move-In/Out Detailing',
+        detail:
+          'Updating a Downtown Madison kitchen or preparing a closing? Our HEPA post-construction and 56-point empty-home cleans leave every cabinet spotless.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Calm, consistent weekly or biweekly 37-point cleaning for Downtown Madison cottages, historic homes, and Dublin Park residences.',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point top-to-bottom detailing addressing tall baseboards, window sills, cabinet exteriors, lighting fixtures, and bathroom tile.',
+      },
+      {
+        serviceId: 'post-construction-cleaning',
+        localAngle:
+          'Gentle multi-pass HEPA drywall and sawdust extraction after historic renovations or kitchen/bath upgrades in 35758.',
+      },
+    ],
+    schedulingNote:
+      'Consistent central Madison routing across Main St, Sullivan St & Dublin Park (35758) Monday–Friday and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-dmad-1',
+        question: 'Do you clean historic homes and cottages around Main Street in Downtown Madison?',
+        answer:
+          'Yes! Historic Downtown Madison, Main Street, Sullivan Street, and the Dublin Park area (35758) are part of our regular weekly Madison routes.',
+        category: 'location',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-dmad-2',
+        question: 'How do you protect older hardwood floors and painted trim during cleaning?',
+        answer:
+          'We avoid soaking wet mops and harsh abrasives, using soft-brush HEPA vacuuming, barely damp microfiber mop pads, and gentle hand-wiping on trim and millwork.',
+        category: 'service',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-dmad-3',
+        question: 'Can you clean a renovated Downtown Madison home before we move furniture in?',
+        answer:
+          'Yes—book our Post-Construction Cleaning for fine remodel dust extraction or our 56-point Move-In Cleaning for full cabinet, closet, oven, and fridge sanitization.',
+        category: 'service',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-dmad-4',
+        question: 'Are your Downtown Madison house cleanings backed by a satisfaction guarantee?',
+        answer:
+          'Yes. Every visit includes our 48-Hour Happiness Guarantee—notify us within 48 hours if any checklist item was missed and we return to re-clean it free.',
+        category: 'guarantee_trust',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'edgewater',
+    parentLocationId: 'madison-al',
+    urlPath: '/madison-al/edgewater/',
+    name: 'Edgewater & Lady Ann Lake',
+    displayArea: 'Edgewater, Madison, AL',
+    zipCodes: ['35756'],
+    corridors: [
+      'Edgewater, Lady Ann Lake & Waterfront Cul-de-Sacs',
+      'Zierdt Road, Beadle Lane & Redstone Gate 7 Approach',
+      'Lakefront Estates & South Madison Residences',
+      'Town Madison Adjacent Residential Streets (35756)',
+    ],
+    title: 'House Cleaning in Edgewater, Madison, AL (35756) | Mojo',
+    metaDescription:
+      'Insured house cleaning in Edgewater & Lady Ann Lake, Madison (35756). Waterfront home care, Redstone Gate 7 schedules & 48-hr happiness guarantee.',
+    h1: 'House Cleaning Service in Edgewater & Lady Ann Lake (35756)',
+    eyebrow: 'Edgewater Waterfront & Gate 7 Corridor • Madison (35756)',
+    heroLead:
+      'Attentive, insured residential cleaning for lakefront homes, traditional brick residences, and active commuter households in Edgewater around Lady Ann Lake (35756)—minutes from Redstone Arsenal Gate 7.',
+    primaryQuery: 'house cleaning edgewater madison al',
+    secondaryQueries: [
+      'house cleaners edgewater 35756 madison',
+      'maid service lady ann lake madison al',
+      'deep house cleaning edgewater madison',
+      'move out cleaning edgewater 35756',
+    ],
+    architectureHeading:
+      'Tailored Glass, Floor & Humidity-Aware Care for Edgewater’s Lakefront Homes',
+    architectureParagraphs: [
+      'Centered around scenic Lady Ann Lake just off Zierdt Road and minutes from Redstone Arsenal Gate 7, Edgewater (35756) stands out in Madison for its quiet waterfront cul-de-sacs, expansive backyard views, generous brick homes, and strong community pride.',
+      'Lakefront living brings abundant natural light across wide hardwood floors, large lakeside windows, sunrooms, and master bath glass—meaning pollen, lake-breeze dust, and soap-scum haze show quickly if not cared for with streak-free microfiber methods.',
+      'Mojo Cleaning dispatches vetted Madison teams along Zierdt Road every week—supporting busy defense, engineering, and military families with keyless weekday schedules, customizable room checklists, and our 48-Hour Happiness Guarantee.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'Lakefront Light & Glass',
+        title: 'Streak-Free Glass, Sunrooms & Floors',
+        detail:
+          'We detail interior sliders, mirrors, frameless showers, and sunlit hardwood or tile floors with clean color-coded microfiber for zero film or streaks.',
+      },
+      {
+        badge: 'Minutes to Gate 7',
+        title: 'Smart-Lock & PCS Turnover Reliability',
+        detail:
+          'Commuting onto Redstone Arsenal or planning a PCS relocation? We handle keypad entry smoothly and deliver 56-point empty-home turnovers with receipts.',
+      },
+      {
+        badge: 'Spacious Layouts',
+        title: 'Custom Multi-Bath & Bonus-Room Scopes',
+        detail:
+          'Include your full home every visit or tailor recurring maintenance around main living spaces and rotate upstairs guest rooms.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Dependable weekly or biweekly 37-point cleaning for Edgewater families and Gate 7 commuters—all supplies included.',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point seasonal deep clean removing window-sill pollen, shower mineral film, baseboards, cabinet fronts, and ceiling fan dust.',
+      },
+      {
+        serviceId: 'move-in-cleaning',
+        localAngle:
+          '56-point empty-home sanitization before moving into your Edgewater waterfront or cul-de-sac residence.',
+      },
+    ],
+    schedulingNote:
+      'Regular South Madison routing across Edgewater, Lady Ann Lake & Zierdt Rd (35756) Monday–Friday and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-ew-1',
+        question: 'Does Mojo Cleaning regularly serve Edgewater and Beadle Lane in 35756?',
+        answer:
+          'Yes! Edgewater, Lady Ann Lake, Beadle Lane, and Zierdt Road (35756) are on our weekly Madison cleaning routes.',
+        category: 'location',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-ew-2',
+        question: 'Can you schedule cleanings while we are on base at Redstone Arsenal?',
+        answer:
+          'Yes. Share a smart-lock or garage keypad code when scheduling and our background-checked team will complete your checklist and secure your home upon leaving.',
+        category: 'pricing_booking',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-ew-3',
+        question: 'Do you offer inspection-ready Move-Out Cleaning for Edgewater rentals or sales?',
+        answer:
+          'Yes—our 56-point Move-Out Clean includes inside all empty cabinets, drawers, closets, oven, and refrigerator plus an itemized digital receipt.',
+        category: 'service',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-ew-4',
+        question: 'Are eco-friendly, pet-safe cleaning products available in Edgewater?',
+        answer:
+          'Yes. Just let us know in your quote form and our crew will bring non-toxic, family- and pet-friendly cleaning formulas.',
+        category: 'general',
+        locationId: 'madison-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'canebrake',
+    parentLocationId: 'athens-al',
+    urlPath: '/athens-al/canebrake/',
+    name: 'Canebrake & Lindsay Lane',
+    displayArea: 'Canebrake & Lindsay Lane, Athens, AL',
+    zipCodes: ['35613'],
+    corridors: [
+      'Canebrake Golf Club & Custom Estate Streets',
+      'Lindsay Lane North & South Residential Corridors',
+      'Nick Davis Road & East Limestone Subdivisions',
+      'US-72 East & Canebrake Corridor (35613)',
+    ],
+    title: 'House Cleaning in Canebrake & Lindsay Ln, Athens | Mojo',
+    metaDescription:
+      'Insured house cleaning in Canebrake Golf Community & Lindsay Lane, Athens (35613). Custom home recurring care, 47-pt deep cleans & 48-hr guarantee.',
+    h1: 'House Cleaning in Canebrake & Lindsay Lane, Athens (35613)',
+    eyebrow: 'Canebrake Golf Community & Lindsay Lane • Athens (35613)',
+    heroLead:
+      'Attentive, insured residential cleaning for custom golf-course homes in Canebrake and spacious family subdivisions along Lindsay Lane and Nick Davis Road in Athens (35613)—all supplies provided and backed by our 48-Hour Guarantee.',
+    primaryQuery: 'house cleaning canebrake athens al',
+    secondaryQueries: [
+      'house cleaners lindsay lane athens al',
+      'maid service canebrake 35613',
+      'deep house cleaning canebrake athens',
+      'recurring cleaning east limestone 35613',
+    ],
+    architectureHeading:
+      'Unhurried Detailing for Canebrake Golf-Course Estates & Lindsay Lane Family Homes',
+    architectureParagraphs: [
+      'Built around the championship Canebrake Club golf course and the booming Lindsay Lane residential corridor, East Athens (35613) showcases expansive custom brick residences, gourmet stone kitchens, sweeping entry foyers, screened porches, and multi-suite layouts.',
+      'Maintaining 3,000+ square feet of natural stone counters, glass pendant fixtures, tall trim, and multiple guest bathrooms takes systematic care rather than hasty wiping. Between commuting along US-72 or I-65 and active Limestone County family schedules, homeowners want a trustworthy crew that delivers the exact same standard every visit.',
+      'Mojo Cleaning brings insured, background-checked two-specialist teams to Canebrake and Lindsay Lane with written 37-point Recurring, 47-point Deep, 56-point Move-In/Move-Out, and Post-Construction checklists.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'Canebrake Custom Finishes',
+        title: 'Stone Islands, Custom Cabinetry & Hardwoods',
+        detail:
+          'We use pH-neutral stone cleaners, damp microfiber floor pads, and careful hand-wiping on cabinetry, glass pendants, and wide baseboards.',
+      },
+      {
+        badge: 'Multi-Suite Floor Plans',
+        title: 'Flexible Room & Guest-Wing Rotation',
+        detail:
+          'Keep main entertaining spaces, chef’s kitchens, and primary suites pristine biweekly while rotating upstairs guest bedrooms or bonus rooms.',
+      },
+      {
+        badge: 'Lindsay Lane New Builds',
+        title: 'HEPA Post-Construction & Move-In Care',
+        detail:
+          'Closing on a newly built or renovated home off Lindsay Lane or Nick Davis Rd? We extract fine builder dust safely before your movers unload.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Tailored weekly or biweekly 37-point estate and family home upkeep across Canebrake and Lindsay Lane (35613).',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point top-to-bottom refresh ideal before holidays, entertaining, or kicking off recurring maintenance in 35613.',
+      },
+      {
+        serviceId: 'post-construction-cleaning',
+        localAngle:
+          'Multi-pass HEPA drywall dust removal for custom builds and kitchen/bath remodels around Canebrake and East Athens.',
+      },
+    ],
+    schedulingNote:
+      'Dedicated Athens & East Limestone routes across Canebrake & Lindsay Lane (35613) Monday–Friday and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-cb-1',
+        question: 'Does Mojo Cleaning serve Canebrake Club and neighborhoods along Lindsay Lane?',
+        answer:
+          'Yes! Canebrake, Lindsay Lane, Nick Davis Road, and surrounding East Athens (35613) neighborhoods are inside our verified Athens service area.',
+        category: 'location',
+        locationId: 'athens-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-cb-2',
+        question: 'Are your cleaners careful with marble, granite, and wide-plank hardwood floors?',
+        answer:
+          'Yes. We use pH-appropriate neutral stone solutions and barely damp microfiber mop pads—never abrasive scouring pads or soaking string mops.',
+        category: 'service',
+        locationId: 'athens-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-cb-3',
+        question: 'Can we customize recurring visits to skip rarely used upstairs guest rooms?',
+        answer:
+          'Absolutely. We tailor your written estimate around your active rooms and can rotate guest rooms or bonus suites whenever you expect visitors.',
+        category: 'pricing_booking',
+        locationId: 'athens-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-cb-4',
+        question: 'Do you bring all supplies and HEPA vacuums out to Athens (35613)?',
+        answer:
+          'Yes—our insured team arrives completely self-sufficient with HEPA vacuums, clean microfiber cloths, and surface-safe cleaners (including eco-friendly options upon request).',
+        category: 'general',
+        locationId: 'athens-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'downtown-athens',
+    parentLocationId: 'athens-al',
+    urlPath: '/athens-al/downtown-athens/',
+    name: 'Historic Downtown Athens',
+    displayArea: 'Historic Downtown Athens, AL',
+    zipCodes: ['35611'],
+    corridors: [
+      'Limestone County Courthouse Square & Market Street',
+      'Beaty Historic District & Houston Historic District',
+      'Athens State University & Pryor Street Corridor',
+      'Hobbs Street & Classic West/Central Athens Homes (35611)',
+    ],
+    title: 'House Cleaning in Historic Downtown Athens (35611) | Mojo',
+    metaDescription:
+      'Insured house cleaning in Historic Downtown Athens, Beaty & Houston Districts (35611). Vintage hardwood & trim care, deep cleans & 48-hr guarantee.',
+    h1: 'House Cleaning in Historic Downtown Athens & The Square (35611)',
+    eyebrow: 'Historic Districts & Courthouse Square • Athens (35611)',
+    heroLead:
+      'Gentle, surface-safe residential house cleaning for antebellum and Victorian residences in the Beaty and Houston Historic Districts, brick ranches near Athens State University, and homes around The Square (35611).',
+    primaryQuery: 'house cleaning downtown athens al',
+    secondaryQueries: [
+      'house cleaners 35611 athens al',
+      'historic home cleaning athens alabama',
+      'maid service near athens square 35611',
+      'deep house cleaning beathy district athens',
+    ],
+    architectureHeading:
+      'Respectful, Thorough Care for Athens’ Historic Districts & Established Neighborhoods',
+    architectureParagraphs: [
+      'Centered around the Limestone County Courthouse Square and Athens State University, Downtown Athens (35611) is celebrated for the Beaty and Houston Historic Districts—lined with grand Southern front porches, original heart-pine and oak floors, tall baseboards, vintage woodwork, and established mid-century brick homes.',
+      'Historic and classic homes reward attentive, low-moisture care. Harsh cleaners and rushed wiping dull painted moldings, leave streaks on original glass, and miss dust resting atop tall mantels, door frames, and paneled cabinetry.',
+      'Mojo Cleaning brings background-checked, insured residential specialists into ZIP 35611 with soft-bristle HEPA vacuums, barely damp microfiber floor care, and transparent 37-point, 47-point, or 56-point room checklists backed by our 48-Hour Guarantee.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'Beaty & Houston Districts',
+        title: 'Original Hardwood & Historic Trim Safety',
+        detail:
+          'We clean original wood floors with barely damp microfiber pads and hand-wipe wide baseboards, door frames, and window sills carefully during Deep Cleans.',
+      },
+      {
+        badge: 'All 35611 Residences',
+        title: 'Historic Homes, Ranches & Renovated Cottages',
+        detail:
+          'Every Athens estimate is customized to your exact square footage, bathrooms, and priorities rather than a one-size-fits-all template.',
+      },
+      {
+        badge: 'Trusted & Insured',
+        title: 'Vetted Local Team & 48-Hour Guarantee',
+        detail:
+          'Enjoy contract-free weekly or biweekly care, standalone seasonal Deep Cleans, or 56-point Move-In/Move-Out turnovers protected by our written guarantee.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Steady weekly, biweekly, or monthly 37-point maintenance keeping Downtown Athens homes crisp and welcoming.',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point top-to-bottom refresh ideal for spring cleaning, holiday hosting, or pre-listing photography in 35611.',
+      },
+      {
+        serviceId: 'move-in-cleaning',
+        localAngle:
+          '56-point empty-home sanitization covering inside every cabinet, pantry, closet, oven, and refrigerator before unpacking.',
+      },
+    ],
+    schedulingNote:
+      'Verified Athens (35611) weekday routing Monday–Friday (8:00 AM – 6:00 PM) and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-dath-1',
+        question: 'Do you serve the Beaty and Houston Historic Districts in ZIP 35611?',
+        answer:
+          'Yes! All of Historic Downtown Athens (35611)—including Courthouse Square, Beaty Historic District, Houston Historic District, and Athens State University neighborhoods—is in our verified Athens service area.',
+        category: 'location',
+        locationId: 'athens-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-dath-2',
+        question: 'Can you clean vintage wood floors and clawfoot tubs without damaging finishes?',
+        answer:
+          'Yes. We use gentle non-abrasive bath cleansers and barely damp microfiber mopping with neutral cleaners so older finishes stay protected.',
+        category: 'service',
+        locationId: 'athens-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-dath-3',
+        question: 'Can I schedule a one-time Deep Clean before hosting guests in Athens?',
+        answer:
+          'Yes—our 47-point Deep Clean can be booked anytime as a standalone one-time service with no recurring obligation.',
+        category: 'pricing_booking',
+        locationId: 'athens-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-dath-4',
+        question: 'Do you offer Move-Out Cleaning with receipts for 35611 rentals?',
+        answer:
+          'Yes. Every 56-point Move-Out Clean includes inside cabinets, drawers, closets, oven, and refrigerator plus an itemized digital receipt.',
+        category: 'service',
+        locationId: 'athens-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'east-athens',
+    parentLocationId: 'athens-al',
+    urlPath: '/athens-al/east-athens/',
+    name: 'East Athens & US-72 Corridor',
+    displayArea: 'East Athens & US-72 Corridor, AL',
+    zipCodes: ['35613'],
+    corridors: [
+      'US-72 East & I-65 Exit 351 Residential Corridor',
+      'Huntsville-Brownsferry Road & New-Build Subdivisions',
+      'Capshaw Road, Mooresville Road & Limestone-Madison Border',
+      'East Athens Commuter Neighborhoods (35613)',
+    ],
+    title: 'House Cleaning in East Athens & US-72, AL (35613) | Mojo',
+    metaDescription:
+      'Insured house cleaning in East Athens, US-72 & Huntsville-Brownsferry Rd (35613). New-build dust removal, biweekly care & 48-hr guarantee.',
+    h1: 'House Cleaning in East Athens & US-72 Corridor (35613)',
+    eyebrow: 'East Athens, I-65 & Huntsville-Brownsferry • 35613',
+    heroLead:
+      'Dependable, insured residential cleaning for rapidly growing subdivisions and commuter households along East Athens, US-72, I-65, and Huntsville-Brownsferry Road (35613). Ideal for new builds, LVP floor care, and weekly/biweekly upkeep.',
+    primaryQuery: 'house cleaning east athens al',
+    secondaryQueries: [
+      'house cleaners 35613 athens al',
+      'post construction cleaning east athens al',
+      'maid service huntsville brownsferry road',
+      'move in cleaning 35613 athens al',
+    ],
+    architectureHeading:
+      'Built for Fast-Growing East Athens New Construction & Madison/Huntsville Commuters',
+    architectureParagraphs: [
+      'East Athens (35613)—stretching from I-65 east along US-72, Capshaw Road, and Huntsville-Brownsferry Road toward the Madison line—is one of North Alabama’s fastest-growing residential corridors, filled with brand-new single-family subdivisions, open-concept LVP living areas, and dual-career commuters.',
+      'Ongoing subdivision growth brings two constant home-care challenges: fine red-clay soil tracked across entryways and new-build drywall dust settling inside fresh kitchen cabinets, window tracks, and bathroom vents.',
+      'Mojo Cleaning brings commercial HEPA vacuums, streak-free LVP and quartz care, and keypad-friendly weekday arrival windows right to East Athens (35613)—whether you need post-construction detailing before closing or steady biweekly maintenance.',
+    ],
+    careFocusCards: [
+      {
+        badge: '35613 New Construction',
+        title: 'Multi-Pass HEPA Builder-Dust Extraction',
+        detail:
+          'We remove fine sheetrock and sawdust from inside new cabinets, drawers, closet shelves, air vents, and LVP seams without scratching brand-new surfaces.',
+      },
+      {
+        badge: 'Huntsville & Madison Commuters',
+        title: 'Keyless Weekday Service Windows',
+        detail:
+          'Commuting along US-72 or I-65/I-565? Provide a garage or smart-lock code and walk home to a completely refreshed residence.',
+      },
+      {
+        badge: 'Modern Open Plans',
+        title: 'Streak-Free LVP, Quartz & Stainless Care',
+        detail:
+          'Residue-free pH-neutral damp microfiber mopping eliminates hazy footprints and red-clay film across open-concept main floors.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'post-construction-cleaning',
+        localAngle:
+          'Tailored for brand-new homes along Huntsville-Brownsferry Rd, Capshaw Rd, and US-72 before move-in day.',
+      },
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Contract-free weekly or biweekly 37-point cleaning keeping busy East Athens commuter homes effortlessly clean.',
+      },
+      {
+        serviceId: 'move-in-cleaning',
+        localAngle:
+          '56-point empty-home sanitization covering inside cabinets, pantries, closets, oven, and refrigerator across 35613.',
+      },
+    ],
+    schedulingNote:
+      'Regular Limestone-Madison border routing across East Athens & ZIP 35613 Monday–Friday and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-eath-1',
+        question: 'Do you cover new subdivisions along Huntsville-Brownsferry Road and Capshaw Road?',
+        answer:
+          'Yes! East Athens (35613)—including US-72, I-65 Exit 351, Huntsville-Brownsferry Road, and Capshaw Road—is on our verified Athens & Madison border routes.',
+        category: 'location',
+        locationId: 'athens-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-eath-2',
+        question: 'Can you remove fine drywall dust from a brand-new 35613 home before move-in?',
+        answer:
+          'Yes. Our Post-Construction Cleaning uses multi-pass HEPA vacuuming and microfiber detailing inside cabinets, closets, window tracks, and across new floors.',
+        category: 'service',
+        locationId: 'athens-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-eath-3',
+        question: 'How do you keep LVP flooring from looking streaky or dull?',
+        answer:
+          'We HEPA-vacuum all grit first, then damp-mop with residue-free neutral floor cleaner and fresh microfiber pads—never steam mops or waxy coatings.',
+        category: 'service',
+        locationId: 'athens-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-eath-4',
+        question: 'Are your East Athens appointments covered by your 48-Hour Guarantee?',
+        answer:
+          'Yes—every visit across 35613 is insured, bonded, and backed by our 48-Hour Happiness Guarantee.',
+        category: 'guarantee_trust',
+        locationId: 'athens-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'cove-estates',
+    parentLocationId: 'hampton-cove-al',
+    urlPath: '/hampton-cove-al/cove-estates/',
+    name: 'Cove Creek & Hampton Cove Golf',
+    displayArea: 'Cove Creek & Hampton Cove Golf, AL',
+    zipCodes: ['35763'],
+    corridors: [
+      'Hampton Cove Way, Sutton Road & RTJ Golf Trail',
+      'Cove Creek, Little Mountain & Hampton Ridge',
+      'Deford Mill, Susannah & Hampton House Lake Area',
+      'Over-the-Mountain Golf & Lake Subdivisions (35763)',
+    ],
+    title: 'House Cleaning: Hampton Cove Golf & Cove Creek | Mojo',
+    metaDescription:
+      'Insured house cleaning in Cove Creek, Little Mountain & Hampton Cove Golf (35763). Custom multi-bath care, stone & hardwood detailing & 48-hr guarantee.',
+    h1: 'House Cleaning in Cove Creek & Hampton Cove Golf (35763)',
+    eyebrow: 'Hampton Cove Golf, Cove Creek & Little Mountain • 35763',
+    heroLead:
+      'Detail-focused residential cleaning for established golf-course residences, lakeside family homes, and custom brick estates throughout Cove Creek, Little Mountain, Hampton Ridge, and the RTJ Golf Trail in Hampton Cove (35763).',
+    primaryQuery: 'house cleaning cove creek hampton cove al',
+    secondaryQueries: [
+      'house cleaners hampton cove golf 35763',
+      'maid service little mountain hampton cove',
+      'deep house cleaning hampton ridge 35763',
+      'biweekly cleaning sutton road hampton cove',
+    ],
+    architectureHeading:
+      'Consistent, Surface-Safe Care for Hampton Cove’s Golf, Lake & Mountain-View Subdivisions',
+    architectureParagraphs: [
+      'Surrounding the Robert Trent Jones Golf Trail and Hampton House lakes, Cove Creek, Little Mountain, and Hampton Ridge (35763) feature gracious multi-story family residences with sunlit great rooms, expansive kitchen islands, multiple guest baths, and lush mountain backdrops.',
+      'Between active school and sports calendars at Hampton Cove schools and weekend entertaining overlooking the course or lakes, keeping 3-to-5 bathrooms, hardwood foyers, and tall trim spotless demands a disciplined checklist rather than a rushed cleaning visit.',
+      'Mojo Cleaning dispatches vetted two-specialist crews over Cecil Ashburn Drive into Hampton Cove throughout the week—delivering residue-free hardwood and stone care, customizable room rotations, and our 48-Hour Happiness Guarantee.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'RTJ Golf & Lake Homes',
+        title: 'Kitchen Islands, Glass Showers & Trim',
+        detail:
+          'We polish stone counters, descale frameless glass showers, hand-wipe cabinet fronts during Deep Cleans, and keep sunlit floors gleaming.',
+      },
+      {
+        badge: 'Active Cove Families',
+        title: 'Predictable Biweekly & Friday Resets',
+        detail:
+          'Lock in reliable weekday arrival windows with smart-lock access so your home is effortlessly reset before weekend golf or family gatherings.',
+      },
+      {
+        badge: 'Multi-Bath Flexibility',
+        title: 'Custom Scopes Around How You Live',
+        detail:
+          'Focus regular visits on active main living spaces and kids’ baths while rotating formal living rooms or guest suites on your preferred cadence.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Weekly or biweekly 37-point care tailored to Hampton Cove Golf, Cove Creek, and Little Mountain family floor plans.',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point top-to-bottom reset scrubbing shower glass, tile grout, wide baseboards, cabinet exteriors, and overhead fixtures.',
+      },
+      {
+        serviceId: 'move-in-cleaning',
+        localAngle:
+          '56-point vacant home sanitization covering inside all cabinets, pantries, closets, double ovens, and refrigerators prior to move-in.',
+      },
+    ],
+    schedulingNote:
+      'Dedicated over-the-mountain routes across Hampton Cove Golf, Cove Creek & Little Mountain (35763) Monday–Friday and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-ce-1',
+        question: 'Which Hampton Cove neighborhoods around Sutton Road do you serve?',
+        answer:
+          'We serve all Hampton Cove (35763) subdivisions including Cove Creek, Little Mountain, Hampton Ridge, Deford Mill, Susannah, and communities bordering the RTJ Golf Trail.',
+        category: 'location',
+        locationId: 'hampton-cove-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-ce-2',
+        question: 'Do you use safe cleaners on marble, granite, and wide-plank hardwood flooring?',
+        answer:
+          'Yes—we pair pH-neutral stone solutions with barely damp microfiber mopping and happily accommodate any specialty stone or wood product you prefer.',
+        category: 'service',
+        locationId: 'hampton-cove-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-ce-3',
+        question: 'Can we book a one-time Deep Clean before hosting family or listing our home?',
+        answer:
+          'Yes! Our 47-point Deep House Cleaning can be booked standalone with zero recurring obligation.',
+        category: 'pricing_booking',
+        locationId: 'hampton-cove-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-ce-4',
+        question: 'Are pets welcome during our Hampton Cove cleaning appointment?',
+        answer:
+          'Absolutely. Let us know about your pets when requesting a quote, and ask for our non-toxic, eco-friendly cleaning option anytime.',
+        category: 'general',
+        locationId: 'hampton-cove-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
+  },
+  {
+    slug: 'natures-cove',
+    parentLocationId: 'owens-cross-roads-al',
+    urlPath: '/owens-cross-roads-al/natures-cove/',
+    name: 'Nature’s Cove & Taylor Road',
+    displayArea: 'Nature’s Cove & Owens Cross Roads, AL',
+    zipCodes: ['35763'],
+    corridors: [
+      'Nature’s Cove & Taylor Road New-Build Subdivisions',
+      'US-431 Valley Corridor & Eastern Madison County',
+      'Flint River & Old Highway 431 Residential Streets',
+      'Owens Cross Roads Family Neighborhoods (35763)',
+    ],
+    title: 'House Cleaning in Nature’s Cove & Taylor Rd (35763) | Mojo',
+    metaDescription:
+      'Insured house cleaning in Nature’s Cove & Taylor Rd, Owens Cross Roads (35763). New-build HEPA dust removal, LVP floor care & 48-hr guarantee.',
+    h1: 'House Cleaning in Nature’s Cove & Taylor Rd, Owens Cross Roads',
+    eyebrow: 'Nature’s Cove, Taylor Rd & US-431 Valley • 35763',
+    heroLead:
+      'Reliable, insured residential cleaning built for modern new-construction homes and growing family subdivisions along Nature’s Cove, Taylor Road, and US-431 in Owens Cross Roads (35763). HEPA dust extraction, streak-free LVP care, and our 48-Hour Guarantee.',
+    primaryQuery: 'house cleaning natures cove owens cross roads',
+    secondaryQueries: [
+      'house cleaners taylor road 35763',
+      'post construction cleaning natures cove al',
+      'move in cleaning owens cross roads 35763',
+      'maid service us 431 owens cross roads al',
+    ],
+    architectureHeading:
+      'HEPA Dust Control & Streak-Free Floor Care for New Valley Homes in Nature’s Cove',
+    architectureParagraphs: [
+      'Set against the green mountain ridges off Taylor Road and US-431, Nature’s Cove and neighboring Owens Cross Roads subdivisions (35763) attract families who love modern open-concept floor plans, crisp white or stained cabinetry, expansive LVP flooring, and peaceful valley views.',
+      'Living in a rapidly expanding valley community brings constant fine red-clay dust from new yards and lingering drywall dust from nearby home construction—which leaves hazy footprints on LVP floors and powdery film along window ledges and closet shelving.',
+      'Mojo Cleaning dispatches vetted crews into Nature’s Cove and Taylor Road every week with commercial HEPA vacuums, clean color-coded microfiber pads, and residue-free neutral floor solutions—backed by our 48-Hour Happiness Guarantee.',
+    ],
+    careFocusCards: [
+      {
+        badge: 'Taylor Rd New Builds',
+        title: 'Post-Construction & Pre-Move HEPA Extraction',
+        detail:
+          'We remove fine drywall dust from inside brand-new cabinets, butler’s pantries, closets, air vents, and window tracks prior to unpacking.',
+      },
+      {
+        badge: 'Red-Clay & LVP Defense',
+        title: 'Streak-Free Open-Concept Floor Detailing',
+        detail:
+          'Thorough HEPA vacuuming followed by residue-free neutral damp microfiber mopping eliminates red-clay haze without dulling modern LVP or hardwood.',
+      },
+      {
+        badge: 'Growing 35763 Families',
+        title: 'Contract-Free Weekly & Biweekly Plans',
+        detail:
+          'Enjoy consistent weekday visits with all supplies included and optional non-toxic, pet-safe solutions for kids and dogs.',
+      },
+    ],
+    recommendedServices: [
+      {
+        serviceId: 'post-construction-cleaning',
+        localAngle:
+          'Essential before moving into newly finished homes along Nature’s Cove, Taylor Rd, and US-431 in 35763.',
+      },
+      {
+        serviceId: 'recurring-residential-cleaning',
+        localAngle:
+          'Effortless weekly or biweekly 37-point cleaning keeping busy valley kitchens, mudrooms, baths, and open floors spotless.',
+      },
+      {
+        serviceId: 'deep-house-cleaning',
+        localAngle:
+          '47-point seasonal refresh tackling window sills, baseboards, cabinet exteriors, blinds, and shower glass buildup.',
+      },
+    ],
+    schedulingNote:
+      'Consistent 35763 valley routes across Nature’s Cove, Taylor Rd & US-431 Monday–Friday and Saturdays by appointment.',
+    faqs: [
+      {
+        id: 'faq-nh-nc-1',
+        question: 'Does Mojo Cleaning serve Nature’s Cove and subdivisions off Taylor Road (35763)?',
+        answer:
+          'Yes! Nature’s Cove, Taylor Road, Old Highway 431, and surrounding Owens Cross Roads (35763) neighborhoods are part of our regular weekly service routes.',
+        category: 'location',
+        locationId: 'owens-cross-roads-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-nc-2',
+        question: 'Can you clean a brand-new Nature’s Cove home right after builder closing?',
+        answer:
+          'Yes. Our Post-Construction Cleaning removes fine drywall dust from inside cabinets, drawers, closet shelves, vents, and newly installed flooring.',
+        category: 'service',
+        locationId: 'owens-cross-roads-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-nc-3',
+        question: 'How do you keep LVP floors free of hazy streaks and red clay?',
+        answer:
+          'We HEPA-vacuum fine dust first and damp-mop with residue-free pH-neutral cleaner and clean microfiber pads—never steam mops or waxy floor polishes.',
+        category: 'service',
+        locationId: 'owens-cross-roads-al',
+        publicationStatus: 'published',
+      },
+      {
+        id: 'faq-nh-nc-4',
+        question: 'Do I need to be home during my Owens Cross Roads cleaning visit?',
+        answer:
+          'Not at all. Most clients provide a smart-lock or garage keypad code so our background-checked team cleans while you are away and secures the home afterward.',
+        category: 'pricing_booking',
+        locationId: 'owens-cross-roads-al',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+    lastModified: '2026-12-16',
   },
 ];
 

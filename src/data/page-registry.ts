@@ -526,7 +526,7 @@ function createAllPages(): PageEntity[] {
     {
       const canonicalUrl = `${SITE_ORIGIN}${servicesPath}`;
       const title = `Cleaning Services in ${loc.name} | Mojo Cleaning`;
-      const metaDescription = `Compare all 5 Mojo Cleaning services in ${loc.name}: Recurring, 47-Point Deep Cleaning, Move-In, Move-Out & Post-Construction. Insured & guaranteed.`;
+      const metaDescription = `Compare 5 cleaning services in ${loc.name}: Recurring, 47-Point Deep, Move-In, Move-Out & Post-Construction. Insured with a 48-hr guarantee.`;
       const h1 = `Cleaning Services in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: loc.name, href: homePath },
@@ -872,7 +872,7 @@ function createAllPages(): PageEntity[] {
       publicationStatus: 'published',
       primarySearchIntent: 'informational_faq',
       primaryTargetQuery: 'house cleaning guides huntsville al',
-      lastModified: '2026-10-26',
+      lastModified: '2026-12-16',
       breadcrumbs,
       jsonLd: [
         {

@@ -12,6 +12,7 @@ import {
 } from '../components/Icons';
 import { QuoteForm } from '../components/QuoteForm';
 import { LOCATIONS_DATA } from '../data/locations-data';
+import { getNeighborhoodsForLocation } from '../data/neighborhoods-data';
 import { withSiteBasePath } from '../data/page-registry';
 import { checkZipOrCityCoverage } from '../erp/service-boundary';
 import {
@@ -167,6 +168,7 @@ export const LocationsIndexPage: React.FC = () => {
           <div className="locations-directory-grid">
             {LOCATIONS_DATA.map((loc) => {
               const locServices = getAvailableServicesForLocation(loc.id);
+              const locNeighborhoods = getNeighborhoodsForLocation(loc.id);
               const homeHref = getLocationHomePath(loc.id);
               const quoteHref = getLocationQuotePath(loc.id);
 
@@ -245,6 +247,26 @@ export const LocationsIndexPage: React.FC = () => {
                         ))}
                       </div>
                     </div>
+
+                    {locNeighborhoods.length > 0 ? (
+                      <div className="location-hub-sublinks" style={{ marginTop: '0.85rem' }}>
+                        <span className="sublinks-label">
+                          Dedicated {loc.city} Neighborhood Pages ({locNeighborhoods.length}):
+                        </span>
+                        <div className="discovery-chip-grid">
+                          {locNeighborhoods.map((nh) => (
+                            <a
+                              key={nh.slug}
+                              href={nh.urlPath}
+                              className="discovery-location-chip"
+                            >
+                              <MapPinIcon size={12} className="text-coral" />
+                              <span>{nh.name}</span>
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
 
                     <div className="location-hub-footer">
                       <a href={homeHref} className="btn btn-primary">

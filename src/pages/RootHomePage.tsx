@@ -403,7 +403,8 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
 
           <div className="discovery-panel" style={{ marginTop: '2rem' }}>
             <h3 className="discovery-panel-title" style={{ marginBottom: '0.5rem' }}>
-              Explore All 12 Dedicated North Alabama Neighborhood Cleaning Pages
+              Explore All {NEIGHBORHOODS_DATA.length} Dedicated North Alabama Neighborhood Cleaning
+              Pages
             </h3>
             <p className="discovery-panel-desc" style={{ marginBottom: '1rem' }}>
               Select your specific community for tailored home-architecture care notes, local ZIP

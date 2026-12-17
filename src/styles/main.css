@@ -7093,3 +7093,222 @@ h3,
 
 
 
+
+/* ==========================================================================
+   INTERACTIVE CLEANING SCOPE & ESTIMATE PLANNER WIDGET
+   ========================================================================== */
+.scope-estimator-section {
+  background: linear-gradient(180deg, var(--cream-50) 0%, var(--cream-100) 100%);
+}
+
+.scope-estimator-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .scope-estimator-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 36px;
+  }
+}
+
+.scope-estimator-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-xs);
+}
+
+.estimator-step-label {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--burgundy-900);
+  margin: 0 0 12px;
+}
+
+.estimator-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.estimator-option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  padding: 14px 16px;
+  background-color: var(--cream-50);
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  font-family: var(--font-body);
+}
+
+.estimator-option-btn strong {
+  font-size: 0.94rem;
+  color: var(--burgundy-900);
+}
+
+.estimator-option-btn span {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.estimator-option-btn:hover {
+  border-color: var(--coral-500);
+  background-color: #ffffff;
+}
+
+.estimator-option-btn.is-selected {
+  border-color: var(--coral-500);
+  background-color: var(--blush-100);
+  box-shadow: 0 0 0 2px rgba(239, 77, 88, 0.16);
+}
+
+.estimator-freq-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.estimator-freq-pill {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-warm);
+  background-color: var(--cream-50);
+  color: var(--burgundy-900);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.estimator-freq-pill:hover {
+  border-color: var(--coral-500);
+}
+
+.estimator-freq-pill.is-selected {
+  background-color: var(--burgundy-900);
+  border-color: var(--burgundy-900);
+  color: var(--cream-50);
+}
+
+.scope-estimator-summary {
+  background-color: #ffffff;
+  border: 2px solid var(--burgundy-900);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+}
+
+.estimator-summary-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--coral-700);
+  background-color: var(--blush-100);
+  padding: 5px 11px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.estimator-summary-title {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+  color: var(--burgundy-900);
+}
+
+.estimator-summary-desc {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: var(--ink-body);
+  line-height: 1.55;
+}
+
+.estimator-summary-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 14px;
+  background-color: var(--cream-50);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-warm);
+}
+
+.estimator-summary-metrics dt {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.estimator-summary-metrics dd {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--burgundy-900);
+}
+
+.estimator-summary-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.estimator-summary-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.89rem;
+  color: var(--ink-body);
+}
+
+.estimator-summary-assurances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 12px 0;
+  margin-bottom: 16px;
+  border-top: 1px solid var(--cream-200);
+  border-bottom: 1px solid var(--cream-200);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--burgundy-900);
+}
+
+.estimator-summary-assurances span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.estimator-summary-secondary-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 0.86rem;
+}

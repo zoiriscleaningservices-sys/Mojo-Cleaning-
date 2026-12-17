@@ -18,6 +18,7 @@ import {
   UserCheckIcon,
 } from '../components/Icons';
 import { QuoteForm } from '../components/QuoteForm';
+import { ScopeEstimatorWidget } from '../components/ScopeEstimatorWidget';
 import { AvailableServicesCatalog } from '../components/AvailableServicesCatalog';
 import { HeroTeamShowcase } from '../components/HeroTeamShowcase';
 import { MojoMascotFigure, SectionMascotBanner } from '../components/MojoMascot';
@@ -704,6 +705,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 10B. Interactive Scope & Estimate Planner */}
+      <ScopeEstimatorWidget location={location} />
 
       {/* 11. Quote Request Form / Conversion Section */}
       <QuoteForm

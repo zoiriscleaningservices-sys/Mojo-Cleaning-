@@ -81,8 +81,8 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       caption: 'Coordinated two-specialist care across Huntsville ZIP codes 35801–35811.',
     },
     homepageContent: {
-      heroEyebrow: 'Huntsville, Alabama • Dedicated Residential Cleaning Hub',
-      heroHeadline: 'House Cleaning Services in Huntsville, Alabama',
+      heroEyebrow: 'Huntsville, Alabama • House Cleaning & Maid Services',
+      heroHeadline: 'House Cleaning & Maid Services in Huntsville, Alabama',
       heroSubheadline:
         'Discover a thoughtful, professional home-cleaning experience from Mojo Cleaning. Explore available house cleaning services across Twickenham, Five Points, Blossomwood, Jones Valley, South Huntsville, and the Village of Providence, and request a quote for your home.',
       heroSupportingNote:
@@ -206,9 +206,9 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       },
     ],
     seo: {
-      title: 'House Cleaning & Cleaners in Huntsville, AL | Mojo Cleaning',
+      title: 'Cleaning Services & Maid Service in Huntsville, AL | Mojo',
       metaDescription:
-        'Insured house cleaning in Huntsville, AL (35801–35811): Village of Providence, Jones Valley, Monte Sano & Mt. Carmel. 56-point checklist & guarantee.',
+        'Trusted home & house cleaning services in Huntsville, AL (35801–35811): Providence, Jones Valley, Monte Sano & Old Town. 56-pt checklist & guarantee.',
       canonicalPath: '/huntsville-al/',
       primaryIntent: 'Hire a reliable local house cleaning service in Huntsville, AL',
       primaryQuery: 'house cleaning huntsville al',
@@ -293,7 +293,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
     },
     homepageContent: {
       heroEyebrow: 'Madison, Alabama • Dedicated Residential Cleaning Experience',
-      heroHeadline: 'House Cleaning Services in Madison, Alabama',
+      heroHeadline: 'House Cleaning & Maid Services in Madison, Alabama',
       heroSubheadline:
         'Discover a dependable, professional house cleaning service for your Madison home. Explore recurring care, 47-point deep cleans, and 56-point move-in/move-out resets across Hughes Road, Clift Farm, Town Madison, and County Line Road (35756, 35757, 35758), and request a quote.',
       heroSupportingNote:
@@ -417,7 +417,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       },
     ],
     seo: {
-      title: 'House Cleaning in Madison, AL | Mojo Cleaning',
+      title: 'Cleaning Services & Maid Service in Madison, AL | Mojo',
       metaDescription:
         'Insured house cleaning in Madison, AL (35756–35758): recurring, deep, move-in/out & post-construction cleaning. 56-point checklist & 48-hr guarantee.',
       canonicalPath: '/madison-al/',
@@ -503,7 +503,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
     },
     homepageContent: {
       heroEyebrow: 'Hampton Cove, Alabama (35763) • Dedicated Residential Care',
-      heroHeadline: 'House Cleaning Services in Hampton Cove, Alabama',
+      heroHeadline: 'House Cleaning & Maid Services in Hampton Cove, Alabama',
       heroSubheadline:
         'Discover a thoughtful, detail-driven home cleaning service for Hampton Cove and McMullen Cove (35763). Explore recurring maintenance, 47-point deep cleans, and custom-home transition cleaning, and request a quote for your residence.',
       heroSupportingNote:
@@ -627,7 +627,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       },
     ],
     seo: {
-      title: 'House Cleaning in Hampton Cove, AL | Mojo Cleaning',
+      title: 'House Cleaning & Maid Service in Hampton Cove, AL | Mojo',
       metaDescription:
         'Custom house cleaning in Hampton Cove & McMullen Cove, AL (35763). Recurring care, 47-point deep cleans, move-in/out & post-construction detailing.',
       canonicalPath: '/hampton-cove-al/',
@@ -712,7 +712,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
     },
     homepageContent: {
       heroEyebrow: 'Owens Cross Roads, Alabama (35763) • Residential Cleaning',
-      heroHeadline: 'House Cleaning Services in Owens Cross Roads, Alabama',
+      heroHeadline: 'House Cleaning & Maid Services in Owens Cross Roads, AL',
       heroSubheadline:
         'Discover dependable house cleaning across Owens Cross Roads, Nature’s Cove, Big Cove, and the US-431 valley (35763). Explore recurring home care, deep resets, and new-build detailing, and request a quote.',
       heroSupportingNote:
@@ -836,7 +836,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       },
     ],
     seo: {
-      title: 'House Cleaning in Owens Cross Roads, AL | Mojo Cleaning',
+      title: 'Cleaning Services & Maid Service: Owens Cross Roads | Mojo',
       metaDescription:
         'Insured house cleaning in Owens Cross Roads & Big Cove, AL (35763). Recurring care, deep cleaning, move-in/out & post-construction dust removal.',
       canonicalPath: '/owens-cross-roads-al/',
@@ -921,7 +921,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
     },
     homepageContent: {
       heroEyebrow: 'Athens, Alabama (35611 & 35613) • Residential Cleaning',
-      heroHeadline: 'House Cleaning Services in Athens, Alabama',
+      heroHeadline: 'House Cleaning & Maid Services in Athens, Alabama',
       heroSubheadline:
         'Discover thoughtful, guaranteed house cleaning across Historic Downtown Athens (35611), Canebrake, Lindsay Lane, and East Athens (35613). Explore recurring home care, 47-point deep cleans, and move-in/move-out resets, and request a quote.',
       heroSupportingNote:
@@ -1045,7 +1045,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       },
     ],
     seo: {
-      title: 'House Cleaning in Athens, AL | Mojo Cleaning',
+      title: 'House Cleaning & Maid Service in Athens, AL | Mojo Cleaning',
       metaDescription:
         'Explore residential house cleaning in Athens, AL (35611, 35613) with Mojo Cleaning. Recurring bi-weekly cleans, 47-point deep cleans, and move-in/out service.',
       canonicalPath: '/athens-al/',

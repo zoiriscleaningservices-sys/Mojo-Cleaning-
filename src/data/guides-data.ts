@@ -20,7 +20,12 @@ export type GuideSlug =
   | 'how-to-clean-lvp-and-hardwood-floors-safely'
   | 'pet-friendly-house-cleaning-guide'
   | 'biweekly-vs-monthly-house-cleaning-schedule'
-  | 'first-time-house-cleaning-prep-checklist';
+  | 'first-time-house-cleaning-prep-checklist'
+  | 'maid-service-vs-house-cleaning-huntsville-al'
+  | 'one-time-house-cleaning-guide-huntsville-al'
+  | 'apartment-and-condo-cleaning-huntsville-al'
+  | 'kitchen-and-bathroom-deep-cleaning-checklist'
+  | 'same-week-and-emergency-home-cleaning-prep';
 
 export interface GuideComparisonRow {
   feature: string;
@@ -1250,6 +1255,406 @@ export const GUIDE_ARTICLES_DATA: GuideArticleEntity[] = [
         answer:
           'We bring all cleaning supplies, microfiber cloths, mops, and HEPA vacuums. If you prefer a specific brand of trash liner or specialty stone/wood conditioner, simply leave it visible on the counter.',
         category: 'general',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+  },
+  {
+    id: 'guide_maid_vs_house_cleaning',
+    slug: 'maid-service-vs-house-cleaning-huntsville-al',
+    urlPath: '/guides/maid-service-vs-house-cleaning-huntsville-al/',
+    title: 'Maid Service vs. House Cleaning in Huntsville, AL | Mojo',
+    metaDescription:
+      'Comparing maid service vs. professional house cleaning in Huntsville & Madison, AL? See what is included, pricing differences & checklist scope.',
+    h1: 'Maid Service vs. House Cleaning Services in Huntsville & Madison, AL',
+    eyebrow: 'Home Cleaning Terminology & Scope Guide',
+    categoryLabel: 'Maid Service Guide',
+    readTimeLabel: '5 min read',
+    publishedDate: '2026-12-16',
+    lastModified: '2026-12-16',
+    authorName: 'Mojo Cleaning Operations Team',
+    authorRole: 'Residential Care Standards',
+    primaryQuery: 'maid service huntsville al',
+    secondaryQueries: [
+      'maid services madison al',
+      'cleaning services huntsville alabama',
+      'difference between maid service and house cleaning',
+    ],
+    primaryIntent: 'comparison_trust',
+    summaryLead:
+      'Homeowners across Huntsville and Madison often search interchangeably for "maid service," "house cleaners," and "home cleaning services." Understanding how modern insured residential cleaning teams differ from informal individual housekeepers helps you hire with confidence.',
+    keyTakeaways: [
+      'A professional maid & house cleaning service sends insured, background-checked two-specialist teams rather than a solo uninsured individual.',
+      'Written 37-point, 47-point, and 56-point room checklists replace vague guesswork with clear accountability.',
+      'All commercial HEPA vacuums, clean microfiber cloths, and surface-safe supplies arrive with your crew.',
+      'Every Mojo Cleaning visit includes our 48-Hour Happiness Guarantee and zero long-term contracts.',
+    ],
+    sections: [
+      {
+        id: 'maid-service-modern-meaning',
+        heading: '1. What "Maid Service" Means Today in North Alabama',
+        paragraphs: [
+          'Historically, a "maid" referred to a live-in domestic worker handling laundry, cooking, and daily errands, whereas a "house cleaning service" focused on structured surface sanitizing and floor care. Today in Huntsville, Madison, Hampton Cove, Owens Cross Roads, and Athens, both phrases describe recurring or one-time professional home cleaning.',
+          'The real difference is operational structure: an insured, bonded residential cleaning company like Mojo Cleaning provides background-screened staff, backup coverage if a cleaner is sick, commercial HEPA equipment, and a documented 56-point quality standard.',
+        ],
+      },
+      {
+        id: 'choosing-right-home-cleaning-service',
+        heading: '2. What Our Huntsville & Madison Maid Service Covers Every Visit',
+        paragraphs: [
+          'Whether you book weekly, biweekly, monthly, or a standalone one-time refresh, every appointment follows an itemized room-by-room scope across kitchens, bathrooms, bedrooms, and living areas:',
+        ],
+        bulletPoints: [
+          'Kitchen sanitizing: countertops, backsplash, sink/faucet, stovetop, microwave inside/out, appliance exteriors, and floors.',
+          'Bathroom disinfection: toilets, showers, tubs, frameless glass doors, vanity sinks, mirrors, and sanitized tile floors.',
+          'Living spaces & bedrooms: thorough high/low dusting, ceiling fans, baseboards (Deep Clean), HEPA vacuuming, and streak-free damp mopping.',
+          'Optional custom requests: bed-linen changes, inside oven, inside refrigerator, and eco-friendly pet-safe supplies.',
+        ],
+      },
+    ],
+    comparisonTable: {
+      caption: 'Insured Cleaning Company vs. Informal Solo Housekeeper',
+      colAHeader: 'Mojo Cleaning (Insured Team)',
+      colBHeader: 'Informal Solo Cleaner',
+      rows: [
+        {
+          feature: 'Insurance & Bonding',
+          optionA: 'Full liability insurance & bonding',
+          optionB: 'Often uninsured',
+          notes: 'Protects hardwood, stone & home contents',
+        },
+        {
+          feature: 'Written Room Checklist',
+          optionA: '37 / 47 / 56 documented points',
+          optionB: 'Verbal or inconsistent scope',
+          notes: 'Clear expectations every single appointment',
+        },
+        {
+          feature: 'Satisfaction Guarantee',
+          optionA: '48-Hour free re-clean guarantee',
+          optionB: 'Varies / no formal guarantee',
+          notes: 'Zero hassle if a detail is ever missed',
+        },
+      ],
+    },
+    relatedServiceIds: ['recurring-residential-cleaning', 'deep-house-cleaning'],
+    relatedLocationIds: ['huntsville-al', 'madison-al', 'hampton-cove-al', 'athens-al'],
+    heroImage: {
+      src: '/images/team-living-room.jpg',
+      webp: '/images/team-living-room.webp',
+      webpMobile: '/images/team-living-room-640w.webp',
+      alt: 'Two insured Mojo Cleaning specialists providing residential maid and house cleaning service in Huntsville, AL',
+      width: 1280,
+      height: 714,
+    },
+    faqs: [
+      {
+        id: 'faq_guide_maid_1',
+        question: 'Do I have to sign a recurring contract to hire Mojo Cleaning’s maid service?',
+        answer:
+          'Never. You can book a standalone one-time clean or flexible weekly, biweekly, or monthly visits with zero long-term contracts.',
+        category: 'pricing_booking',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+  },
+  {
+    id: 'guide_one_time_cleaning',
+    slug: 'one-time-house-cleaning-guide-huntsville-al',
+    urlPath: '/guides/one-time-house-cleaning-guide-huntsville-al/',
+    title: 'One-Time House Cleaning in Huntsville & Madison, AL | Mojo',
+    metaDescription:
+      'Need a one-time house cleaning in Huntsville or Madison, AL with no contract? Compare 37-pt Standard vs. 47-pt Deep Clean & request a quote.',
+    h1: 'One-Time House Cleaning in Huntsville & Madison, AL (Zero Contracts)',
+    eyebrow: 'Standalone Home Reset Guide',
+    categoryLabel: 'One-Time Cleaning',
+    readTimeLabel: '4 min read',
+    publishedDate: '2026-12-16',
+    lastModified: '2026-12-16',
+    authorName: 'Mojo Cleaning Operations Team',
+    authorRole: 'One-Time & Deep Cleaning Specialists',
+    primaryQuery: 'one time house cleaning huntsville al',
+    secondaryQueries: [
+      'one time cleaning service madison al',
+      'single house cleaning visit no contract',
+      'one time deep clean near me huntsville',
+    ],
+    primaryIntent: 'cost_quote',
+    summaryLead:
+      'You do not need an ongoing subscription to enjoy a spotless home. Whether you are catching up after a hectic work sprint, hosting out-of-town guests, or welcoming a new baby, Mojo Cleaning offers standalone one-time house cleanings across Huntsville, Madison, Hampton Cove, Owens Cross Roads, and Athens.',
+    keyTakeaways: [
+      'Zero recurring contracts or cancellation strings—book a single appointment whenever you need a reset.',
+      'Most first-time one-time visits choose our 47-point Deep Clean so baseboards, cabinet fronts, and shower glass get fully restored.',
+      'Inside-oven, inside-refrigerator, and blind wet-wiping can be added to any one-time visit.',
+      'Backed by the exact same insured crew, HEPA supplies, and 48-Hour Happiness Guarantee as recurring plans.',
+    ],
+    sections: [
+      {
+        id: 'when-one-time-clean-makes-sense',
+        heading: '1. Five Popular Reasons Homeowners Book a Standalone One-Time Clean',
+        paragraphs: [
+          'Many North Alabama households prefer to handle routine week-to-week tidying themselves and bring in a professional two-specialist team two to four times a year for the intensive hand-detailing work.',
+        ],
+        bulletPoints: [
+          'Spring & fall seasonal deep resets after Tennessee Valley pollen peaks.',
+          'Before hosting holidays, graduation weekends, baby showers, or family dinners.',
+          'Catching up after illness, home projects, or heavy work deadlines at Redstone or Research Park.',
+          'Testing out a cleaning service first before deciding whether to add biweekly upkeep.',
+          'Gifting a spotless home to new parents or aging family members in Huntsville or Madison.',
+        ],
+      },
+      {
+        id: 'one-time-scope-choice',
+        heading: '2. Picking Standard (37-Point) vs. Deep Clean (47-Point) for a Single Visit',
+        paragraphs: [
+          'If your home has been professionally cleaned within the past 30 days and just needs a quick refresh before guests arrive, our 37-point Standard Clean works wonderfully. If it has been more than a month—or you want baseboards, exterior cabinetry, door frames, window sills, and shower tile grout hand-detailed—our 47-point Deep House Cleaning delivers the dramatic transformation you are picturing.',
+        ],
+      },
+    ],
+    relatedServiceIds: ['deep-house-cleaning', 'recurring-residential-cleaning'],
+    relatedLocationIds: ['huntsville-al', 'madison-al', 'hampton-cove-al', 'owens-cross-roads-al'],
+    heroImage: {
+      src: '/images/team-pendant-care.jpg',
+      webp: '/images/team-pendant-care.webp',
+      webpMobile: '/images/team-pendant-care-640w.webp',
+      alt: 'Mojo Cleaning specialist detailing kitchen glass fixtures during a standalone one-time deep house clean',
+      width: 960,
+      height: 1280,
+    },
+    faqs: [
+      {
+        id: 'faq_guide_onetime_1',
+        question: 'Will Mojo Cleaning pressure me into a recurring plan after a one-time clean?',
+        answer:
+          'Never. Many clients book us strictly for one-time seasonal or pre-event cleanings—and if you ever decide to add biweekly or monthly care later, we make it effortless.',
+        category: 'pricing_booking',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+  },
+  {
+    id: 'guide_apartment_condo_cleaning',
+    slug: 'apartment-and-condo-cleaning-huntsville-al',
+    urlPath: '/guides/apartment-and-condo-cleaning-huntsville-al/',
+    title: 'Apartment & Condo Cleaning in Huntsville & Madison | Mojo',
+    metaDescription:
+      'Insured apartment, condo & townhome cleaning in Huntsville & Madison, AL (MidCity, Downtown, Providence, Town Madison). Lease move-out & biweekly.',
+    h1: 'Apartment, Condo & Townhome Cleaning Guide in Huntsville & Madison, AL',
+    eyebrow: 'Apartments, Condos & Urban Townhomes',
+    categoryLabel: 'Apartment & Condo Care',
+    readTimeLabel: '5 min read',
+    publishedDate: '2026-12-16',
+    lastModified: '2026-12-16',
+    authorName: 'Mojo Cleaning Operations Team',
+    authorRole: 'Multi-Family & Townhome Specialists',
+    primaryQuery: 'apartment cleaning huntsville al',
+    secondaryQueries: [
+      'condo cleaning service huntsville al',
+      'townhome cleaning village of providence madison',
+      'apartment move out cleaning huntsville deposit',
+    ],
+    primaryIntent: 'informational_faq',
+    summaryLead:
+      'From luxury apartments near MidCity, Downtown Huntsville, and Stovehouse to multi-story townhomes in Village of Providence and Town Madison, smaller-footprint homes deserve the same insured, detail-driven cleaning standards—priced fairly around your exact bedroom and bathroom count.',
+    keyTakeaways: [
+      'Compact 1-bed and 2-bed apartments quote efficiently because pricing reflects your actual room count, not a big-house minimum.',
+      'Lightweight commercial HEPA vacuums and caddies navigate elevators, stairs, and secure fobs smoothly.',
+      'Our 56-point Move-Out Cleaning addresses the exact oven, fridge, blind, and baseboard items apartment leasing offices check for deposit refunds.',
+      'Flexible biweekly or monthly upkeep keeps busy Research Park and Downtown commuters’ spaces effortlessly fresh.',
+    ],
+    sections: [
+      {
+        id: 'apartment-cleaning-advantages',
+        heading: '1. Why Apartment & Townhome Residents Across Huntsville Book Mojo Cleaning',
+        paragraphs: [
+          'In compact apartments and urban townhomes, kitchen cooking film, bathroom humidity, and tracked hallway grit show up faster because every room sits steps apart. Keeping stainless appliances, glass showers, LVP floors, and quartz counters crisp makes a 900-to-1,600 sq. ft. layout feel like a boutique hotel.',
+          'Our insured crews coordinate building parking, call-box entry, elevator access, or smart-lock codes smoothly across Downtown Huntsville (35801), MidCity & Village of Providence (35806), and Town Madison (35756).',
+        ],
+      },
+      {
+        id: 'apartment-deposit-moveout',
+        heading: '2. Protecting Your Apartment Security Deposit at Lease End',
+        paragraphs: [
+          'Apartment management companies in Huntsville and Madison routinely charge $250–$500+ in move-out deductions for greasy oven racks, dusty blind slats, freezer drawers, or soap-scummed tub surrounds. Booking our 56-point Move-Out Clean after the movers pull away—complete with an itemized receipt—helps you hand back keys with confidence.',
+        ],
+      },
+    ],
+    relatedServiceIds: ['move-out-cleaning', 'recurring-residential-cleaning', 'deep-house-cleaning'],
+    relatedLocationIds: ['huntsville-al', 'madison-al'],
+    heroImage: {
+      src: '/images/team-cabinet-detail.jpg',
+      webp: '/images/team-cabinet-detail.webp',
+      webpMobile: '/images/team-cabinet-detail-640w.webp',
+      alt: 'Mojo Cleaning specialist sanitizing kitchen cabinets inside a Huntsville apartment and townhome',
+      width: 960,
+      height: 1280,
+    },
+    faqs: [
+      {
+        id: 'faq_guide_apt_1',
+        question: 'Can you clean apartments with key-fob entry or leasing-office key pickup in Huntsville?',
+        answer:
+          'Yes—share your gate code, call-box instructions, or concierge/leasing-office access note when requesting your quote and we will coordinate seamlessly.',
+        category: 'location',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+  },
+  {
+    id: 'guide_kitchen_bath_deep_clean',
+    slug: 'kitchen-and-bathroom-deep-cleaning-checklist',
+    urlPath: '/guides/kitchen-and-bathroom-deep-cleaning-checklist/',
+    title: 'Kitchen & Bathroom Deep Cleaning Checklist (41 Points) | Mojo',
+    metaDescription:
+      'Inspect all 41 kitchen and bathroom checkpoints in our professional deep cleaning checklist: grout, shower glass, cabinet fronts & appliances.',
+    h1: 'Kitchen & Bathroom Deep Cleaning Checklist: All 41 Professional Checkpoints',
+    eyebrow: 'Room-by-Room Detailing Standard',
+    categoryLabel: 'Kitchen & Bath Guide',
+    readTimeLabel: '5 min read',
+    publishedDate: '2026-12-16',
+    lastModified: '2026-12-16',
+    authorName: 'Mojo Cleaning Operations Team',
+    authorRole: '56-Point Checklist Quality Control',
+    primaryQuery: 'kitchen and bathroom deep cleaning checklist',
+    secondaryQueries: [
+      'deep clean bathroom grout service huntsville',
+      'kitchen degreasing and cabinet cleaning service',
+      'what does a professional deep clean include',
+    ],
+    primaryIntent: 'informational_faq',
+    summaryLead:
+      'Kitchens (24 checkpoints) and bathrooms (17 checkpoints) account for 41 of the 56 items on Mojo Cleaning’s master residential checklist because they collect the heaviest cooking grease, mineral deposits, and bacteria. Here is exactly how professionals reset both spaces.',
+    keyTakeaways: [
+      'Kitchen deep cleaning targets upper/lower cabinet fronts, range hood filters/vents, backsplashes, microwave interiors, and toe-kicks.',
+      'Bathroom deep cleaning eliminates soap scum on frameless glass, scrubs tile grout lines, and sanitizes toilet bases and vanity fronts.',
+      'Color-coded microfiber cloths strictly separate bathroom sanitization from kitchen food-prep zones.',
+      'Optional empty or occupied inside-oven and inside-refrigerator add-ons can be paired with any Deep Clean.',
+    ],
+    sections: [
+      {
+        id: 'kitchen-24-point-focus',
+        heading: '1. Inside Our 24-Point Kitchen Deep Cleaning Sequence',
+        paragraphs: [
+          'Airborne cooking oils settle quietly onto cabinet pulls, microwave doors, pendant light glass, and refrigerator tops—trapping fine dust into a sticky film that dry wiping cannot remove. Our specialists work top-to-bottom using pH-balanced degreasers safe for painted wood, quartz, and natural stone.',
+        ],
+        bulletPoints: [
+          'Range hood exterior & vent grille degreased; stovetop burners/grates scrubbed.',
+          'Microwave interior ceiling, turntable, and control panel sanitized spotless.',
+          'All upper and lower cabinet fronts, handles, and island panels hand-wiped.',
+          'Countertops, backsplash grout, sink basin, faucet base, and kickplates detailed.',
+          'Stainless steel appliances polished with the grain; floors HEPA-vacuumed and damp-mopped.',
+        ],
+      },
+      {
+        id: 'bathroom-17-point-focus',
+        heading: '2. Inside Our 17-Point Bathroom Descaling & Sanitization Sequence',
+        paragraphs: [
+          'Hard water and daily steam leave cloudy mineral spots on frameless glass shower doors, chrome fixtures, and grout corners. Our bathroom sequence uses dedicated restroom microfiber sets, non-abrasive descalers (never acid on marble!), and thorough detail brushing around faucet seams and toilet hinges.',
+        ],
+      },
+    ],
+    relatedServiceIds: ['deep-house-cleaning', 'move-out-cleaning', 'recurring-residential-cleaning'],
+    relatedLocationIds: ['huntsville-al', 'madison-al', 'hampton-cove-al', 'athens-al'],
+    heroImage: {
+      src: '/images/team-pendant-care.jpg',
+      webp: '/images/team-pendant-care.webp',
+      webpMobile: '/images/team-pendant-care-640w.webp',
+      alt: 'Professional kitchen and fixture deep cleaning detailing in North Alabama',
+      width: 960,
+      height: 1280,
+    },
+    faqs: [
+      {
+        id: 'faq_guide_kb_1',
+        question: 'Can I book a cleaning focused primarily on my kitchen and bathrooms?',
+        answer:
+          'Yes! Because our 56-point checklist is 100% customizable, you can ask our team to prioritize kitchens, bathrooms, and main-level floors while skipping unused rooms.',
+        category: 'service',
+        publicationStatus: 'published',
+      },
+    ],
+    publicationStatus: 'published',
+  },
+  {
+    id: 'guide_guests_holiday_cleaning',
+    slug: 'same-week-and-emergency-home-cleaning-prep',
+    urlPath: '/guides/same-week-and-emergency-home-cleaning-prep/',
+    title: 'Holiday & Pre-Guest Home Cleaning in Huntsville, AL | Mojo',
+    metaDescription:
+      'Hosting family, holidays, or events in Huntsville or Madison, AL? Book a stress-free pre-guest home cleaning backed by our 48-hour guarantee.',
+    h1: 'Pre-Guest, Holiday & Event Home Cleaning Guide in North Alabama',
+    eyebrow: 'Event, Holiday & Hosting Readiness',
+    categoryLabel: 'Holiday & Event Cleaning',
+    readTimeLabel: '4 min read',
+    publishedDate: '2026-12-16',
+    lastModified: '2026-12-16',
+    authorName: 'Mojo Cleaning Operations Team',
+    authorRole: 'Hospitality-Grade Residential Care',
+    primaryQuery: 'holiday house cleaning huntsville al',
+    secondaryQueries: [
+      'home cleaning before guests huntsville',
+      'pre event cleaning service madison al',
+      'cleaning home fast before party north alabama',
+    ],
+    primaryIntent: 'informational_faq',
+    summaryLead:
+      'When out-of-town relatives, holiday dinners, or weekend celebrations are on the calendar, scrambling to scrub guest bathrooms and polish dining floors at midnight steals all the joy from hosting. Here is how North Alabama homeowners time a pre-event reset smoothly.',
+    keyTakeaways: [
+      'Book your pre-guest cleaning 1 to 2 days before visitors arrive so you have a freshly reset kitchen for grocery prep.',
+      'Prioritize guest-facing high-impact zones: foyer, powder room, kitchen island, dining room, and guest suites.',
+      'Leave fresh guest linens stacked on spare beds if you would like beds made crisp and hotel-ready.',
+      'Book a quick post-holiday follow-up clean to bounce your home right back to calm after guests head home.',
+    ],
+    sections: [
+      {
+        id: 'guest-first-impression-zones',
+        heading: '1. The Five Guest-Facing Spaces Visitors Notice Immediately',
+        paragraphs: [
+          'When you are short on time before hosting in Huntsville, Madison, Hampton Cove, Owens Cross Roads, or Athens, five zones define how fresh and welcoming your entire residence feels:',
+        ],
+        bulletPoints: [
+          'Entryway & foyer floors: dust-free console tables, spotless glass storm doors, and gleaming hardwoods.',
+          'Powder room & guest bathroom: sparkling mirror, disinfected toilet/vanity, fresh towels, and zero shower-glass water spots.',
+          'Kitchen entertaining hub: polished island, degreased stovetop/hood, gleaming stainless appliances, and clean sink.',
+          'Living & dining areas: dust-free baseboards, coffee tables, ceiling fans, and freshly vacuumed rugs.',
+          'Guest bedrooms: fresh linens, dusted nightstands, and clear closet floor space for suitcases.',
+        ],
+      },
+      {
+        id: 'booking-ahead-for-holidays',
+        heading: '2. Best Timing for Holiday & Peak-Weekend Availability',
+        paragraphs: [
+          'Weekday slots before Thanksgiving, Christmas, graduation weekends, and spring entertaining fill fastest across Madison County. Request your quote 1 to 2 weeks ahead when possible—or call (256) 418-8199 directly to check our earliest same-week openings.',
+        ],
+      },
+    ],
+    relatedServiceIds: ['deep-house-cleaning', 'recurring-residential-cleaning'],
+    relatedLocationIds: [
+      'huntsville-al',
+      'madison-al',
+      'hampton-cove-al',
+      'owens-cross-roads-al',
+      'athens-al',
+    ],
+    heroImage: {
+      src: '/images/team-living-room.jpg',
+      webp: '/images/team-living-room.webp',
+      webpMobile: '/images/team-living-room-640w.webp',
+      alt: 'Spotless sunlit living room and open kitchen ready for holiday guests in Huntsville, AL',
+      width: 1280,
+      height: 714,
+    },
+    faqs: [
+      {
+        id: 'faq_guide_holiday_1',
+        question: 'How can I check if Mojo Cleaning has a same-week opening before my guests arrive?',
+        answer:
+          'Call or text our local office directly at (256) 418-8199 or submit the quote form with your target date—we will check current Huntsville and Madison crew availability right away.',
+        category: 'pricing_booking',
         publicationStatus: 'published',
       },
     ],

@@ -13,6 +13,7 @@ import {
 import { GuaranteeSection } from '../components/GuaranteeSection';
 import { HeroTeamShowcase } from '../components/HeroTeamShowcase';
 import { QuoteForm } from '../components/QuoteForm';
+import { ScopeEstimatorWidget } from '../components/ScopeEstimatorWidget';
 import { ROOT_REGIONAL_FAQS } from '../data/business-profile';
 import type { LocationEntity } from '../data/entities';
 import { GUIDE_ARTICLES_DATA } from '../data/guides-data';
@@ -149,27 +150,27 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
             </div>
 
             <h1 id="root-hero-heading" className="hero-headline">
-              House Cleaning Service in Huntsville &amp; North Alabama
+              House Cleaning &amp; Maid Services in Huntsville &amp; North Alabama
             </h1>
 
             <p className="hero-lead">
-              Mojo Cleaning LLC delivers calm, checklist-driven residential house cleaning across
-              Huntsville, Madison, Hampton Cove, Owens Cross Roads, and Athens. Every visit brings
-              vetted local specialists, all supplies included, a documented 56-point standard, and
-              our 48-Hour Happiness Guarantee.
+              Mojo Cleaning LLC provides trusted residential home cleaning and maid services across
+              Huntsville, Madison, Hampton Cove, Owens Cross Roads, and Athens. Whether you need a
+              one-time deep clean, recurring upkeep, move-in/move-out, or post-construction home
+              cleaning, our vetted crews bring all supplies and our 48-Hour Happiness Guarantee.
             </p>
 
             <div className="hero-cta-row">
               <a
-                href="/huntsville-al/request-a-quote/"
+                href="#quote"
                 className="btn btn-primary btn-lg hero-primary-btn"
               >
                 <span>Request a Free Quote</span>
                 <MojoSparkle size={16} />
               </a>
 
-              <a href="#service-areas" className="btn btn-secondary btn-lg">
-                <span>Select Your City</span>
+              <a href="#estimate-calculator" className="btn btn-secondary btn-lg">
+                <span>Build Your Cleaning Plan</span>
                 <ArrowRightIcon size={17} />
               </a>
             </div>
@@ -232,6 +233,9 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
           </div>
         </div>
       </section>
+
+      {/* 1B. Interactive Scope & Estimate Calculator */}
+      <ScopeEstimatorWidget location={primaryLocation} isRegionalRoot />
 
       {/* 2. Direct 5-City Service Area Hub Directory (Passes Root Equity to Every City) */}
       <section

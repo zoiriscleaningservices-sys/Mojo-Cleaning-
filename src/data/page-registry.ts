@@ -130,7 +130,10 @@ function buildOrganizationSchema(activeLoc?: LocationEntity): Record<string, unk
     '@type': ['LocalBusiness', 'HomeAndConstructionBusiness', 'ProfessionalService'],
     '@id': `${SITE_ORIGIN}/#organization`,
     name: VERIFIED_BUSINESS_PROFILE.businessName.value,
+    alternateName: 'Mojo Cleaning Services',
     legalName: VERIFIED_BUSINESS_PROFILE.legalName.value,
+    slogan: 'A Clean Home. A Good Mood.',
+    priceRange: '$$',
     url: activeLoc ? `${SITE_ORIGIN}/${activeLoc.slug}/` : `${SITE_ORIGIN}/`,
     logo: {
       '@type': 'ImageObject',
@@ -141,9 +144,71 @@ function buildOrganizationSchema(activeLoc?: LocationEntity): Record<string, unk
     image: `${SITE_ORIGIN}/images/team-living-room.jpg`,
     telephone: VERIFIED_BUSINESS_PROFILE.telephoneE164.value,
     email: VERIFIED_BUSINESS_PROFILE.email.value,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: activeLoc ? activeLoc.city : 'Huntsville',
+      addressRegion: 'AL',
+      addressCountry: 'US',
+    },
     description: activeLoc
-      ? `Insured and bonded residential house cleaning service serving ${activeLoc.fullStateName} (${activeLoc.zipCodes.join(', ')}). Offering recurring, deep, move-in, move-out, and post-construction cleaning backed by a 48-Hour Happiness Guarantee.`
-      : 'Insured and bonded residential house cleaning service in North Alabama. Offering recurring, deep, move-in, move-out, and post-construction cleaning backed by a 48-Hour Happiness Guarantee.',
+      ? `Insured and bonded residential house cleaning and maid service serving ${activeLoc.fullStateName} (${activeLoc.zipCodes.join(', ')}). Offering recurring, one-time deep, move-in, move-out, and post-construction home cleaning backed by a 48-Hour Happiness Guarantee.`
+      : 'Insured and bonded residential house cleaning and maid service in Huntsville and North Alabama. Offering recurring, one-time deep, move-in, move-out, and post-construction home cleaning backed by a 48-Hour Happiness Guarantee.',
+    knowsAbout: [
+      'House Cleaning',
+      'Maid Service',
+      'Home Cleaning Services',
+      'Residential Cleaning Services',
+      'Deep House Cleaning',
+      'Move-In Cleaning',
+      'Move-Out Cleaning',
+      'Post-Construction Cleaning',
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Residential House Cleaning & Maid Services',
+      itemListElement: [
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Recurring Residential House Cleaning & Maid Service',
+            description: 'Weekly, biweekly, or monthly 37-point home cleaning maintenance.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'One-Time & Deep House Cleaning',
+            description: '47-point top-to-bottom home deep cleaning with baseboards, cabinet fronts, and grout detailing.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Move-In Cleaning Service',
+            description: '56-point empty-home sanitization including inside cabinets, drawers, closets, oven, and refrigerator.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Move-Out & Turnover Cleaning Service',
+            description: 'Inspection-ready 56-point move-out house cleaning with itemized landlord receipts.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Post-Construction & Post-Renovation Cleaning',
+            description: 'Multi-pass HEPA drywall dust removal and scratch-safe detailing for new builds and remodels.',
+          },
+        },
+      ],
+    },
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -258,10 +323,10 @@ function createAllPages(): PageEntity[] {
   {
     const path = '/';
     const canonicalUrl = `${SITE_ORIGIN}/`;
-    const title = 'House Cleaning Service in Huntsville & North AL | Mojo Cleaning';
+    const title = 'House Cleaning & Maid Services in Huntsville, AL | Mojo';
     const metaDescription =
-      'Insured residential house cleaning in Huntsville, Madison, Hampton Cove, Owens Cross Roads & Athens, AL. 56-point checklist & 48-hour guarantee.';
-    const h1 = 'House Cleaning Service in Huntsville & North Alabama';
+      'Trusted home & house cleaning services in Huntsville, Madison, Hampton Cove, Owens Cross Roads & Athens, AL. 56-pt checklist & 48-hr guarantee.';
+    const h1 = 'House Cleaning & Maid Services in Huntsville & North Alabama';
     const breadcrumbs: BreadcrumbItem[] = [{ label: 'Mojo Cleaning', href: '/' }];
     const graph: Record<string, unknown>[] = [
       buildOrganizationSchema(),
@@ -960,8 +1025,8 @@ function createAllPages(): PageEntity[] {
         `${page.h1.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim()}`,
       contentSource: 'centralized_verified_entities_registry',
       contentVerificationStatus: 'verified',
-      lastModified: page.lastModified || '2026-12-05',
-      lastQualityReviewDate: '2026-12-05',
+      lastModified: page.lastModified || '2026-12-16',
+      lastQualityReviewDate: '2026-12-16',
       internalLinkStatus: decision.canIndex
         ? 'linked_in_navigation_and_body'
         : 'unlinked_admin',

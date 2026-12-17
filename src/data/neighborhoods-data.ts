@@ -627,8 +627,8 @@ export const NEIGHBORHOODS_DATA: NeighborhoodEntity[] = [
     slug: 'twickenham-five-points',
     parentLocationId: 'huntsville-al',
     urlPath: '/huntsville-al/twickenham-five-points/',
-    name: 'Twickenham & Five Points',
-    displayArea: 'Twickenham & Five Points, Huntsville, AL',
+    name: 'Twickenham, Old Town & Five Points',
+    displayArea: 'Twickenham, Old Town & Five Points, Huntsville, AL',
     zipCodes: ['35801'],
     corridors: [
       'Adams Street, Franklin Street & Randolph Avenue (Twickenham)',
@@ -636,10 +636,10 @@ export const NEIGHBORHOODS_DATA: NeighborhoodEntity[] = [
       'Old Town Historic District & Downtown Square',
       'Walker Avenue & Historic Bungalow Streets (35801)',
     ],
-    title: 'House Cleaning in Twickenham & Five Points, Huntsville | Mojo',
+    title: 'House Cleaning: Twickenham, Old Town & Five Points | Mojo',
     metaDescription:
-      'Insured house cleaning in Twickenham, Old Town & Five Points, Huntsville (35801). Historic hardwood, millwork & stone care with 48-hr guarantee.',
-    h1: 'House Cleaning Service in Twickenham & Five Points, Huntsville',
+      'Insured house cleaning in Old Town, Twickenham & Five Points, Huntsville (35801). Historic hardwood, millwork & stone care with 48-hr guarantee.',
+    h1: 'House Cleaning in Twickenham, Old Town & Five Points, Huntsville',
     eyebrow: 'Historic Districts & Downtown • Huntsville (35801)',
     heroLead:
       'Gentle, surface-safe residential house cleaning designed specifically for historic Twickenham antebellum homes, Old Town Victorians, and Five Points craftsman bungalows in ZIP 35801. Insured specialists, 56-point room checklists, and our 48-Hour Guarantee.',

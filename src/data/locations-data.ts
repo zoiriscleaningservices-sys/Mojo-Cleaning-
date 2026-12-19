@@ -9,8 +9,9 @@
  */
 
 import type { LocationEntity, LocationId } from './entities';
+import { EXPANSION_LOCATIONS } from './expansion';
 
-export const LOCATIONS_DATA: LocationEntity[] = [
+const CORE_LOCATIONS_DATA: LocationEntity[] = [
   {
     id: 'huntsville-al',
     slug: 'huntsville-al',
@@ -61,7 +62,14 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       'move-out-cleaning',
       'post-construction-cleaning',
     ],
-    nearbyLocationIds: ['madison-al', 'hampton-cove-al', 'owens-cross-roads-al'],
+    nearbyLocationIds: [
+      'madison-al',
+      'hampton-cove-al',
+      'owens-cross-roads-al',
+      'meridianville-al',
+      'moores-mill-al',
+      'brownsboro-al',
+    ],
     heroImage: {
       src: '/images/team-living-room.jpg',
       webp: '/images/team-living-room.webp',
@@ -272,7 +280,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       'move-out-cleaning',
       'post-construction-cleaning',
     ],
-    nearbyLocationIds: ['huntsville-al', 'athens-al'],
+    nearbyLocationIds: ['huntsville-al', 'athens-al', 'harvest-al', 'triana-al', 'decatur-al'],
     heroImage: {
       src: '/images/team-living-room.jpg',
       webp: '/images/team-living-room.webp',
@@ -482,7 +490,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       'move-out-cleaning',
       'post-construction-cleaning',
     ],
-    nearbyLocationIds: ['owens-cross-roads-al', 'huntsville-al'],
+    nearbyLocationIds: ['owens-cross-roads-al', 'huntsville-al', 'gurley-al', 'brownsboro-al'],
     heroImage: {
       src: '/images/team-pendant-care.jpg',
       webp: '/images/team-pendant-care.webp',
@@ -691,7 +699,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       'move-out-cleaning',
       'post-construction-cleaning',
     ],
-    nearbyLocationIds: ['hampton-cove-al', 'huntsville-al'],
+    nearbyLocationIds: ['hampton-cove-al', 'huntsville-al', 'gurley-al', 'new-market-al'],
     heroImage: {
       src: '/images/team-post-construction.jpg',
       webp: '/images/team-post-construction.webp',
@@ -900,7 +908,7 @@ export const LOCATIONS_DATA: LocationEntity[] = [
       'move-out-cleaning',
       'post-construction-cleaning',
     ],
-    nearbyLocationIds: ['madison-al', 'huntsville-al'],
+    nearbyLocationIds: ['madison-al', 'huntsville-al', 'decatur-al', 'harvest-al', 'toney-al'],
     heroImage: {
       src: '/images/team-cabinet-detail.jpg',
       webp: '/images/team-cabinet-detail.webp',
@@ -1064,6 +1072,8 @@ export const LOCATIONS_DATA: LocationEntity[] = [
     publicationStatus: 'published',
   },
 ];
+
+export const LOCATIONS_DATA: LocationEntity[] = [...CORE_LOCATIONS_DATA, ...EXPANSION_LOCATIONS];
 
 export const LOCATIONS_BY_ID: Record<LocationId, LocationEntity> = LOCATIONS_DATA.reduce(
   (acc, item) => {

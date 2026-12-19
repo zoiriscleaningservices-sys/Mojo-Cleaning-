@@ -125,6 +125,14 @@ function buildLegacyRedirects(): Record<string, string> {
 
 export const LEGACY_REDIRECTS: Record<string, string> = buildLegacyRedirects();
 
+/** Returns the first candidate title that fits Google's ~60-character SERP display width. */
+export function fitTitle(candidates: string[], maxLength = 60): string {
+  for (const candidate of candidates) {
+    if (candidate.length <= maxLength) return candidate;
+  }
+  return candidates[candidates.length - 1];
+}
+
 function buildOrganizationSchema(activeLoc?: LocationEntity): Record<string, unknown> {
   return {
     '@type': ['LocalBusiness', 'HomeAndConstructionBusiness', 'ProfessionalService'],
@@ -491,7 +499,7 @@ function createAllPages(): PageEntity[] {
     // 4b. Location About Page (/{loc}/about/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${aboutPath}`;
-      const title = `About Mojo Cleaning in ${loc.name} | Insured Cleaners`;
+      const title = fitTitle([`About Mojo Cleaning in ${loc.name} | Insured Cleaners`, `About Mojo Cleaning in ${loc.name} | Insured`, `About Our ${loc.name} House Cleaners | Mojo`]);
       const metaDescription = `Learn how Mojo Cleaning serves ${loc.name} with background-checked house cleaners, a 56-point room checklist, supplies included & 48-hr guarantee.`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: loc.name, href: homePath },
@@ -525,7 +533,7 @@ function createAllPages(): PageEntity[] {
     // 4c. Location Services Overview Page (/{loc}/services/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${servicesPath}`;
-      const title = `Cleaning Services in ${loc.name} | Mojo Cleaning`;
+      const title = fitTitle([`Cleaning Services in ${loc.name} | Mojo Cleaning`, `Cleaning Services in ${loc.name} | Mojo`]);
       const metaDescription = `Compare 5 cleaning services in ${loc.name}: Recurring, 47-Point Deep, Move-In, Move-Out & Post-Construction. Insured with a 48-hr guarantee.`;
       const h1 = `Cleaning Services in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
@@ -619,7 +627,7 @@ function createAllPages(): PageEntity[] {
     // 4e. Location 56-Point Cleaning Checklist Page (/{loc}/checklist/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${checklistPath}`;
-      const title = `56-Point Cleaning Checklist (${loc.name}) | Mojo Cleaning`;
+      const title = fitTitle([`56-Point Cleaning Checklist (${loc.name}) | Mojo Cleaning`, `56-Point Cleaning Checklist (${loc.name}) | Mojo`, `${loc.name} 56-Point Cleaning Checklist | Mojo`]);
       const metaDescription = `Compare Mojo Cleaning’s 56-point checklist in ${loc.name}: 37-task Recurring, 47-task Deep Clean & 56-task Move-In/Out reset. Request a free quote.`;
       const h1 = `56-Point House Cleaning Checklist in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
@@ -654,7 +662,7 @@ function createAllPages(): PageEntity[] {
     // 4f. Location Reviews Page (/{loc}/reviews/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${reviewsPath}`;
-      const title = `Mojo Cleaning Reviews in ${loc.name} | 48-Hr Guarantee`;
+      const title = fitTitle([`Mojo Cleaning Reviews in ${loc.name} | 48-Hr Guarantee`, `Mojo Cleaning Reviews in ${loc.name} | Guarantee`, `Mojo Cleaning Reviews: ${loc.name}`]);
       const metaDescription = `Read verified client reviews and see how Mojo Cleaning backs every residential visit in ${loc.name} with our 48-Hour Happiness Guarantee.`;
       const h1 = `Client Reviews & 48-Hour Guarantee in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
@@ -689,7 +697,7 @@ function createAllPages(): PageEntity[] {
     // 4g. Location FAQs Page (/{loc}/faqs/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${faqsPath}`;
-      const title = `${loc.city}, AL House Cleaning FAQs | Mojo Cleaning`;
+      const title = fitTitle([`${loc.city}, AL House Cleaning FAQs | Mojo Cleaning`, `${loc.city}, AL House Cleaning FAQs | Mojo`]);
       const metaDescription = `Answers to top house cleaning FAQs in ${loc.name}: pricing factors, 56-point checklist, supplies included, pet-safe options & quote scheduling.`;
       const h1 = `House Cleaning Questions Answered in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
@@ -724,7 +732,7 @@ function createAllPages(): PageEntity[] {
     // 4h. Location Contact Page (/{loc}/contact/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${contactPath}`;
-      const title = `Contact Mojo Cleaning (${loc.name}) | (256) 418-8199`;
+      const title = fitTitle([`Contact Mojo Cleaning (${loc.name}) | (256) 418-8199`, `Contact Mojo Cleaning in ${loc.name} | 256-418-8199`, `Contact Mojo Cleaning: ${loc.name}`]);
       const metaDescription = `Contact Mojo Cleaning for house cleaning in ${loc.name}. Call or text (256) 418-8199, email our local team, or request a transparent quote online.`;
       const h1 = `Contact Mojo Cleaning in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
@@ -759,7 +767,7 @@ function createAllPages(): PageEntity[] {
     // 4i. Location Request a Quote Page (/{loc}/request-a-quote/)
     {
       const canonicalUrl = `${SITE_ORIGIN}${quotePath}`;
-      const title = `Get a Cleaning Quote in ${loc.name} | Mojo Cleaning`;
+      const title = fitTitle([`Get a Cleaning Quote in ${loc.name} | Mojo Cleaning`, `Get a Cleaning Quote in ${loc.name} | Mojo`, `Free Cleaning Quote: ${loc.name} | Mojo`]);
       const metaDescription = `Request your free residential cleaning quote in ${loc.name}. Insured & bonded team, supplies included, backed by our 48-Hour Happiness Guarantee.`;
       const h1 = `Request a House Cleaning Quote in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [

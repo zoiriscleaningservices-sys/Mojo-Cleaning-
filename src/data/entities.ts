@@ -59,7 +59,17 @@ export type LocationId =
   | 'madison-al'
   | 'hampton-cove-al'
   | 'owens-cross-roads-al'
-  | 'athens-al';
+  | 'athens-al'
+  | 'harvest-al'
+  | 'hazel-green-al'
+  | 'meridianville-al'
+  | 'toney-al'
+  | 'new-market-al'
+  | 'brownsboro-al'
+  | 'gurley-al'
+  | 'triana-al'
+  | 'decatur-al'
+  | 'moores-mill-al';
 
 export interface FaqEntity {
   id: string;

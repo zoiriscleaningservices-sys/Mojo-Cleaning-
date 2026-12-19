@@ -6,10 +6,11 @@
  */
 
 import type { LocationId, LocationServiceEntity, ServiceId } from './entities';
+import { EXPANSION_SERVICE_LOCATIONS } from './expansion';
 import { LOCATIONS_DATA } from './locations-data';
 import { SERVICES_BY_ID } from './services-data';
 
-export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
+const CORE_SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
   // =========================================================================
   // 1. HUNTSVILLE, AL — 5 ISOLATED SERVICE PAGES (/huntsville-al/services/*)
   // =========================================================================
@@ -940,7 +941,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
     urlPath: '/madison-al/services/post-construction-cleaning/',
     isAvailable: true,
     publicationStatus: 'published',
-    headline: 'Post-Construction Cleaning in Madison, Alabama',
+    headline: 'Post-Construction & Renovation Cleaning in Madison, Alabama',
     subheadline:
       'HEPA drywall dust extraction and new-finish detailing for custom builds and home renovations across Madison (35756, 35757, 35758).',
     introParagraphs: [
@@ -1021,7 +1022,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
       },
     ],
     seo: {
-      title: 'Post-Construction Cleaning Madison, AL | Mojo Cleaning',
+      title: 'Post-Construction & Renovation Cleaning Madison, AL | Mojo',
       metaDescription:
         'Post-construction & new-build cleaning in Madison, AL (35756–35758): Clift Farm, Town Madison & County Line Rd. HEPA drywall dust removal & guarantee.',
       canonicalPath: '/madison-al/services/post-construction-cleaning/',
@@ -1125,7 +1126,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
       },
     ],
     seo: {
-      title: 'Recurring House Cleaning in Hampton Cove, AL | Mojo Cleaning',
+      title: 'Recurring House Cleaning in Hampton Cove, AL | Mojo',
       metaDescription:
         'Weekly, biweekly & monthly recurring house cleaning in Hampton Cove & McMullen Cove, AL (35763). Insured team, supplies included & 48-hour guarantee.',
       canonicalPath: '/hampton-cove-al/services/recurring-residential-cleaning/',
@@ -1529,7 +1530,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
       },
     ],
     seo: {
-      title: 'Post-Construction Cleaning in Hampton Cove, AL | Mojo Cleaning',
+      title: 'Post-Construction Cleaning in Hampton Cove, AL | Mojo',
       metaDescription:
         'Custom home post-construction & renovation cleaning in Hampton Cove & McMullen Cove, AL (35763). HEPA dust removal & scratch-safe fixture detailing.',
       canonicalPath: '/hampton-cove-al/services/post-construction-cleaning/',
@@ -1633,7 +1634,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
       },
     ],
     seo: {
-      title: 'Recurring House Cleaning in Owens Cross Roads, AL | Mojo Cleaning',
+      title: 'Recurring House Cleaning in Owens Cross Roads, AL | Mojo',
       metaDescription:
         'Weekly, biweekly, and monthly recurring house cleaning in Owens Cross Roads & Big Cove, AL (35763). Insured team, supplies included & 48-hour guarantee.',
       canonicalPath: '/owens-cross-roads-al/services/recurring-residential-cleaning/',
@@ -1734,7 +1735,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
       },
     ],
     seo: {
-      title: 'Deep House Cleaning in Owens Cross Roads, AL | Mojo Cleaning',
+      title: 'Deep House Cleaning in Owens Cross Roads, AL | Mojo',
       metaDescription:
         '47-point deep house cleaning in Owens Cross Roads & Big Cove, AL (35763). Hand-wiped baseboards, cabinets, showers & floors. 48-hour guarantee.',
       canonicalPath: '/owens-cross-roads-al/services/deep-house-cleaning/',
@@ -1836,7 +1837,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
       },
     ],
     seo: {
-      title: 'Move-In Cleaning in Owens Cross Roads, AL | Mojo Cleaning',
+      title: 'Move-In Cleaning in Owens Cross Roads, AL | Mojo',
       metaDescription:
         '56-point empty-home move-in cleaning in Owens Cross Roads & Big Cove, AL (35763). Inside cabinets, drawers, closets, oven & fridge sanitized.',
       canonicalPath: '/owens-cross-roads-al/services/move-in-cleaning/',
@@ -1936,7 +1937,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
       },
     ],
     seo: {
-      title: 'Move-Out Cleaning in Owens Cross Roads, AL | Mojo Cleaning',
+      title: 'Move-Out Cleaning in Owens Cross Roads, AL | Mojo',
       metaDescription:
         'Inspection-ready 56-point move-out cleaning in Owens Cross Roads & Big Cove, AL (35763). Inside oven, fridge, cabinets, closets & baseboards with receipt.',
       canonicalPath: '/owens-cross-roads-al/services/move-out-cleaning/',
@@ -2037,7 +2038,7 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
       },
     ],
     seo: {
-      title: 'Post-Construction Cleaning in Owens Cross Roads, AL | Mojo Cleaning',
+      title: 'Post-Construction Cleaning Owens Cross Roads, AL | Mojo',
       metaDescription:
         'New-build and post-construction house cleaning in Owens Cross Roads, AL (35763). HEPA drywall dust extraction, inside-cabinet detailing & floor care.',
       canonicalPath: '/owens-cross-roads-al/services/post-construction-cleaning/',
@@ -2558,6 +2559,11 @@ export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
       ],
     },
   },
+];
+
+export const SERVICE_LOCATIONS_DATA: LocationServiceEntity[] = [
+  ...CORE_SERVICE_LOCATIONS_DATA,
+  ...EXPANSION_SERVICE_LOCATIONS,
 ];
 
 export function evaluateServiceLocationPublication(entry: LocationServiceEntity): {

@@ -217,7 +217,7 @@ export const GUIDE_ARTICLES_DATA: GuideArticleEntity[] = [
     id: 'guide_deep_vs_recurring',
     slug: 'deep-cleaning-vs-recurring-cleaning',
     urlPath: '/guides/deep-cleaning-vs-recurring-cleaning/',
-    title: 'Deep vs. Recurring Cleaning: 47 vs. 37 Points | Mojo Cleaning',
+    title: 'Deep vs. Recurring Cleaning: 47 vs. 37 Points | Mojo',
     metaDescription:
       'Compare Mojo Cleaning’s 47-point Deep House Cleaning against our 37-point Recurring Residential Cleaning to choose the right service for your home.',
     h1: 'Deep House Cleaning vs. Recurring Cleaning: Room-by-Room Scope Comparison',
@@ -1518,7 +1518,7 @@ export const GUIDE_ARTICLES_DATA: GuideArticleEntity[] = [
     id: 'guide_kitchen_bath_deep_clean',
     slug: 'kitchen-and-bathroom-deep-cleaning-checklist',
     urlPath: '/guides/kitchen-and-bathroom-deep-cleaning-checklist/',
-    title: 'Kitchen & Bathroom Deep Cleaning Checklist (41 Points) | Mojo',
+    title: 'Kitchen & Bathroom Deep Cleaning Checklist | Mojo Cleaning',
     metaDescription:
       'Inspect all 41 kitchen and bathroom checkpoints in our professional deep cleaning checklist: grout, shower glass, cabinet fronts & appliances.',
     h1: 'Kitchen & Bathroom Deep Cleaning Checklist: All 41 Professional Checkpoints',

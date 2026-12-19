@@ -195,7 +195,7 @@ export const NEIGHBORHOODS_DATA: NeighborhoodEntity[] = [
       'Bailey Cove Road & Whitesburg Drive Corridor',
       'Jones Valley Elementary & Randolph School Area',
     ],
-    title: 'House Cleaning in Jones Valley, Huntsville, AL | Mojo Cleaning',
+    title: 'House Cleaning in Jones Valley, Huntsville, AL | Mojo',
     metaDescription:
       'Insured house cleaning in Jones Valley, Huntsville (35802). Recurring care, 47-point deep cleans & move-in/out service backed by a 48-hr guarantee.',
     h1: 'House Cleaning Service in Jones Valley, Huntsville, AL',
@@ -765,7 +765,7 @@ export const NEIGHBORHOODS_DATA: NeighborhoodEntity[] = [
       'Blossomwood Elementary & Monte Sano Foothills',
       'Mayfair & Medical District Residential Streets (35801)',
     ],
-    title: 'House Cleaning in Blossomwood, Huntsville, AL | Mojo Cleaning',
+    title: 'House Cleaning in Blossomwood, Huntsville, AL | Mojo',
     metaDescription:
       'Insured house cleaning in Blossomwood & Medical District, Huntsville (35801). Biweekly care, deep cleans & move-in/out service. 48-hr guarantee.',
     h1: 'House Cleaning Service in Blossomwood, Huntsville, AL',
@@ -1107,7 +1107,7 @@ export const NEIGHBORHOODS_DATA: NeighborhoodEntity[] = [
       'Redstone Arsenal Gate 7 & I-565 Corridor',
       'County Line Road & West Madison (35756)',
     ],
-    title: 'House Cleaning in Town Madison & Zierdt Rd, AL (35756) | Mojo',
+    title: 'House Cleaning in Town Madison & Zierdt Rd (35756) | Mojo',
     metaDescription:
       'Insured house cleaning in Town Madison, Edgewater & Zierdt Rd (35756). Townhomes, new builds, Redstone PCS move-out & biweekly service.',
     h1: 'House Cleaning Service in Town Madison & Zierdt Road (35756)',

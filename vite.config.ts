@@ -20,6 +20,16 @@ const LOCATION_SLUGS = [
   'hampton-cove-al',
   'owens-cross-roads-al',
   'athens-al',
+  'harvest-al',
+  'hazel-green-al',
+  'meridianville-al',
+  'toney-al',
+  'new-market-al',
+  'brownsboro-al',
+  'gurley-al',
+  'triana-al',
+  'decatur-al',
+  'moores-mill-al',
 ];
 
 const SERVICE_SLUGS = [

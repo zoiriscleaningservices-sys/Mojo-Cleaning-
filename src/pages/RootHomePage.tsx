@@ -190,7 +190,7 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
                 </span>
                 <div>
                   <strong>Insured &amp; Bonded</strong>
-                  <span>Madison &amp; Limestone County</span>
+                  <span>Madison, Limestone &amp; Morgan Counties</span>
                 </div>
               </li>
               <li className="hero-trust-item">
@@ -248,7 +248,7 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
             <div>
               <div className="section-eyebrow">
                 <MojoSparkle className="text-coral" size={14} />
-                <span>5 Verified North Alabama Service Areas</span>
+                <span>{LOCATIONS_DATA.length} Verified North Alabama Service Areas</span>
               </div>
               <h2 id="regional-cities-heading" className="section-title">
                 Choose your North Alabama community to explore local cleaning services.
@@ -256,8 +256,8 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
             </div>
             <p className="section-subtitle">
               We operate as an on-site residential Service-Area Business headquartered in
-              Huntsville, dispatching fully equipped teams straight to your doorstep across five
-              verified communities.{' '}
+              Huntsville, dispatching fully equipped teams straight to your doorstep across{' '}
+              {LOCATIONS_DATA.length} verified communities.{' '}
               <a href="/locations/" className="inline-editorial-link">
                 Check your ZIP code →
               </a>
@@ -265,7 +265,7 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
           </div>
 
           <div className="locations-directory-grid">
-            {LOCATIONS_DATA.map((loc) => {
+            {LOCATIONS_DATA.slice(0, 5).map((loc) => {
               const locServices = getAvailableServicesForLocation(loc.id);
               const homeHref = getLocationHomePath(loc.id);
               const quoteHref = getLocationQuotePath(loc.id);
@@ -348,6 +348,28 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
                 </article>
               );
             })}
+          </div>
+
+          <div className="discovery-panel" style={{ marginTop: '2rem' }}>
+            <h3 className="discovery-panel-title" style={{ marginBottom: '0.5rem' }}>
+              More North Alabama Communities We Serve
+            </h3>
+            <p className="discovery-panel-desc" style={{ marginBottom: '1rem' }}>
+              Our Huntsville-based teams also travel to these nearby towns. Each one has its own
+              local page with all five residential cleaning services.
+            </p>
+            <div className="discovery-chip-grid">
+              {LOCATIONS_DATA.slice(5).map((loc) => (
+                <a
+                  key={loc.id}
+                  href={getLocationHomePath(loc.id)}
+                  className="discovery-location-chip"
+                >
+                  <MapPinIcon size={12} className="text-coral" />
+                  <span>House Cleaning in {loc.name}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>

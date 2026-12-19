@@ -42,7 +42,7 @@ export const LocationsIndexPage: React.FC = () => {
             <div className="interior-hero-copy">
               <div className="section-eyebrow">
                 <MojoSparkle className="text-coral" size={14} />
-                <span>Verified Service Area Directory • Madison &amp; Limestone County, AL</span>
+                <span>Verified Service Area Directory • Madison, Limestone &amp; Morgan County, AL</span>
               </div>
 
               <h1 id="locations-hero-heading" className="interior-hero-title">
@@ -51,8 +51,8 @@ export const LocationsIndexPage: React.FC = () => {
 
               <p className="interior-hero-lead">
                 Mojo Cleaning is locally rooted in Huntsville, Alabama, dispatching insured,
-                background-checked residential cleaning specialists directly to homes across five
-                verified North Alabama service areas. Select your community below to explore local
+                background-checked residential cleaning specialists directly to homes across{' '}
+                {LOCATIONS_DATA.length} verified North Alabama service areas. Select your community below to explore local
                 services, room-by-room checklists, FAQs, and custom quote requests tailored to your
                 area.
               </p>
@@ -118,7 +118,7 @@ export const LocationsIndexPage: React.FC = () => {
                     <MapPinIcon size={16} className="text-coral" />
                     <span>North Alabama Service Region</span>
                   </div>
-                  <span className="map-sab-badge">5 Verified Communities</span>
+                  <span className="map-sab-badge">{LOCATIONS_DATA.length} Verified Communities</span>
                 </div>
 
                 <div className="map-iframe-container">
@@ -156,7 +156,7 @@ export const LocationsIndexPage: React.FC = () => {
                 <span>Select Your Service Area</span>
               </div>
               <h2 id="verified-cities-heading" className="section-title">
-                All 5 verified Mojo Cleaning service areas.
+                All {LOCATIONS_DATA.length} verified Mojo Cleaning service areas.
               </h2>
             </div>
             <p className="section-subtitle">

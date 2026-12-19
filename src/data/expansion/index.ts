@@ -1,0 +1,43 @@
+/**
+ * NORTH ALABAMA SERVICE-AREA EXPANSION (client-verified 2026-12-19)
+ * Ten additional towns the business actively serves, each with a city hub and
+ * five service pages written from verified local facts (no local office claimed).
+ */
+
+import type { LocationEntity, LocationServiceEntity } from '../entities';
+import { BROWNSBORO_AL_LOCATION, BROWNSBORO_AL_SERVICE_LOCATIONS } from './brownsboro-al';
+import { DECATUR_AL_LOCATION, DECATUR_AL_SERVICE_LOCATIONS } from './decatur-al';
+import { GURLEY_AL_LOCATION, GURLEY_AL_SERVICE_LOCATIONS } from './gurley-al';
+import { HARVEST_AL_LOCATION, HARVEST_AL_SERVICE_LOCATIONS } from './harvest-al';
+import { HAZEL_GREEN_AL_LOCATION, HAZEL_GREEN_AL_SERVICE_LOCATIONS } from './hazel-green-al';
+import { MERIDIANVILLE_AL_LOCATION, MERIDIANVILLE_AL_SERVICE_LOCATIONS } from './meridianville-al';
+import { MOORES_MILL_AL_LOCATION, MOORES_MILL_AL_SERVICE_LOCATIONS } from './moores-mill-al';
+import { NEW_MARKET_AL_LOCATION, NEW_MARKET_AL_SERVICE_LOCATIONS } from './new-market-al';
+import { TONEY_AL_LOCATION, TONEY_AL_SERVICE_LOCATIONS } from './toney-al';
+import { TRIANA_AL_LOCATION, TRIANA_AL_SERVICE_LOCATIONS } from './triana-al';
+
+export const EXPANSION_LOCATIONS: LocationEntity[] = [
+  HARVEST_AL_LOCATION,
+  MERIDIANVILLE_AL_LOCATION,
+  HAZEL_GREEN_AL_LOCATION,
+  MOORES_MILL_AL_LOCATION,
+  TONEY_AL_LOCATION,
+  NEW_MARKET_AL_LOCATION,
+  BROWNSBORO_AL_LOCATION,
+  GURLEY_AL_LOCATION,
+  TRIANA_AL_LOCATION,
+  DECATUR_AL_LOCATION,
+];
+
+export const EXPANSION_SERVICE_LOCATIONS: LocationServiceEntity[] = [
+  ...HARVEST_AL_SERVICE_LOCATIONS,
+  ...MERIDIANVILLE_AL_SERVICE_LOCATIONS,
+  ...HAZEL_GREEN_AL_SERVICE_LOCATIONS,
+  ...MOORES_MILL_AL_SERVICE_LOCATIONS,
+  ...TONEY_AL_SERVICE_LOCATIONS,
+  ...NEW_MARKET_AL_SERVICE_LOCATIONS,
+  ...BROWNSBORO_AL_SERVICE_LOCATIONS,
+  ...GURLEY_AL_SERVICE_LOCATIONS,
+  ...TRIANA_AL_SERVICE_LOCATIONS,
+  ...DECATUR_AL_SERVICE_LOCATIONS,
+];

@@ -97,7 +97,7 @@ export function checkZipOrCityCoverage(rawQuery: string): {
     return {
       matched: true,
       locations: LOCATIONS_DATA,
-      message: 'Showing all 5 verified Huntsville & Madison County service areas.',
+      message: `Showing all ${LOCATIONS_DATA.length} verified North Alabama service areas.`,
     };
   }
 

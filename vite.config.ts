@@ -38,6 +38,14 @@ const SERVICE_SLUGS = [
   'move-in-cleaning',
   'move-out-cleaning',
   'post-construction-cleaning',
+  'one-time-house-cleaning',
+  'apartment-and-condo-cleaning',
+  'airbnb-and-vacation-rental-cleaning',
+  'oven-and-refrigerator-cleaning',
+  'interior-window-and-blind-cleaning',
+  'laundry-and-linen-cleaning',
+  'home-organizing-and-decluttering',
+  'holiday-and-event-cleaning',
 ];
 
 const VALID_PUBLISHED_PATHS = new Set<string>([

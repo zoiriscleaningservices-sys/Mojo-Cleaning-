@@ -11,6 +11,7 @@ import {
   ShieldCheckIcon,
 } from '../components/Icons';
 import { QuoteForm } from '../components/QuoteForm';
+import { CORE_SERVICE_IDS } from '../data/entities';
 import { LOCATIONS_DATA } from '../data/locations-data';
 import { getNeighborhoodsForLocation } from '../data/neighborhoods-data';
 import { withSiteBasePath } from '../data/page-registry';
@@ -20,6 +21,7 @@ import {
   getLocationHomePath,
   getLocationQuotePath,
   getLocationServiceDetailPath,
+  getLocationServicesPath,
 } from '../utils/location-routing';
 
 export const LocationsIndexPage: React.FC = () => {
@@ -167,9 +169,12 @@ export const LocationsIndexPage: React.FC = () => {
 
           <div className="locations-directory-grid">
             {LOCATIONS_DATA.map((loc) => {
-              const locServices = getAvailableServicesForLocation(loc.id);
+              const locServices = getAvailableServicesForLocation(loc.id).filter((s) =>
+                CORE_SERVICE_IDS.includes(s.id)
+              );
               const locNeighborhoods = getNeighborhoodsForLocation(loc.id);
               const homeHref = getLocationHomePath(loc.id);
+              const servicesHref = getLocationServicesPath(loc.id);
               const quoteHref = getLocationQuotePath(loc.id);
 
               return (
@@ -245,6 +250,9 @@ export const LocationsIndexPage: React.FC = () => {
                             <span>{svc.shortName}</span>
                           </a>
                         ))}
+                        <a href={servicesHref} className="discovery-location-chip">
+                          <span>All 13 Services →</span>
+                        </a>
                       </div>
                     </div>
 

@@ -32,6 +32,15 @@ export function normalizeServiceKey(key?: SelectableServiceKey): ServiceId {
     case 'post-construction':
     case 'post-construction-cleaning':
       return 'post-construction-cleaning';
+    case 'one-time-house-cleaning':
+    case 'apartment-and-condo-cleaning':
+    case 'airbnb-and-vacation-rental-cleaning':
+    case 'oven-and-refrigerator-cleaning':
+    case 'interior-window-and-blind-cleaning':
+    case 'laundry-and-linen-cleaning':
+    case 'home-organizing-and-decluttering':
+    case 'holiday-and-event-cleaning':
+      return key;
     default:
       return 'recurring-residential-cleaning';
   }
@@ -40,11 +49,19 @@ export function normalizeServiceKey(key?: SelectableServiceKey): ServiceId {
 export function mapServiceIdToLegacyId(id: ServiceId): ServiceItem['id'] {
   switch (id) {
     case 'recurring-residential-cleaning':
+    case 'one-time-house-cleaning':
+    case 'apartment-and-condo-cleaning':
+    case 'laundry-and-linen-cleaning':
       return 'recurring';
     case 'deep-house-cleaning':
+    case 'oven-and-refrigerator-cleaning':
+    case 'interior-window-and-blind-cleaning':
+    case 'home-organizing-and-decluttering':
+    case 'holiday-and-event-cleaning':
       return 'deep';
     case 'move-in-cleaning':
     case 'move-out-cleaning':
+    case 'airbnb-and-vacation-rental-cleaning':
       return 'move-in-out';
     case 'post-construction-cleaning':
       return 'post-construction';

@@ -8,7 +8,7 @@
  * 5. Athens, Alabama (/athens-al/)
  */
 
-import type { LocationEntity, LocationId } from './entities';
+import { ALL_VERIFIED_SERVICE_IDS, type LocationEntity, type LocationId } from './entities';
 import { EXPANSION_LOCATIONS } from './expansion';
 
 const CORE_LOCATIONS_DATA: LocationEntity[] = [
@@ -1073,7 +1073,12 @@ const CORE_LOCATIONS_DATA: LocationEntity[] = [
   },
 ];
 
-export const LOCATIONS_DATA: LocationEntity[] = [...CORE_LOCATIONS_DATA, ...EXPANSION_LOCATIONS];
+export const LOCATIONS_DATA: LocationEntity[] = [...CORE_LOCATIONS_DATA, ...EXPANSION_LOCATIONS].map(
+  (loc) => ({
+    ...loc,
+    availableServiceIds: ALL_VERIFIED_SERVICE_IDS,
+  })
+);
 
 export const LOCATIONS_BY_ID: Record<LocationId, LocationEntity> = LOCATIONS_DATA.reduce(
   (acc, item) => {

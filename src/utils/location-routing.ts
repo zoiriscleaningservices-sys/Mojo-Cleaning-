@@ -5,13 +5,14 @@
  * is architecturally impossible.
  */
 
-import type {
-  LocationEntity,
-  LocationId,
-  NavigationConfiguration,
-  NavigationDropdownItem,
-  ServiceEntity,
-  ServiceId,
+import {
+  CORE_SERVICE_IDS,
+  type LocationEntity,
+  type LocationId,
+  type NavigationConfiguration,
+  type NavigationDropdownItem,
+  type ServiceEntity,
+  type ServiceId,
 } from '../data/entities';
 import { DEFAULT_LOCATION_ID, LOCATIONS_BY_ID, LOCATIONS_DATA } from '../data/locations-data';
 import { SERVICES_BY_ID } from '../data/services-data';
@@ -129,6 +130,7 @@ export function getLocationQuotePath(
 export function buildLocationNavigation(locationId: LocationId): NavigationConfiguration {
   const loc = getLocationEntity(locationId);
   const availableServices = getAvailableServicesForLocation(loc.id);
+  const coreNavServices = availableServices.filter((s) => CORE_SERVICE_IDS.includes(s.id));
 
   const homeHref = getLocationHomePath(loc.id);
   const aboutHref = getLocationAboutPath(loc.id);
@@ -140,7 +142,7 @@ export function buildLocationNavigation(locationId: LocationId): NavigationConfi
   const quoteHref = getLocationQuotePath(loc.id);
   const allLocationsHref = getGlobalLocationsDirectoryPath();
 
-  const serviceDropdownItems: NavigationDropdownItem[] = availableServices.map((service) => ({
+  const serviceDropdownItems: NavigationDropdownItem[] = coreNavServices.map((service) => ({
     id: service.id,
     label: service.name,
     shortLabel: service.shortName,
@@ -189,7 +191,7 @@ export function buildLocationNavigation(locationId: LocationId): NavigationConfi
       { label: 'Contact', href: contactHref },
       { label: 'Request a Quote', href: quoteHref },
     ],
-    footerServiceItems: availableServices.map((s) => ({
+    footerServiceItems: coreNavServices.map((s) => ({
       label: s.name,
       href: getLocationServiceDetailPath(loc.id, s.id),
     })),

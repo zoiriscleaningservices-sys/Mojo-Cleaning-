@@ -13,7 +13,7 @@ import {
   ShieldCheckIcon,
 } from '../components/Icons';
 import { QuoteForm } from '../components/QuoteForm';
-import type { LocationEntity } from '../data/entities';
+import { CORE_SERVICE_IDS, type LocationEntity } from '../data/entities';
 import { NEIGHBORHOODS_DATA, type NeighborhoodEntity } from '../data/neighborhoods-data';
 import { SERVICES_BY_ID } from '../data/services-data';
 import {
@@ -38,7 +38,9 @@ export const NeighborhoodPage: React.FC<NeighborhoodPageProps> = ({
   const parentServicesHref = getLocationServicesPath(parentLocation.id);
   const checklistHref = getLocationChecklistPath(parentLocation.id);
   const quoteHref = getLocationQuotePath(parentLocation.id);
-  const allLocationServices = getAvailableServicesForLocation(parentLocation.id);
+  const allLocationServices = getAvailableServicesForLocation(parentLocation.id).filter((s) =>
+    CORE_SERVICE_IDS.includes(s.id)
+  );
   const sameCityNeighborhoods = NEIGHBORHOODS_DATA.filter(
     (n) => n.parentLocationId === parentLocation.id && n.slug !== neighborhood.slug
   );

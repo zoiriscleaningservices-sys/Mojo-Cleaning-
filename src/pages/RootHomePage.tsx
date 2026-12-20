@@ -16,6 +16,7 @@ import { QuoteForm } from '../components/QuoteForm';
 import { ScopeEstimatorWidget } from '../components/ScopeEstimatorWidget';
 import { ROOT_REGIONAL_FAQS } from '../data/business-profile';
 import type { LocationEntity } from '../data/entities';
+import { CORE_SERVICE_IDS } from '../data/entities';
 import { GUIDE_ARTICLES_DATA } from '../data/guides-data';
 import { LOCATIONS_DATA } from '../data/locations-data';
 import { NEIGHBORHOODS_DATA } from '../data/neighborhoods-data';
@@ -266,7 +267,9 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
 
           <div className="locations-directory-grid">
             {LOCATIONS_DATA.slice(0, 5).map((loc) => {
-              const locServices = getAvailableServicesForLocation(loc.id);
+              const locServices = getAvailableServicesForLocation(loc.id).filter((s) =>
+                CORE_SERVICE_IDS.includes(s.id)
+              );
               const homeHref = getLocationHomePath(loc.id);
               const quoteHref = getLocationQuotePath(loc.id);
 

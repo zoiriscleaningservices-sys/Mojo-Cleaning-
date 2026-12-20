@@ -95,6 +95,86 @@ const SERVICE_OUTLINE_HEADINGS: Record<ServiceEntity['id'], ServiceOutlineHeadin
     faqsH2: 'Post-Construction Cleaning Questions Answered',
     quoteH2: (city) => `Request a Post-Construction Cleaning Quote in ${city}`,
   },
+  'one-time-house-cleaning': {
+    includesH2: 'What Our One-Time House Cleaning Service Includes',
+    whenToConsiderH2: 'When to Book a One-Time House Cleaning',
+    processH2: 'Our One-Time Cleaning Process',
+    comparisonH2: 'One-Time House Cleaning vs. Recurring Maintenance',
+    comparisonSummary:
+      'One-Time House Cleaning gives you our full 37-point Standard or 47-point Deep room-by-room reset in a single visit with zero ongoing contract—ideal before guests arrive, after travel, or to test our checklist discipline before deciding on recurring care.',
+    faqsH2: 'One-Time Cleaning Questions Answered',
+    quoteH2: (city) => `Request a One-Time Cleaning Quote in ${city}`,
+  },
+  'apartment-and-condo-cleaning': {
+    includesH2: 'What Our Apartment & Condo Cleaning Includes',
+    whenToConsiderH2: 'When to Book Apartment or Condo Cleaning',
+    processH2: 'Our Apartment & Condo Cleaning Process',
+    comparisonH2: 'Routine Unit Care vs. Lease-End Move-Out Cleaning',
+    comparisonSummary:
+      'Occupied apartment and condo cleanings follow our 37-point Standard or 47-point Deep checklists with quiet HEPA vacuums and building-access coordination, while vacant lease-end turnovers step up to our full 56-point empty-unit checklist with itemized receipts.',
+    faqsH2: 'Apartment & Condo Cleaning Questions Answered',
+    quoteH2: (city) => `Request an Apartment or Condo Quote in ${city}`,
+  },
+  'airbnb-and-vacation-rental-cleaning': {
+    includesH2: 'What Our Airbnb & Vacation Rental Turnover Includes',
+    whenToConsiderH2: 'When to Partner for Short-Term Rental Turnovers',
+    processH2: 'Our Hospitality Turnover Process',
+    comparisonH2: 'Airbnb Turnover Cleaning vs. Standard Residential Cleaning',
+    comparisonSummary:
+      'Airbnb and short-term rental turnovers pair full kitchen, bath, and floor sanitization with guest-ready bed-linen staging, towel resets, strict bathroom hair checks, forgotten-item sweeps, and prompt host alerts on visible wear or low supplies.',
+    faqsH2: 'Airbnb & Rental Turnover Questions Answered',
+    quoteH2: (city) => `Request an Airbnb Turnover Quote in ${city}`,
+  },
+  'oven-and-refrigerator-cleaning': {
+    includesH2: 'What Our Inside Oven & Refrigerator Cleaning Includes',
+    whenToConsiderH2: 'When to Add Interior Oven & Fridge Detailing',
+    processH2: 'Our Interior Appliance Cleaning Process',
+    comparisonH2: 'Interior Appliance Detailing vs. Standard Kitchen Cleaning',
+    comparisonSummary:
+      'Standard and Deep residential cleans polish appliance exteriors and clean inside microwaves, whereas Inside Oven & Refrigerator Cleaning removes racks and shelves for thorough interior oven degreasing and hygienic fridge/freezer sanitization.',
+    faqsH2: 'Oven & Refrigerator Cleaning Questions Answered',
+    quoteH2: (city) => `Request an Oven & Fridge Cleaning Quote in ${city}`,
+  },
+  'interior-window-and-blind-cleaning': {
+    includesH2: 'What Our Interior Window & Blind Cleaning Includes',
+    whenToConsiderH2: 'When to Schedule Interior Glass & Blind Detailing',
+    processH2: 'Our Interior Window & Shutter Cleaning Process',
+    comparisonH2: 'Interior Window & Blind Detailing vs. Routine Dusting',
+    comparisonSummary:
+      'Routine cleanings dust reachable window sills and ledges, whereas Interior Window & Blind Cleaning details accessible interior glass panes, patio sliders, tracks, individual blind slats, and wood plantation shutters with streak-free microfiber.',
+    faqsH2: 'Interior Window & Blind Questions Answered',
+    quoteH2: (city) => `Request a Window & Blind Cleaning Quote in ${city}`,
+  },
+  'laundry-and-linen-cleaning': {
+    includesH2: 'What Our Laundry & Linen Change Service Includes',
+    whenToConsiderH2: 'When to Add In-Home Laundry & Linen Changes',
+    processH2: 'Our In-Home Laundry & Bed-Reset Process',
+    comparisonH2: 'Laundry & Linen Service vs. Basic Bed Making',
+    comparisonSummary:
+      'Standard house cleaning neatly makes beds and changes sheets left out on a bed, while Laundry & Linen Change Service adds multi-bed stripping, on-site washer/dryer cycling using your preferred detergent, and neatly folded towel and clothing stacks.',
+    faqsH2: 'Laundry & Linen Service Questions Answered',
+    quoteH2: (city) => `Request a Laundry & Linen Quote in ${city}`,
+  },
+  'home-organizing-and-decluttering': {
+    includesH2: 'What Our Home Organizing & Decluttering Includes',
+    whenToConsiderH2: 'When to Book Home Organizing & Decluttering',
+    processH2: 'Our Clean-As-We-Go Organizing Process',
+    comparisonH2: 'Home Organizing vs. Standard House Cleaning',
+    comparisonSummary:
+      'Standard house cleaning focuses on sanitizing open countertops, baths, and floors, whereas Home Organizing & Decluttering clears, wipes, and logically resets overflowing pantries, closets, playrooms, mudrooms, and unpacked boxes with you in full control.',
+    faqsH2: 'Home Organizing Questions Answered',
+    quoteH2: (city) => `Request a Home Organizing Quote in ${city}`,
+  },
+  'holiday-and-event-cleaning': {
+    includesH2: 'What Our Holiday & Party Cleaning Includes',
+    whenToConsiderH2: 'When to Schedule Pre-Holiday or Post-Party Cleaning',
+    processH2: 'Our Pre-Event & Post-Party Reset Process',
+    comparisonH2: 'Holiday & Event Cleaning vs. Routine Cleaning',
+    comparisonSummary:
+      'Holiday & Party Cleaning zeroes in on high-visibility guest spaces—entryways, dining areas, kitchen islands, pendant lights, and powder rooms—before guests arrive, with optional next-weekday after-party recovery and zero recurring contracts.',
+    faqsH2: 'Holiday & Party Cleaning Questions Answered',
+    quoteH2: (city) => `Request a Holiday or Event Quote in ${city}`,
+  },
 };
 
 export const ServiceLocationPage: React.FC<ServiceLocationPageProps> = ({
@@ -113,10 +193,14 @@ export const ServiceLocationPage: React.FC<ServiceLocationPageProps> = ({
     { label: service.name, href: combo.urlPath },
   ];
 
-  // Related services within the SAME location ONLY (strict location isolation)
-  const otherServicesInLocation = getAvailableServicesForLocation(location.id).filter(
-    (s) => s.id !== service.id
-  );
+  // Related services within the SAME location ONLY (strict location isolation, capped at 5 most relevant to keep pages crisp)
+  const allLocServices = getAvailableServicesForLocation(location.id);
+  const relatedSet = new Set(service.relatedServiceIds);
+  const prioritizedRelated = [
+    ...allLocServices.filter((s) => s.id !== service.id && relatedSet.has(s.id)),
+    ...allLocServices.filter((s) => s.id !== service.id && !relatedSet.has(s.id)),
+  ];
+  const otherServicesInLocation = prioritizedRelated.slice(0, 5);
   const answerFirstGuide = SERVICE_ANSWER_FIRST_GUIDES[service.id];
   const outline = SERVICE_OUTLINE_HEADINGS[service.id];
 

@@ -9,8 +9,9 @@
  */
 
 import type { ServiceEntity, ServiceId } from './entities';
+import { EXPANSION_SERVICES_DATA } from './expansion/services-catalog-expansion';
 
-export const SERVICES_DATA: ServiceEntity[] = [
+const CORE_SERVICES_DATA: ServiceEntity[] = [
   {
     id: 'recurring-residential-cleaning',
     slug: 'recurring-residential-cleaning',
@@ -992,6 +993,8 @@ export const SERVICES_DATA: ServiceEntity[] = [
     publicationStatus: 'published',
   },
 ];
+
+export const SERVICES_DATA: ServiceEntity[] = [...CORE_SERVICES_DATA, ...EXPANSION_SERVICES_DATA];
 
 export const SERVICES_BY_ID: Record<ServiceId, ServiceEntity> = SERVICES_DATA.reduce(
   (acc, item) => {

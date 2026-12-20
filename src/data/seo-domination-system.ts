@@ -977,6 +977,278 @@ export const SERVICE_ANSWER_FIRST_GUIDES: Record<ServiceId, ServiceAnswerFirstGu
       'Custom home builders and remodelers needing a reliable final presentation clean before homeowner handoff',
     ],
   },
+  'one-time-house-cleaning': {
+    serviceId: 'one-time-house-cleaning',
+    directAnswerSummary:
+      'One-Time House Cleaning with Mojo Cleaning delivers a thorough 37-point Standard or 47-point Deep room-by-room clean in a single appointment with zero recurring contract. All HEPA vacuums, microfiber systems, and surface-safe supplies are included, backed by our 48-Hour Happiness Guarantee.',
+    preparationSteps: [
+      {
+        step: 'Declutter Countertops & Floor Paths',
+        detail: 'Clearing everyday items lets our specialists dedicate maximum time to active scrubbing, dusting, and sanitizing.',
+      },
+      {
+        step: 'Pick Standard 37-Point vs. Deep 47-Point Scope',
+        detail: 'Choose Standard for recently maintained homes or Deep if baseboards, doors, cabinet exteriors, and grout need detailed attention.',
+      },
+      {
+        step: 'Note Optional Add-Ons Ahead of Time',
+        detail: 'Inside oven, inside refrigerator, interior blinds, or bed-linen changes can be bundled right into your single visit.',
+      },
+    ],
+    pricingFactors: [
+      {
+        factor: 'Single-Visit Scope Depth (37 vs. 47 Points)',
+        impactExplanation: 'Homes that have not been professionally detailed recently take more labor hours than routinely maintained spaces.',
+      },
+      {
+        factor: 'Square Footage, Bathrooms & Pets',
+        impactExplanation: 'Multi-bathroom layouts and shedding pets increase sanitization and HEPA vacuuming time.',
+      },
+    ],
+    idealCustomerProfiles: [
+      'Homeowners wanting a standalone refresh with zero ongoing subscription',
+      'Busy families catching up after travel, illness, or intense work stretches',
+      'Hosts tidying up before out-of-town visitors arrive',
+    ],
+  },
+  'apartment-and-condo-cleaning': {
+    serviceId: 'apartment-and-condo-cleaning',
+    directAnswerSummary:
+      'Apartment & Condo Cleaning scales Mojo Cleaning’s 37-point Recurring, 47-point Deep, and 56-point Move-Out checklists directly to studios, 1–3+ bedroom units, lofts, and townhomes—with quiet HEPA equipment, smooth building-access coordination, and itemized move-out receipts.',
+    preparationSteps: [
+      {
+        step: 'Share Parking & Building Access Details',
+        detail: 'Provide visitor-parking instructions, call-box codes, or leasing-office key notes so arrival is seamless.',
+      },
+      {
+        step: 'Coordinate Work-From-Home Rooms',
+        detail: 'Let our team know which room you use for calls so we clean kitchens and baths first.',
+      },
+      {
+        step: 'Keep Power & Water On for Lease Move-Outs',
+        detail: 'Vacant 56-point apartment turnovers require active utilities and empty cabinets, drawers, and closets.',
+      },
+    ],
+    pricingFactors: [
+      {
+        factor: 'Unit Size & Floor Levels',
+        impactExplanation: '1-bedroom flats take far less labor than multi-story townhomes with staircases and extra guest baths.',
+      },
+      {
+        factor: 'Recurring Upkeep vs. 56-Point Lease Turnover',
+        impactExplanation: 'Vacant lease-end cleanings add interior oven, refrigerator, cabinet, closet, and blind detailing.',
+      },
+    ],
+    idealCustomerProfiles: [
+      'Professionals living in apartments, lofts, condos, or townhomes',
+      'Renters completing lease-end move-out inspections requiring itemized receipts',
+      'Pet owners in compact units wanting regular HEPA dander removal',
+    ],
+  },
+  'airbnb-and-vacation-rental-cleaning': {
+    serviceId: 'airbnb-and-vacation-rental-cleaning',
+    directAnswerSummary:
+      'Airbnb & Vacation Rental Cleaning prepares short-term and corporate rentals between guests—combining full kitchen, bathroom, bedroom, and floor sanitization with fresh bed-linen staging, towel resets, forgotten-item checks, and quick low-supply or damage alerts.',
+    preparationSteps: [
+      {
+        step: 'Stock Two Backup Linen & Towel Sets On-Site',
+        detail: 'Keeping clean spare sheets and towels in an owner’s closet keeps turnover windows crisp and predictable.',
+      },
+      {
+        step: 'Share Checkout/Check-In Windows & Smart-Lock Codes',
+        detail: 'Confirm arrival access and any specific staging photo checklist you prefer for guests.',
+      },
+      {
+        step: 'Confirm On-Site Laundry Expectations',
+        detail: 'Let us know whether our team should bag used linens or start a washer/dryer cycle during the turnover.',
+      },
+    ],
+    pricingFactors: [
+      {
+        factor: 'Bed Count & Linen Complexity',
+        impactExplanation: 'Multiple beds, sleeper sofas, and on-site laundry cycles add dedicated turnover time.',
+      },
+      {
+        factor: 'Turnover Cadence & Quarterly Deep Resets',
+        impactExplanation: 'Frequent checkouts stay fast to clean, paired with seasonal 47-point deep detailing of blinds and baseboards.',
+      },
+    ],
+    idealCustomerProfiles: [
+      'Airbnb and Vrbo hosts needing repeatable, insured local turnovers',
+      'Furnished mid-term and corporate-housing owners serving relocating professionals',
+      'Remote hosts who want smart-lock reliability and quick property condition alerts',
+    ],
+  },
+  'oven-and-refrigerator-cleaning': {
+    serviceId: 'oven-and-refrigerator-cleaning',
+    directAnswerSummary:
+      'Inside Oven & Refrigerator Cleaning lifts baked-on oven grease, scrubs racks and interior glass doors, and washes every refrigerator shelf, crisper bin, freezer compartment, and rubber gasket using non-scratch, surface-safe methods—bookable alongside any house cleaning visit.',
+    preparationSteps: [
+      {
+        step: 'Ensure the Oven Is Off & Completely Cool',
+        detail: 'Skip running the self-clean cycle beforehand so our crew can detail racks and enamel safely.',
+      },
+      {
+        step: 'Discard Expired Items Ahead of Arrival',
+        detail: 'Clearing expired food makes occupied fridge shelf-by-shelf sanitization faster and cleaner.',
+      },
+      {
+        step: 'Note Double Ovens or Extra Refrigerators',
+        detail: 'Tell us if you have double wall ovens, beverage fridges, or garage freezers so we quote accurately.',
+      },
+    ],
+    pricingFactors: [
+      {
+        factor: 'Single vs. Double Oven & Fridge Size',
+        impactExplanation: 'Double wall ovens, side-by-side units, and extra beverage fridges require additional detailing time.',
+      },
+      {
+        factor: 'Occupied vs. Empty Interior & Buildup Level',
+        impactExplanation: 'Heavy carbonized oven spills or fully stocked fridge shelves take longer than light routine refreshes.',
+      },
+    ],
+    idealCustomerProfiles: [
+      'Homeowners prepping kitchens ahead of Thanksgiving, Christmas, or dinner parties',
+      'Recurring clients adding periodic interior appliance sanitization',
+      'Families wanting smoke-free ovens and spotless produce drawers',
+    ],
+  },
+  'interior-window-and-blind-cleaning': {
+    serviceId: 'interior-window-and-blind-cleaning',
+    directAnswerSummary:
+      'Interior Window & Blind Cleaning details accessible interior window panes, glass patio doors, window sills, tracks, faux-wood/vinyl blinds, and plantation shutters using streak-free microfiber and HEPA dust capture—perfect after North Alabama pollen seasons or before listing photos.',
+    preparationSteps: [
+      {
+        step: 'Clear Decor & Plants from Window Sills',
+        detail: 'Moving small items gives full access to tracks, sashes, and shutter frames.',
+      },
+      {
+        step: 'Note Fragile Shades or Painted Wood Shutters',
+        detail: 'We dry-dust delicate paper/fabric shades and use low-moisture microfiber on wood shutters.',
+      },
+      {
+        step: 'Count Windows, Patio Sliders & Blind Sets',
+        detail: 'Sharing an approximate count ensures an accurate written quote with enough crew time.',
+      },
+    ],
+    pricingFactors: [
+      {
+        factor: 'Number of Accessible Panes, Patio Doors & Blind Sets',
+        impactExplanation: 'Slat-by-slat damp wiping of plantation shutters and wide blinds is detailed handwork.',
+      },
+      {
+        factor: 'Pollen, Pet Smudges & Remodel Dust Level',
+        impactExplanation: 'Heavy spring tree pollen or construction dust in window tracks requires extra HEPA vacuum passes.',
+      },
+    ],
+    idealCustomerProfiles: [
+      'Homeowners refreshing sunrooms, glass sliders, and shutters after spring pollen season',
+      'Sellers brightening rooms ahead of real estate listing photos and open houses',
+      'Allergy-sensitive households eliminating trapped dust on window blinds',
+    ],
+  },
+  'laundry-and-linen-cleaning': {
+    serviceId: 'laundry-and-linen-cleaning',
+    directAnswerSummary:
+      'Laundry & Linen Change Service pairs in-home bed stripping, crisp fresh sheet remaking, towel resets, and on-site washer/dryer cycling and folding directly with your residential cleaning—always using your home machines and your family’s preferred detergent.',
+    preparationSteps: [
+      {
+        step: 'Stage Clean Sheet Sets on Each Bed',
+        detail: 'Stacking fresh sheets on beds lets our specialists strip and remake every mattress efficiently.',
+      },
+      {
+        step: 'Set Aside Delicates & Share Detergent Notes',
+        detail: 'Leave simple wash-temp instructions by your machines and keep dry-clean-only pieces separate.',
+      },
+      {
+        step: 'Confirm Approximate Load Count',
+        detail: 'Let us know how many loads need cycling or folding so we start machines right upon arrival.',
+      },
+    ],
+    pricingFactors: [
+      {
+        factor: 'Number of Beds & Multi-Load Folding Volume',
+        impactExplanation: 'Multiple king/bunk sheet changes and large family folding baskets require added technician time.',
+      },
+      {
+        factor: 'Machine Cycle Timing During the Visit',
+        impactExplanation: 'Starting wash cycles immediately upon arrival allows dry loads to be neatly folded before we finish.',
+      },
+    ],
+    idealCustomerProfiles: [
+      'Busy families and working parents catching up on sheets, towels, and everyday laundry',
+      'New parents and senior homeowners wanting help with heavy fitted sheets and baskets',
+      'Short-term rental hosts bundling linen cycling into checkout turnovers',
+    ],
+  },
+  'home-organizing-and-decluttering': {
+    serviceId: 'home-organizing-and-decluttering',
+    directAnswerSummary:
+      'Home Organizing & Decluttering provides calm, judgment-free sorting and clean-as-we-go shelf sanitizing for pantries, kitchens, closets, playrooms, mudrooms, and post-move unpacking—with homeowner approval before anything is discarded or donated.',
+    preparationSteps: [
+      {
+        step: 'Pick 1 to 3 Priority Zones to Tackle First',
+        detail: 'Focusing on high-impact areas like the pantry, master closet, or mudroom delivers immediate daily relief.',
+      },
+      {
+        step: 'Stage Donation Boxes & Trash Bags',
+        detail: 'Having clear keep/donate/discard containers speeds up decision-making together.',
+      },
+      {
+        step: 'Plan a Quick Homeowner Check-In',
+        detail: 'We never toss personal belongings without your say-so; a brief walkthrough keeps you in complete control.',
+      },
+    ],
+    pricingFactors: [
+      {
+        factor: 'Number & Density of Spaces',
+        impactExplanation: 'A single walk-in pantry takes less time than a multi-room unpacking or whole-home closet overhaul.',
+      },
+      {
+        factor: 'Standalone Organizing vs. Organizing + Deep Clean',
+        impactExplanation: 'Pairing zone organizing with a 47-point Deep Clean sanitizes every newly cleared surface in one visit.',
+      },
+    ],
+    idealCustomerProfiles: [
+      'Families taming overflowing kitchen pantries, mudrooms, playrooms, and linen closets',
+      'New homeowners needing unpacking and cabinet organization right after Move-In Cleaning',
+      'Home sellers decluttering counters and closets ahead of listing photography',
+    ],
+  },
+  'holiday-and-event-cleaning': {
+    serviceId: 'holiday-and-event-cleaning',
+    directAnswerSummary:
+      'Holiday & Party Cleaning gets your home guest-ready before Thanksgiving, Christmas, graduations, showers, and family gatherings—and restores kitchens, guest baths, and floors afterward—with insured local teams and zero recurring contract.',
+    preparationSteps: [
+      {
+        step: 'Book 1 to 3 Weeks Ahead of Major Holidays',
+        detail: 'Thanksgiving, Christmas, and spring graduation weeks fill fastest across North Alabama.',
+      },
+      {
+        step: 'Point Out Fragile Seasonal Decor',
+        detail: 'Let our crew know which holiday displays or ornaments to dust carefully around rather than move.',
+      },
+      {
+        step: 'Decide on Pre-Event, Post-Event, or Both',
+        detail: 'Bundle a pre-party showcase clean with a next-weekday kitchen, bath, and floor recovery visit.',
+      },
+    ],
+    pricingFactors: [
+      {
+        factor: 'Guest-Zone Focus vs. Whole-Home Deep Clean',
+        impactExplanation: 'Focusing on foyers, kitchen, dining room, and guest baths scales cleanly compared to full 47-point whole-home detailing.',
+      },
+      {
+        factor: 'Optional Pre-Holiday Kitchen & Linen Add-Ons',
+        impactExplanation: 'Adding inside oven, inside fridge, or guest-bedroom sheet changes prepares the home end to end.',
+      },
+    ],
+    idealCustomerProfiles: [
+      'Hosts entertaining for Thanksgiving, Christmas, Easter, or New Year’s',
+      'Families hosting graduation open houses, bridal/baby showers, or milestone birthdays',
+      'Homeowners wanting effortless next-day party recovery cleaning',
+    ],
+  },
 };
 
 export interface BuyerEvaluationCriterion {

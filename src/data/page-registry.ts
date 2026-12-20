@@ -167,13 +167,21 @@ function buildOrganizationSchema(activeLoc?: LocationEntity): Record<string, unk
       'Home Cleaning Services',
       'Residential Cleaning Services',
       'Deep House Cleaning',
+      'One-Time House Cleaning',
+      'Apartment and Condo Cleaning',
+      'Airbnb and Vacation Rental Turnover Cleaning',
       'Move-In Cleaning',
       'Move-Out Cleaning',
       'Post-Construction Cleaning',
+      'Inside Oven and Refrigerator Cleaning',
+      'Interior Window and Blind Cleaning',
+      'Laundry and Linen Change Service',
+      'Home Organizing and Decluttering',
+      'Holiday and Party House Cleaning',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Residential House Cleaning & Maid Services',
+      name: 'Residential House Cleaning & Specialty Home Services',
       itemListElement: [
         {
           '@type': 'Offer',
@@ -187,7 +195,7 @@ function buildOrganizationSchema(activeLoc?: LocationEntity): Record<string, unk
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'One-Time & Deep House Cleaning',
+            name: 'Deep House Cleaning',
             description: '47-point top-to-bottom home deep cleaning with baseboards, cabinet fronts, and grout detailing.',
           },
         },
@@ -213,6 +221,70 @@ function buildOrganizationSchema(activeLoc?: LocationEntity): Record<string, unk
             '@type': 'Service',
             name: 'Post-Construction & Post-Renovation Cleaning',
             description: 'Multi-pass HEPA drywall dust removal and scratch-safe detailing for new builds and remodels.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'One-Time House Cleaning',
+            description: 'Standalone single-visit 37- or 47-point house cleaning with zero recurring contracts.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Apartment & Condo Cleaning',
+            description: 'Residential cleaning tailored to apartments, lofts, condominiums, and townhomes.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Airbnb & Vacation Rental Turnover Cleaning',
+            description: 'Hospitality turnover sanitization, linen staging, and host alerts between guest stays.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Inside Oven & Refrigerator Cleaning',
+            description: 'Non-scratch interior oven degreasing and hygienic refrigerator/freezer sanitization.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Interior Window & Blind Cleaning',
+            description: 'Streak-free accessible interior glass, patio sliders, sills, tracks, blinds, and plantation shutters.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Laundry & Linen Change Service',
+            description: 'In-home bed stripping, crisp sheet changes, and on-site wash-and-fold support.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Home Organizing & Decluttering',
+            description: 'Judgment-free pantry, kitchen, closet, and playroom organizing with clean-as-we-go shelf sanitizing.',
+          },
+        },
+        {
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Holiday & Party Cleaning',
+            description: 'Pre-event showcase detailing and post-party residential cleanup with zero contracts.',
           },
         },
       ],
@@ -534,7 +606,7 @@ function createAllPages(): PageEntity[] {
     {
       const canonicalUrl = `${SITE_ORIGIN}${servicesPath}`;
       const title = fitTitle([`Cleaning Services in ${loc.name} | Mojo Cleaning`, `Cleaning Services in ${loc.name} | Mojo`]);
-      const metaDescription = `Compare 5 cleaning services in ${loc.name}: Recurring, 47-Point Deep, Move-In, Move-Out & Post-Construction. Insured with a 48-hr guarantee.`;
+      const metaDescription = `Compare 13 residential cleaning services in ${loc.name}: Recurring, Deep, One-Time, Move-In/Out, Airbnb & add-ons. Insured, 48-hr guarantee.`;
       const h1 = `Cleaning Services in ${loc.fullStateName}`;
       const breadcrumbs: BreadcrumbItem[] = [
         { label: loc.name, href: homePath },

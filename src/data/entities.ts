@@ -52,7 +52,35 @@ export type ServiceId =
   | 'deep-house-cleaning'
   | 'move-in-cleaning'
   | 'move-out-cleaning'
-  | 'post-construction-cleaning';
+  | 'post-construction-cleaning'
+  | 'one-time-house-cleaning'
+  | 'apartment-and-condo-cleaning'
+  | 'airbnb-and-vacation-rental-cleaning'
+  | 'oven-and-refrigerator-cleaning'
+  | 'interior-window-and-blind-cleaning'
+  | 'laundry-and-linen-cleaning'
+  | 'home-organizing-and-decluttering'
+  | 'holiday-and-event-cleaning';
+
+export const CORE_SERVICE_IDS: ServiceId[] = [
+  'recurring-residential-cleaning',
+  'deep-house-cleaning',
+  'move-in-cleaning',
+  'move-out-cleaning',
+  'post-construction-cleaning',
+];
+
+export const ALL_VERIFIED_SERVICE_IDS: ServiceId[] = [
+  ...CORE_SERVICE_IDS,
+  'one-time-house-cleaning',
+  'apartment-and-condo-cleaning',
+  'airbnb-and-vacation-rental-cleaning',
+  'oven-and-refrigerator-cleaning',
+  'interior-window-and-blind-cleaning',
+  'laundry-and-linen-cleaning',
+  'home-organizing-and-decluttering',
+  'holiday-and-event-cleaning',
+];
 
 export type LocationId =
   | 'huntsville-al'

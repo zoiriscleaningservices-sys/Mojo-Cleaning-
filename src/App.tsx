@@ -2,9 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import type { ServiceItem } from './config/business';
 import { LegalView } from './components/LegalView';
 import { MobileCallButton } from './components/MobileCallButton';
-import { MojoScrollMascotCompanion } from './components/MojoMascot';
-import { SiteFooter } from './components/SiteFooter';
-import { SiteHeader } from './components/SiteHeader';
+import { MojoModernFooter, MojoModernHeader } from './components/MojoModernChrome';
 import type { LocationId } from './data/entities';
 import { LOCATIONS_BY_ID } from './data/locations-data';
 import {
@@ -17,7 +15,6 @@ import { SERVICE_LOCATIONS_DATA } from './data/service-locations-data';
 import { SERVICES_BY_ID } from './data/services-data';
 import { recordOrganicLandingSession } from './erp/service-boundary';
 import { AboutPage } from './pages/AboutPage';
-import { ChecklistPage } from './pages/ChecklistPage';
 import { ContactPage } from './pages/ContactPage';
 import { FaqsPage } from './pages/FaqsPage';
 import { GuideArticlePage, GuidesHubPage } from './pages/GuidesPage';
@@ -316,7 +313,7 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
         return <NotFoundPage activeLocationId={activeLocation.id} />;
       }
       case 'location_checklist':
-        return <ChecklistPage location={activeLocation} />;
+        return <ServicesIndexPage location={activeLocation} />;
       case 'location_reviews':
         return <ReviewsPage location={activeLocation} />;
       case 'location_faqs':
@@ -367,16 +364,14 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
   };
 
   return (
-    <div className="site-shell">
-      <SiteHeader currentPath={currentPage.path} activeLocationId={activeLocation.id} />
+    <div className="site-shell gg-root-shell">
+      <MojoModernHeader currentPath={currentPage.path} activeLocation={activeLocation} />
 
       <main id="main-content" className="site-main">
         {renderMainView()}
       </main>
 
-      <SiteFooter activeLocationId={activeLocation.id} />
-
-      <MojoScrollMascotCompanion location={activeLocation} />
+      <MojoModernFooter activeLocation={activeLocation} />
 
       <MobileCallButton />
     </div>

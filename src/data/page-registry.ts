@@ -24,7 +24,6 @@ import {
 import {
   getAvailableServicesForLocation,
   getLocationAboutPath,
-  getLocationChecklistPath,
   getLocationContactPath,
   getLocationFaqsPath,
   getLocationHomePath,
@@ -80,7 +79,7 @@ export function normalizeRoutePath(rawPath: string): string {
 
 function buildLegacyRedirects(): Record<string, string> {
   const redirects: Record<string, string> = {
-    '/cleaning-checklist/': '/huntsville-al/checklist/',
+    '/cleaning-checklist/': '/huntsville-al/services/',
     '/contact_us/': '/huntsville-al/contact/',
     '/Contact_us/': '/huntsville-al/contact/',
     '/terms-and-conditions/': '/terms/',
@@ -90,7 +89,7 @@ function buildLegacyRedirects(): Record<string, string> {
     '/faqs/': '/huntsville-al/faqs/',
     '/contact/': '/huntsville-al/contact/',
     '/request-a-quote/': '/huntsville-al/request-a-quote/',
-    '/checklist/': '/huntsville-al/checklist/',
+    '/checklist/': '/huntsville-al/services/',
     '/services/recurring-cleaning/': '/huntsville-al/services/recurring-residential-cleaning/',
     '/services/recurring-residential-cleaning/':
       '/huntsville-al/services/recurring-residential-cleaning/',
@@ -104,6 +103,7 @@ function buildLegacyRedirects(): Record<string, string> {
 
   for (const loc of LOCATIONS_DATA) {
     redirects[`/locations/${loc.slug}/`] = `/${loc.slug}/`;
+    redirects[`/${loc.slug}/checklist/`] = `/${loc.slug}/services/`;
     redirects[`/locations/${loc.slug}/recurring-cleaning/`] =
       `/${loc.slug}/services/recurring-residential-cleaning/`;
     redirects[`/locations/${loc.slug}/deep-cleaning/`] =
@@ -534,7 +534,6 @@ function createAllPages(): PageEntity[] {
     const homePath = getLocationHomePath(loc.id);
     const aboutPath = getLocationAboutPath(loc.id);
     const servicesPath = getLocationServicesPath(loc.id);
-    const checklistPath = getLocationChecklistPath(loc.id);
     const reviewsPath = getLocationReviewsPath(loc.id);
     const faqsPath = getLocationFaqsPath(loc.id);
     const contactPath = getLocationContactPath(loc.id);
@@ -693,41 +692,6 @@ function createAllPages(): PageEntity[] {
         publicationStatus: 'published',
         breadcrumbs,
         jsonLd: [{ '@context': 'https://schema.org', '@graph': graph }],
-      });
-    }
-
-    // 4e. Location 56-Point Cleaning Checklist Page (/{loc}/checklist/)
-    {
-      const canonicalUrl = `${SITE_ORIGIN}${checklistPath}`;
-      const title = fitTitle([`56-Point Cleaning Checklist (${loc.name}) | Mojo Cleaning`, `56-Point Cleaning Checklist (${loc.name}) | Mojo`, `${loc.name} 56-Point Cleaning Checklist | Mojo`]);
-      const metaDescription = `Compare Mojo Cleaning’s 56-point checklist in ${loc.name}: 37-task Recurring, 47-task Deep Clean & 56-task Move-In/Out reset. Request a free quote.`;
-      const h1 = `56-Point House Cleaning Checklist in ${loc.fullStateName}`;
-      const breadcrumbs: BreadcrumbItem[] = [
-        { label: loc.name, href: homePath },
-        { label: '56-Point Cleaning Checklist', href: checklistPath },
-      ];
-      pages.push({
-        path: checklistPath,
-        pageType: 'location_checklist',
-        locationId: loc.id,
-        title,
-        metaDescription,
-        canonicalUrl,
-        h1,
-        robots: 'index, follow',
-        publicationStatus: 'published',
-        breadcrumbs,
-        jsonLd: [
-          {
-            '@context': 'https://schema.org',
-            '@graph': [
-              locOrgSchema,
-              siteSchema,
-              buildWebPageSchema(canonicalUrl, title, metaDescription),
-              buildBreadcrumbSchema(canonicalUrl, breadcrumbs),
-            ],
-          },
-        ],
       });
     }
 

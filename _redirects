@@ -1,6 +1,6 @@
 # Legacy route preservation & location-isolated 301 redirects for mojocleaningservice.com
-/cleaning-checklist /huntsville-al/checklist/ 301
-/cleaning-checklist/ /huntsville-al/checklist/ 301
+/cleaning-checklist /huntsville-al/services/ 301
+/cleaning-checklist/ /huntsville-al/services/ 301
 /contact_us /huntsville-al/contact/ 301
 /contact_us/ /huntsville-al/contact/ 301
 /Contact_us /huntsville-al/contact/ 301
@@ -19,8 +19,8 @@
 /contact/ /huntsville-al/contact/ 301
 /request-a-quote /huntsville-al/request-a-quote/ 301
 /request-a-quote/ /huntsville-al/request-a-quote/ 301
-/checklist /huntsville-al/checklist/ 301
-/checklist/ /huntsville-al/checklist/ 301
+/checklist /huntsville-al/services/ 301
+/checklist/ /huntsville-al/services/ 301
 /services/recurring-cleaning /huntsville-al/services/recurring-residential-cleaning/ 301
 /services/recurring-cleaning/ /huntsville-al/services/recurring-residential-cleaning/ 301
 /services/recurring-residential-cleaning /huntsville-al/services/recurring-residential-cleaning/ 301
@@ -37,6 +37,8 @@
 /services/post-construction-cleaning/ /huntsville-al/services/post-construction-cleaning/ 301
 /locations/huntsville-al /huntsville-al/ 301
 /locations/huntsville-al/ /huntsville-al/ 301
+/huntsville-al/checklist /huntsville-al/services/ 301
+/huntsville-al/checklist/ /huntsville-al/services/ 301
 /locations/huntsville-al/recurring-cleaning /huntsville-al/services/recurring-residential-cleaning/ 301
 /locations/huntsville-al/recurring-cleaning/ /huntsville-al/services/recurring-residential-cleaning/ 301
 /locations/huntsville-al/deep-cleaning /huntsville-al/services/deep-house-cleaning/ 301
@@ -53,6 +55,8 @@
 /huntsville-al/services/deep-cleaning/ /huntsville-al/services/deep-house-cleaning/ 301
 /locations/madison-al /madison-al/ 301
 /locations/madison-al/ /madison-al/ 301
+/madison-al/checklist /madison-al/services/ 301
+/madison-al/checklist/ /madison-al/services/ 301
 /locations/madison-al/recurring-cleaning /madison-al/services/recurring-residential-cleaning/ 301
 /locations/madison-al/recurring-cleaning/ /madison-al/services/recurring-residential-cleaning/ 301
 /locations/madison-al/deep-cleaning /madison-al/services/deep-house-cleaning/ 301
@@ -69,6 +73,8 @@
 /madison-al/services/deep-cleaning/ /madison-al/services/deep-house-cleaning/ 301
 /locations/hampton-cove-al /hampton-cove-al/ 301
 /locations/hampton-cove-al/ /hampton-cove-al/ 301
+/hampton-cove-al/checklist /hampton-cove-al/services/ 301
+/hampton-cove-al/checklist/ /hampton-cove-al/services/ 301
 /locations/hampton-cove-al/recurring-cleaning /hampton-cove-al/services/recurring-residential-cleaning/ 301
 /locations/hampton-cove-al/recurring-cleaning/ /hampton-cove-al/services/recurring-residential-cleaning/ 301
 /locations/hampton-cove-al/deep-cleaning /hampton-cove-al/services/deep-house-cleaning/ 301
@@ -85,6 +91,8 @@
 /hampton-cove-al/services/deep-cleaning/ /hampton-cove-al/services/deep-house-cleaning/ 301
 /locations/owens-cross-roads-al /owens-cross-roads-al/ 301
 /locations/owens-cross-roads-al/ /owens-cross-roads-al/ 301
+/owens-cross-roads-al/checklist /owens-cross-roads-al/services/ 301
+/owens-cross-roads-al/checklist/ /owens-cross-roads-al/services/ 301
 /locations/owens-cross-roads-al/recurring-cleaning /owens-cross-roads-al/services/recurring-residential-cleaning/ 301
 /locations/owens-cross-roads-al/recurring-cleaning/ /owens-cross-roads-al/services/recurring-residential-cleaning/ 301
 /locations/owens-cross-roads-al/deep-cleaning /owens-cross-roads-al/services/deep-house-cleaning/ 301
@@ -101,6 +109,8 @@
 /owens-cross-roads-al/services/deep-cleaning/ /owens-cross-roads-al/services/deep-house-cleaning/ 301
 /locations/athens-al /athens-al/ 301
 /locations/athens-al/ /athens-al/ 301
+/athens-al/checklist /athens-al/services/ 301
+/athens-al/checklist/ /athens-al/services/ 301
 /locations/athens-al/recurring-cleaning /athens-al/services/recurring-residential-cleaning/ 301
 /locations/athens-al/recurring-cleaning/ /athens-al/services/recurring-residential-cleaning/ 301
 /locations/athens-al/deep-cleaning /athens-al/services/deep-house-cleaning/ 301
@@ -117,6 +127,8 @@
 /athens-al/services/deep-cleaning/ /athens-al/services/deep-house-cleaning/ 301
 /locations/harvest-al /harvest-al/ 301
 /locations/harvest-al/ /harvest-al/ 301
+/harvest-al/checklist /harvest-al/services/ 301
+/harvest-al/checklist/ /harvest-al/services/ 301
 /locations/harvest-al/recurring-cleaning /harvest-al/services/recurring-residential-cleaning/ 301
 /locations/harvest-al/recurring-cleaning/ /harvest-al/services/recurring-residential-cleaning/ 301
 /locations/harvest-al/deep-cleaning /harvest-al/services/deep-house-cleaning/ 301
@@ -133,6 +145,8 @@
 /harvest-al/services/deep-cleaning/ /harvest-al/services/deep-house-cleaning/ 301
 /locations/meridianville-al /meridianville-al/ 301
 /locations/meridianville-al/ /meridianville-al/ 301
+/meridianville-al/checklist /meridianville-al/services/ 301
+/meridianville-al/checklist/ /meridianville-al/services/ 301
 /locations/meridianville-al/recurring-cleaning /meridianville-al/services/recurring-residential-cleaning/ 301
 /locations/meridianville-al/recurring-cleaning/ /meridianville-al/services/recurring-residential-cleaning/ 301
 /locations/meridianville-al/deep-cleaning /meridianville-al/services/deep-house-cleaning/ 301
@@ -149,6 +163,8 @@
 /meridianville-al/services/deep-cleaning/ /meridianville-al/services/deep-house-cleaning/ 301
 /locations/hazel-green-al /hazel-green-al/ 301
 /locations/hazel-green-al/ /hazel-green-al/ 301
+/hazel-green-al/checklist /hazel-green-al/services/ 301
+/hazel-green-al/checklist/ /hazel-green-al/services/ 301
 /locations/hazel-green-al/recurring-cleaning /hazel-green-al/services/recurring-residential-cleaning/ 301
 /locations/hazel-green-al/recurring-cleaning/ /hazel-green-al/services/recurring-residential-cleaning/ 301
 /locations/hazel-green-al/deep-cleaning /hazel-green-al/services/deep-house-cleaning/ 301
@@ -165,6 +181,8 @@
 /hazel-green-al/services/deep-cleaning/ /hazel-green-al/services/deep-house-cleaning/ 301
 /locations/moores-mill-al /moores-mill-al/ 301
 /locations/moores-mill-al/ /moores-mill-al/ 301
+/moores-mill-al/checklist /moores-mill-al/services/ 301
+/moores-mill-al/checklist/ /moores-mill-al/services/ 301
 /locations/moores-mill-al/recurring-cleaning /moores-mill-al/services/recurring-residential-cleaning/ 301
 /locations/moores-mill-al/recurring-cleaning/ /moores-mill-al/services/recurring-residential-cleaning/ 301
 /locations/moores-mill-al/deep-cleaning /moores-mill-al/services/deep-house-cleaning/ 301
@@ -181,6 +199,8 @@
 /moores-mill-al/services/deep-cleaning/ /moores-mill-al/services/deep-house-cleaning/ 301
 /locations/toney-al /toney-al/ 301
 /locations/toney-al/ /toney-al/ 301
+/toney-al/checklist /toney-al/services/ 301
+/toney-al/checklist/ /toney-al/services/ 301
 /locations/toney-al/recurring-cleaning /toney-al/services/recurring-residential-cleaning/ 301
 /locations/toney-al/recurring-cleaning/ /toney-al/services/recurring-residential-cleaning/ 301
 /locations/toney-al/deep-cleaning /toney-al/services/deep-house-cleaning/ 301
@@ -197,6 +217,8 @@
 /toney-al/services/deep-cleaning/ /toney-al/services/deep-house-cleaning/ 301
 /locations/new-market-al /new-market-al/ 301
 /locations/new-market-al/ /new-market-al/ 301
+/new-market-al/checklist /new-market-al/services/ 301
+/new-market-al/checklist/ /new-market-al/services/ 301
 /locations/new-market-al/recurring-cleaning /new-market-al/services/recurring-residential-cleaning/ 301
 /locations/new-market-al/recurring-cleaning/ /new-market-al/services/recurring-residential-cleaning/ 301
 /locations/new-market-al/deep-cleaning /new-market-al/services/deep-house-cleaning/ 301
@@ -213,6 +235,8 @@
 /new-market-al/services/deep-cleaning/ /new-market-al/services/deep-house-cleaning/ 301
 /locations/brownsboro-al /brownsboro-al/ 301
 /locations/brownsboro-al/ /brownsboro-al/ 301
+/brownsboro-al/checklist /brownsboro-al/services/ 301
+/brownsboro-al/checklist/ /brownsboro-al/services/ 301
 /locations/brownsboro-al/recurring-cleaning /brownsboro-al/services/recurring-residential-cleaning/ 301
 /locations/brownsboro-al/recurring-cleaning/ /brownsboro-al/services/recurring-residential-cleaning/ 301
 /locations/brownsboro-al/deep-cleaning /brownsboro-al/services/deep-house-cleaning/ 301
@@ -229,6 +253,8 @@
 /brownsboro-al/services/deep-cleaning/ /brownsboro-al/services/deep-house-cleaning/ 301
 /locations/gurley-al /gurley-al/ 301
 /locations/gurley-al/ /gurley-al/ 301
+/gurley-al/checklist /gurley-al/services/ 301
+/gurley-al/checklist/ /gurley-al/services/ 301
 /locations/gurley-al/recurring-cleaning /gurley-al/services/recurring-residential-cleaning/ 301
 /locations/gurley-al/recurring-cleaning/ /gurley-al/services/recurring-residential-cleaning/ 301
 /locations/gurley-al/deep-cleaning /gurley-al/services/deep-house-cleaning/ 301
@@ -245,6 +271,8 @@
 /gurley-al/services/deep-cleaning/ /gurley-al/services/deep-house-cleaning/ 301
 /locations/triana-al /triana-al/ 301
 /locations/triana-al/ /triana-al/ 301
+/triana-al/checklist /triana-al/services/ 301
+/triana-al/checklist/ /triana-al/services/ 301
 /locations/triana-al/recurring-cleaning /triana-al/services/recurring-residential-cleaning/ 301
 /locations/triana-al/recurring-cleaning/ /triana-al/services/recurring-residential-cleaning/ 301
 /locations/triana-al/deep-cleaning /triana-al/services/deep-house-cleaning/ 301
@@ -261,6 +289,8 @@
 /triana-al/services/deep-cleaning/ /triana-al/services/deep-house-cleaning/ 301
 /locations/decatur-al /decatur-al/ 301
 /locations/decatur-al/ /decatur-al/ 301
+/decatur-al/checklist /decatur-al/services/ 301
+/decatur-al/checklist/ /decatur-al/services/ 301
 /locations/decatur-al/recurring-cleaning /decatur-al/services/recurring-residential-cleaning/ 301
 /locations/decatur-al/recurring-cleaning/ /decatur-al/services/recurring-residential-cleaning/ 301
 /locations/decatur-al/deep-cleaning /decatur-al/services/deep-house-cleaning/ 301

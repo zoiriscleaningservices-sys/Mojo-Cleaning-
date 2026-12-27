@@ -840,11 +840,226 @@ function initMascotCompanion(): void {
   );
 }
 
+function initRootGoldenLayout(): void {
+  // 1. Desktop Dropdowns (Services & Locations) — click + hover + Escape
+  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-gg-dropdown]'));
+  const closeAllDropdowns = (except?: HTMLElement) => {
+    dropdowns.forEach((dd) => {
+      if (dd === except) return;
+      dd.classList.remove('is-open');
+      dd.querySelector<HTMLButtonElement>('[data-gg-dropdown-btn]')?.setAttribute(
+        'aria-expanded',
+        'false'
+      );
+    });
+  };
+
+  dropdowns.forEach((dd) => {
+    const btn = dd.querySelector<HTMLButtonElement>('[data-gg-dropdown-btn]');
+    if (!btn) return;
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const willOpen = !dd.classList.contains('is-open');
+      closeAllDropdowns(dd);
+      dd.classList.toggle('is-open', willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+
+  if (dropdowns.length > 0) {
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (!target?.closest('[data-gg-dropdown]')) {
+        closeAllDropdowns();
+      }
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllDropdowns();
+    });
+  }
+
+  // 2. Mobile Menu Toggle + Accordions
+  const mobileBtn = document.getElementById('ggMobileMenuBtn') as HTMLButtonElement | null;
+  const mobileMenu = document.getElementById('ggMobileMenu');
+  if (mobileBtn && mobileMenu) {
+    mobileBtn.addEventListener('click', () => {
+      const willOpen = mobileMenu.hidden;
+      mobileMenu.hidden = !willOpen;
+      mobileBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    mobileMenu.querySelectorAll<HTMLButtonElement>('.gg-mobile-accordion-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panelId = btn.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (!panel) return;
+        const willOpen = panel.hidden;
+        panel.hidden = !willOpen;
+        btn.setAttribute('aria-expanded', String(willOpen));
+        btn.classList.toggle('is-open', willOpen);
+      });
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.hidden = true;
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // 3. Hero City / Neighborhood / Service Search Bar
+  const searchForm = document.getElementById('heroSearchForm') as HTMLFormElement | null;
+  const searchInput = document.getElementById('heroCitySearch') as HTMLInputElement | null;
+  const searchBox = document.getElementById('heroSearchSuggestions');
+
+  if (searchForm && searchInput && searchBox) {
+    const searchIndex: Array<{ label: string; sub: string; href: string; terms: string }> = [
+      ...LOCATION_ZIPS.map((loc) => ({
+        label: `House Cleaning in ${loc.name}`,
+        sub: `ZIPs: ${loc.zips.join(', ')}`,
+        href: `/${loc.slug}/`,
+        terms: `${loc.city} ${loc.name} ${loc.zips.join(' ')} ${loc.notes}`.toLowerCase(),
+      })),
+      {
+        label: 'Village of Providence Cleaning',
+        sub: 'Huntsville • 35806',
+        href: '/huntsville-al/village-of-providence/',
+        terms: 'village of providence 35806 huntsville',
+      },
+      {
+        label: 'Jones Valley Cleaning',
+        sub: 'Huntsville • 35802',
+        href: '/huntsville-al/jones-valley/',
+        terms: 'jones valley hill 35802 huntsville',
+      },
+      {
+        label: 'Monte Sano Mountain Cleaning',
+        sub: 'Huntsville • 35801',
+        href: '/huntsville-al/monte-sano/',
+        terms: 'monte sano mountain 35801 huntsville',
+      },
+      {
+        label: 'Twickenham & Five Points Cleaning',
+        sub: 'Huntsville • 35801',
+        href: '/huntsville-al/twickenham-five-points/',
+        terms: 'twickenham five points historic 35801',
+      },
+      {
+        label: 'Clift Farm Cleaning',
+        sub: 'Madison • 35757',
+        href: '/madison-al/clift-farm/',
+        terms: 'clift farm 35757 madison',
+      },
+      {
+        label: 'Town Madison Cleaning',
+        sub: 'Madison • 35756',
+        href: '/madison-al/town-madison/',
+        terms: 'town madison 35756 madison',
+      },
+      {
+        label: 'Big Cove Cleaning',
+        sub: 'Owens Cross Roads • 35763',
+        href: '/owens-cross-roads-al/big-cove/',
+        terms: 'big cove 35763 owens cross roads',
+      },
+      {
+        label: 'McMullen Cove Cleaning',
+        sub: 'Hampton Cove • 35763',
+        href: '/hampton-cove-al/mcmullen-cove/',
+        terms: 'mcmullen cove 35763 hampton cove',
+      },
+      {
+        label: 'Recurring House Cleaning (Huntsville)',
+        sub: '37-Point Weekly, Bi-Weekly or Monthly',
+        href: '/huntsville-al/services/recurring-residential-cleaning/',
+        terms: 'recurring weekly biweekly monthly maid house cleaning',
+      },
+      {
+        label: 'Deep House Cleaning (Huntsville)',
+        sub: '47-Point Intensive Top-to-Bottom Reset',
+        href: '/huntsville-al/services/deep-house-cleaning/',
+        terms: 'deep cleaning spring clean baseboards grout',
+      },
+      {
+        label: 'Move-In / Move-Out Cleaning (Huntsville)',
+        sub: '56-Point Empty Home Turnover',
+        href: '/huntsville-al/services/move-out-cleaning/',
+        terms: 'move out move in empty home turnover deposit pcs',
+      },
+      {
+        label: 'Post-Construction Cleaning (Huntsville)',
+        sub: 'Multi-Pass HEPA Drywall Dust Removal',
+        href: '/huntsville-al/services/post-construction-cleaning/',
+        terms: 'post construction renovation remodel drywall dust',
+      },
+      {
+        label: 'Airbnb & Vacation Rental Cleaning',
+        sub: 'Huntsville & North Alabama Turnovers',
+        href: '/huntsville-al/services/airbnb-and-vacation-rental-cleaning/',
+        terms: 'airbnb vrbo short term rental turnover',
+      },
+    ];
+
+    const getMatches = (raw: string) => {
+      const q = raw.trim().toLowerCase();
+      if (!q) return [];
+      return searchIndex.filter((item) => item.terms.includes(q) || item.label.toLowerCase().includes(q)).slice(0, 6);
+    };
+
+    const renderSuggestions = () => {
+      const matches = getMatches(searchInput.value);
+      searchBox.textContent = '';
+      if (!matches.length) {
+        searchBox.hidden = true;
+        return;
+      }
+      matches.forEach((m) => {
+        const a = document.createElement('a');
+        a.href = withBase(m.href);
+        a.className = 'gg-search-suggestion-item';
+        const strong = document.createElement('strong');
+        strong.textContent = m.label;
+        const span = document.createElement('span');
+        span.textContent = m.sub;
+        a.appendChild(strong);
+        a.appendChild(span);
+        searchBox.appendChild(a);
+      });
+      searchBox.hidden = false;
+    };
+
+    searchInput.addEventListener('input', renderSuggestions);
+    searchInput.addEventListener('focus', renderSuggestions);
+
+    document.addEventListener('click', (e) => {
+      if (!searchForm.contains(e.target as Node) && !searchBox.contains(e.target as Node)) {
+        searchBox.hidden = true;
+      }
+    });
+
+    searchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const matches = getMatches(searchInput.value);
+      const target = matches[0] ? matches[0].href : '/locations/';
+      window.location.href = withBase(target);
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-focus-hero-search="true"]').forEach((el) => {
+      el.addEventListener('click', () => {
+        window.setTimeout(() => searchInput.focus(), 350);
+      });
+    });
+  }
+}
+
 export function initClientRuntime(): void {
   const boot = () => {
     recordOrganicAttribution();
     initSubpathRewrites();
     initHeaderAndNavigation();
+    initRootGoldenLayout();
     initScopeEstimator();
     initChecklistExplorers();
     initFaqFilters();

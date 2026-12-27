@@ -100,8 +100,7 @@ export function getLocationServiceDetailPath(
 }
 
 export function getLocationChecklistPath(locationId: LocationId): string {
-  const loc = getLocationEntity(locationId);
-  return `/${loc.slug}/checklist/`;
+  return getLocationServicesPath(locationId);
 }
 
 export function getLocationReviewsPath(locationId: LocationId): string {
@@ -174,7 +173,6 @@ export function buildLocationNavigation(locationId: LocationId): NavigationConfi
         hasDropdown: true,
         dropdownItems: serviceDropdownItems,
       },
-      { id: 'checklist', label: '56-Point Checklist', href: checklistHref },
       { id: 'reviews', label: 'Reviews', href: reviewsHref },
       { id: 'faqs', label: 'FAQs', href: faqsHref },
       { id: 'contact', label: 'Contact', href: contactHref },
@@ -184,7 +182,6 @@ export function buildLocationNavigation(locationId: LocationId): NavigationConfi
       { label: 'Home', href: homeHref },
       { label: 'About Mojo Cleaning', href: aboutHref },
       { label: 'Services Overview', href: servicesHref },
-      { label: '56-Point Cleaning Checklist', href: checklistHref },
       { label: 'Client Reviews', href: reviewsHref },
       { label: 'FAQs', href: faqsHref },
       { label: 'Cleaning Guides & Pricing Factors', href: '/guides/' },

@@ -94,7 +94,7 @@ function injectPageMetadataAndMarkup(templateHtml, page, renderedMarkup, depth =
   // Dynamically match hero LCP image preloads to each page's actual fetchpriority="high" hero picture
   // (or remove unused preloads on pages without a primary hero photograph)
   const heroPicMatch = renderedMarkup.match(
-    /<picture>[\s\S]*?fetchpriority="high"[\s\S]*?<\/picture>/i
+    /<picture\b[^>]*>[\s\S]*?fetchpriority="high"[\s\S]*?<\/picture>/i
   );
   let heroPreloadBlock = '';
   if (heroPicMatch) {

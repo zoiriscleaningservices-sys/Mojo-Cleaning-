@@ -1,32 +1,24 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { BUSINESS_INFO } from '../config/business';
+import { ArrowRightIcon, ChevronDownIcon, PhoneIcon } from '../components/Icons';
 import {
-  BUSINESS_INFO,
-  CLEANING_CHECKLIST,
-  type ChecklistRoom,
-} from '../config/business';
-import { Breadcrumbs } from '../components/Breadcrumbs';
-import {
-  ArrowRightIcon,
-  CheckCircleIcon,
-  ClockCheckIcon,
-  MojoSparkle,
-  ShieldCheckIcon,
-} from '../components/Icons';
-import { QuoteForm, type SelectableServiceKey } from '../components/QuoteForm';
-import { AvailableServicesCatalog } from '../components/AvailableServicesCatalog';
-import { HeroTeamShowcase } from '../components/HeroTeamShowcase';
-import { ResidentialServicesSuite } from '../components/ResidentialServicesSuite';
+  MojoHeroSearchBar,
+  MojoQuoteAndCtaBand,
+  MojoReviewsSection,
+  MojoStandardRoomsSection,
+  MojoTrustBar,
+  MojoWhyTrustGrid,
+  getServiceIcon,
+} from '../components/MojoModernChrome';
+import { MojoMascotFigure } from '../components/MojoMascot';
 import type { LocationEntity } from '../data/entities';
+import { withSiteBasePath } from '../data/page-registry';
 import {
-  HOW_TO_EVALUATE_CLEANING_COMPANY,
-  LOCAL_PARTNERSHIP_RESOURCES,
-} from '../data/seo-domination-system';
-import {
-  getLocationChecklistPath,
+  getAvailableServicesForLocation,
   getLocationFaqsPath,
   getLocationHomePath,
-  getLocationQuotePath,
-  getLocationServicesPath,
+  getLocationReviewsPath,
+  getLocationServiceDetailPath,
 } from '../utils/location-routing';
 
 interface ServicesIndexPageProps {
@@ -34,382 +26,199 @@ interface ServicesIndexPageProps {
 }
 
 export const ServicesIndexPage: React.FC<ServicesIndexPageProps> = ({ location }) => {
-  const [selectedServiceId, setSelectedServiceId] =
-    useState<SelectableServiceKey>('recurring-residential-cleaning');
-  const [activeRoom, setActiveRoom] = useState<ChecklistRoom['id']>('kitchen');
-  const [checklistExpanded, setChecklistExpanded] = useState<boolean>(false);
-
+  const availableServices = getAvailableServicesForLocation(location.id);
   const homeHref = getLocationHomePath(location.id);
-  const servicesHref = getLocationServicesPath(location.id);
-  const checklistHref = getLocationChecklistPath(location.id);
+  const reviewsHref = getLocationReviewsPath(location.id);
   const faqsHref = getLocationFaqsPath(location.id);
-  const quoteHref = getLocationQuotePath(location.id);
 
-  const breadcrumbs = [
-    { label: location.name, href: homeHref },
-    { label: `Cleaning Services in ${location.city}`, href: servicesHref },
-  ];
+  const heroWebpDesktop = location.heroImage.webp.replace(/\.webp$/, '-900w.webp');
+  const heroWebpMobile =
+    location.heroImage.webpMobile || location.heroImage.webp.replace(/\.webp$/, '-640w.webp');
 
   return (
     <>
-      {/* 1. Location-Specific Services Hero */}
-      <section className="interior-hero" aria-labelledby="services-hero-heading">
-        <div className="container">
-          <Breadcrumbs items={breadcrumbs} />
+      {/* 1. FULL-BLEED SERVICES HERO */}
+      <section id="top" className="gg-hero" aria-labelledby="services-hero-heading">
+        <picture className="gg-hero-bg-picture">
+          <source
+            media="(max-width: 640px)"
+            srcSet={withSiteBasePath(heroWebpMobile)}
+            type="image/webp"
+          />
+          <source srcSet={withSiteBasePath(heroWebpDesktop)} type="image/webp" />
+          <img
+            src={withSiteBasePath(location.heroImage.src)}
+            alt={`Mojo Cleaning residential specialists serving ${location.fullStateName}`}
+            width={900}
+            height={1200}
+            className="gg-hero-bg-img"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+        <div className="gg-hero-overlay" aria-hidden="true" />
 
-          <div className="interior-hero-grid">
-            <div className="interior-hero-copy">
-              <div className="section-eyebrow">
-                <MojoSparkle className="text-coral" size={14} />
-                <span>
-                  {location.name} Cleaning Services • {location.county}
-                </span>
-              </div>
-
-              <h1 id="services-hero-heading" className="interior-hero-title">
-                Cleaning Services in {location.fullStateName}
-              </h1>
-
-              <p className="interior-hero-lead">
-                From weekly and biweekly recurring house cleaning in {location.city} to intensive
-                47-point deep cleans, 56-point empty-home move-in/move-out resets, and
-                post-construction dust removal—compare every Mojo Cleaning service offered in{' '}
-                {location.name}.
-              </p>
-
-              <div className="interior-hero-actions">
-                <a href={quoteHref} className="btn btn-primary btn-lg">
-                  <span>Request a {location.city} Quote</span>
-                  <ArrowRightIcon size={17} />
-                </a>
-                <a href={checklistHref} className="btn btn-outline-dark btn-lg">
-                  <span>View 56-Point Checklist</span>
-                </a>
-              </div>
-
-              <ul className="interior-hero-trust-strip" aria-label="Service highlights">
-                <li>
-                  <ShieldCheckIcon size={16} className="text-coral" />
-                  <span>All Supplies &amp; Equipment Provided</span>
-                </li>
-                <li>
-                  <CheckCircleIcon size={16} className="text-coral" />
-                  <span>Eco-Friendly &amp; Pet-Safe Options</span>
-                </li>
-                <li>
-                  <ClockCheckIcon size={16} className="text-coral" />
-                  <span>48-Hour Happiness Guarantee</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="interior-hero-media">
-              <HeroTeamShowcase location={location} variant="services" />
-            </div>
+        <div className="gg-container gg-hero-content">
+          <div className="gg-hero-mascot-pill">
+            <MojoMascotFigure
+              pose="action"
+              animation="step-bounce"
+              size={42}
+              eager
+              alt={`Mojo Cleaning Mascot introducing ${location.city} residential services`}
+            />
+            <span>{location.name} • Complete Residential Cleaning Suite</span>
           </div>
+
+          <h1 id="services-hero-heading" className="gg-hero-title">
+            Cleaning Services in {location.fullStateName}
+          </h1>
+
+          <p className="gg-hero-subtitle">
+            Recurring Maintenance • Deep Cleaning • Move-In/Move-Out • Post-Construction &amp;
+            Specialty Care
+          </p>
+
+          <div className="gg-hero-buttons">
+            <a href="#quote" className="gg-hero-btn-primary">
+              <span>Get Free Quote</span>
+            </a>
+            <a href={BUSINESS_INFO.phoneHref} className="gg-hero-btn-glass">
+              <PhoneIcon size={20} />
+              <span>Call {BUSINESS_INFO.phoneDisplay}</span>
+            </a>
+          </div>
+
+          <MojoHeroSearchBar
+            placeholder={`Search ${location.city} cleaning services or North Alabama towns...`}
+          />
         </div>
       </section>
 
-      {/* 2. Detailed Previews for All Approved Services in This Location */}
-      <section className="editorial-section" aria-labelledby="service-categories-heading">
-        <div className="container">
-          <div className="section-header-split">
-            <div>
-              <div className="section-eyebrow">
-                <MojoSparkle className="text-coral" size={14} />
-                <span>Available Residential &amp; Home Cleaning Services in {location.name}</span>
-              </div>
-              <h2 id="service-categories-heading" className="section-title">
-                Available Residential Cleaning Services in {location.city}
-              </h2>
-            </div>
-            <p className="section-subtitle">
-              Every {location.name} residence has different rhythms. Whether you want effortless
-              weekly upkeep, a top-to-bottom reset before hosting, or a turnkey handover for a real
-              estate closing, compare every residential and home cleaning service offered in{' '}
-              {location.city}.
+      {/* 2. TRUST BAR */}
+      <MojoTrustBar cityLabel={location.city} />
+
+      {/* 3. COMPLETE 13-SERVICE CLEAN 3-COLUMN CARD GRID */}
+      <section
+        id="services"
+        className="gg-section gg-bg-white"
+        aria-labelledby="all-city-services-heading"
+      >
+        <div className="gg-container">
+          <div className="gg-section-header">
+            <h2 id="all-city-services-heading" className="gg-h2">
+              All Residential Cleaning Services in {location.name}
+            </h2>
+            <p className="gg-section-sub">
+              Every service in {location.fullStateName} is performed by insured, background-checked
+              Mojo specialists bringing all supplies, HEPA vacuums, and our 48-Hour Happiness
+              Guarantee.
             </p>
           </div>
 
-          <AvailableServicesCatalog location={location} />
-        </div>
-      </section>
-
-      {/* 2B. Complete Residential & Home Cleaning Services Menu */}
-      <ResidentialServicesSuite location={location} />
-
-      {/* 3. Interactive 56-Point Room-by-Room Checklist Comparison */}
-      <section className="editorial-section bg-warm-cream" aria-labelledby="comparison-heading">
-        <div className="container">
-          <div id="checklist-explorer" className="checklist-explorer-card">
-            <div className="checklist-header">
-              <div>
-                <div className="section-eyebrow">
-                  <MojoSparkle className="text-coral" size={13} />
-                  <span>Total Transparency • 56 Verified Tasks in {location.name}</span>
-                </div>
-                <h2 id="comparison-heading" className="checklist-title">
-                  Room-by-Room Cleaning Checklist Comparison
-                </h2>
-                <p className="checklist-subtitle">
-                  Compare what is included across Standard (Recurring), Deep, and Move-In /
-                  Move-Out cleans in {location.name}. You can also open our dedicated{' '}
-                  <a href={checklistHref} className="inline-editorial-link">
-                    {location.city} 56-Point Cleaning Checklist page
-                  </a>
-                  .
-                </p>
-              </div>
-
-              <div
-                className="checklist-room-tabs"
-                role="tablist"
-                data-tab-explorer="services"
-                aria-label="Select room checklist"
+          <div className="gg-grid-3">
+            {availableServices.map((svc) => (
+              <a
+                key={svc.id}
+                href={getLocationServiceDetailPath(location.id, svc.slug)}
+                aria-label={`Explore ${svc.name} in ${location.name}`}
+                className="gg-service-card"
               >
-                {CLEANING_CHECKLIST.map((room) => {
-                  const isSelected = room.id === activeRoom;
-                  return (
-                    <button
-                      key={room.id}
-                      type="button"
-                      role="tab"
-                      id={`services-tab-${room.id}`}
-                      data-tab-target={`services-panel-${room.id}`}
-                      aria-selected={isSelected}
-                      aria-controls={`services-panel-${room.id}`}
-                      className={`checklist-tab-btn ${isSelected ? 'is-active' : ''}`}
-                      onClick={() => setActiveRoom(room.id)}
-                    >
-                      <span>{room.name}</span>
-                      <span className="checklist-tab-count">{room.count}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {CLEANING_CHECKLIST.map((room) => {
-              const isRoomActive = room.id === activeRoom;
-              return (
-                <div
-                  key={room.id}
-                  id={`services-panel-${room.id}`}
-                  role="tabpanel"
-                  data-tab-panel="services"
-                  aria-labelledby={`services-tab-${room.id}`}
-                  className="checklist-table-wrapper"
-                  hidden={!isRoomActive}
-                >
-                  <div className="checklist-room-summary-bar">
-                    <div>
-                      <strong>{room.name} Standard</strong> — {room.summary}
-                    </div>
-                    <span className="checklist-custom-badge">100% Flexible Upon Request</span>
-                  </div>
-
-                  <div className="checklist-scroll-container">
-                    <table className="checklist-table">
-                      <thead>
-                        <tr>
-                          <th scope="col" className="col-task">
-                            {room.name} Task ({room.count} items)
-                          </th>
-                          <th scope="col" className="col-tier">
-                            <span className="tier-label-mobile">Standard</span>
-                            <span className="tier-label-desktop">Standard / Recurring</span>
-                          </th>
-                          <th scope="col" className="col-tier is-highlighted">
-                            <span className="tier-label-mobile">Deep</span>
-                            <span className="tier-label-desktop">Deep Clean</span>
-                          </th>
-                          <th scope="col" className="col-tier">
-                            <span className="tier-label-mobile">Move</span>
-                            <span className="tier-label-desktop">Move-In / Out</span>
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {room.tasks.map((item, rowIdx) => {
-                          const isExtra = rowIdx >= 10;
-                          return (
-                            <tr
-                              key={item.task}
-                              data-extra-task={isExtra ? 'true' : undefined}
-                              hidden={isExtra && !checklistExpanded}
-                            >
-                              <th scope="row" className="cell-task">
-                                <span>{item.task}</span>
-                                {item.addOnNote ? (
-                                  <span className="task-addon-pill">★ {item.addOnNote}</span>
-                                ) : null}
-                              </th>
-                              <td className="cell-tier">
-                                {item.standard ? (
-                                  <span className="tier-included">
-                                    <CheckCircleIcon size={16} />
-                                    <span className="sr-only">Included in Standard Clean</span>
-                                  </span>
-                                ) : (
-                                  <span className="tier-optional">—</span>
-                                )}
-                              </td>
-                              <td className="cell-tier is-highlighted">
-                                {item.deep ? (
-                                  <span className="tier-included">
-                                    <CheckCircleIcon size={16} />
-                                    <span className="sr-only">Included in Deep Clean</span>
-                                  </span>
-                                ) : (
-                                  <span className="tier-optional">Add-on</span>
-                                )}
-                              </td>
-                              <td className="cell-tier">
-                                {item.moveInOut ? (
-                                  <span className="tier-included">
-                                    <CheckCircleIcon size={16} />
-                                    <span className="sr-only">Included in Move-In/Out Clean</span>
-                                  </span>
-                                ) : (
-                                  <span className="tier-optional">—</span>
-                                )}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <div className="checklist-footer-bar">
-                    <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                      {room.tasks.length > 10 ? (
-                        <button
-                          type="button"
-                          data-toggle-extra-tasks={`services-panel-${room.id}`}
-                          data-room-name={room.name}
-                          data-room-count={room.tasks.length}
-                          className="btn btn-outline-dark btn-sm"
-                          onClick={() => setChecklistExpanded((prev) => !prev)}
-                          aria-expanded={checklistExpanded}
-                        >
-                          {checklistExpanded
-                            ? `Show Fewer ${room.name} Tasks`
-                            : `View All ${room.tasks.length} ${room.name} Tasks`}
-                        </button>
-                      ) : null}
-                      <a href={checklistHref} className="btn btn-primary btn-sm">
-                        <span>Full {location.city} 56-Point Checklist</span>
-                        <ArrowRightIcon size={14} />
-                      </a>
-                    </div>
-
-                    <a
-                      href="#quote"
-                      className="checklist-custom-cta"
-                      onClick={() => setSelectedServiceId('deep-house-cleaning')}
-                    >
-                      <span>Need a custom {location.city} checklist? Request a quote</span>
-                      <ArrowRightIcon size={15} />
-                    </a>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Location-Specific Service FAQs */}
-      <section className="editorial-section" aria-labelledby="services-faq-heading">
-        <div className="container">
-          <div className="section-header-split">
-            <div>
-              <div className="section-eyebrow">
-                <MojoSparkle className="text-coral" size={14} />
-                <span>{location.name} Service Questions</span>
-              </div>
-              <h2 id="services-faq-heading" className="section-title">
-                Cleaning Services Questions Answered
-              </h2>
-            </div>
-            <p className="section-subtitle">
-              Have another question? Browse our{' '}
-              <a href={faqsHref} className="inline-editorial-link">
-                complete {location.city} FAQ hub
-              </a>{' '}
-              or call <a href={BUSINESS_INFO.phoneHref}>{BUSINESS_INFO.phoneDisplay}</a>.
-            </p>
-          </div>
-
-          <div className="faq-cards-grid">
-            {location.faqs.map((faq) => (
-              <article key={faq.id} className="faq-static-card">
-                <span className="faq-category-tag">{location.name}</span>
-                <h3>{faq.question}</h3>
-                <p>{faq.answer}</p>
-              </article>
+                <div className="gg-card-icon-box">{getServiceIcon(svc.id, 24)}</div>
+                <h3 className="gg-card-title">{svc.name}</h3>
+                <p className="gg-card-desc">{svc.shortDescription}</p>
+                <span className="gg-card-link">
+                  <span>Explore {svc.shortName}</span>
+                  <ArrowRightIcon size={14} />
+                </span>
+              </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4B. How to Evaluate a Residential Cleaning Company & B2B Turnover Resources */}
-      <section className="editorial-section bg-warm-cream" aria-labelledby="evaluate-company-heading">
-        <div className="container">
-          <div className="section-header-split">
-            <div>
-              <div className="section-eyebrow">
-                <MojoSparkle className="text-coral" size={14} />
-                <span>Homeowner &amp; Property Professional Guide • {location.name}</span>
-              </div>
-              <h2 id="evaluate-company-heading" className="section-title">
-                How to Evaluate a Residential Cleaning Company
-              </h2>
-            </div>
-            <p className="section-subtitle">
-              Whether you are hiring a weekly cleaner for your {location.city} residence or
-              coordinating a lease turnover, use these five criteria to compare any cleaning
-              provider.
-            </p>
-          </div>
+      {/* 4. WHY THIS CITY TRUSTS MOJO */}
+      <MojoWhyTrustGrid cityLabel={location.city} subtitle={location.commuteAndLifestyleContext} />
 
-          <div className="expectation-cards-grid">
-            {HOW_TO_EVALUATE_CLEANING_COMPANY.map((crit) => (
-              <article key={crit.number} className="expectation-card">
-                <span className="expectation-step-tag">Question {crit.number}</span>
-                <h3>{crit.question}</h3>
-                <p>{crit.whyItMatters}</p>
-                <p style={{ marginTop: '0.5rem', fontWeight: 600 }}>
-                  Mojo Standard: {crit.mojoStandard}
-                </p>
-              </article>
-            ))}
-          </div>
-
-          <div className="local-guidance-callout" style={{ marginTop: '2rem' }}>
-            <h3>
-              Turnover &amp; Handoff Cleaning for Realtors, Landlords &amp; Builders
-            </h3>
-            <div className="expectation-cards-grid" style={{ marginTop: '1rem' }}>
-              {LOCAL_PARTNERSHIP_RESOURCES.map((res) => (
-                <div key={res.id}>
-                  <strong>{res.audience}:</strong>
-                  <p style={{ marginTop: '0.25rem' }}>{res.summary}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Quote Form */}
-      <QuoteForm
-        selectedServiceId={selectedServiceId}
-        preselectedLocationId={location.id}
-        contextKicker={`Compare & Request Your ${location.name} Quote`}
-        contextHeadline={`Request a Cleaning Quote in ${location.city}`}
+      {/* 5. THE MOJO CLEANING STANDARD */}
+      <MojoStandardRoomsSection
+        cityLabel={location.city}
+        subtitle={location.localHousingContext}
+        quoteHref="#quote"
       />
+
+      {/* 6. VERIFIED REVIEWS */}
+      <MojoReviewsSection cityLabel={location.city} reviewsHref={reviewsHref} />
+
+      {/* 7. LOCAL EDITORIAL SERVICE OVERVIEW */}
+      <section className="gg-section gg-bg-white" aria-labelledby="services-local-guide-heading">
+        <div className="gg-container gg-article-wrap">
+          <article>
+            <h2 id="services-local-guide-heading" className="gg-h2 gg-h2-left">
+              How Our {location.city} Cleaning Plans Work
+            </h2>
+            <div className="gg-prose">
+              {location.localIntroduction.map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
+              <p>{location.localHousingContext}</p>
+              <p>{location.serviceAvailabilityNote}</p>
+              <p>
+                Return to our{' '}
+                <a href={homeHref} className="gg-inline-coral-link">
+                  {location.name} local homepage
+                </a>{' '}
+                or call{' '}
+                <a href={BUSINESS_INFO.phoneHref} className="gg-inline-coral-link">
+                  {BUSINESS_INFO.phoneDisplay}
+                </a>{' '}
+                for custom room-by-room pricing.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* 8. VISIBLE FAQ ACCORDION */}
+      <section
+        id="faq"
+        className="gg-section gg-bg-white gg-border-t"
+        aria-labelledby="services-faq-heading"
+      >
+        <div className="gg-container gg-faq-wrap">
+          <div className="gg-section-header">
+            <h2 id="services-faq-heading" className="gg-h2">
+              {location.city} Cleaning Service FAQs
+            </h2>
+            <p className="gg-section-sub">
+              Answers on supplies, scheduling, and what is included in every visit.
+            </p>
+          </div>
+
+          <div className="gg-faq-list">
+            {location.faqs.map((item, idx) => (
+              <details key={item.id} className="gg-faq-item" open={idx === 0}>
+                <summary className="gg-faq-summary">
+                  <span>{item.question}</span>
+                  <ChevronDownIcon size={18} className="gg-faq-chevron" />
+                </summary>
+                <div className="gg-faq-answer">
+                  <p>{item.answer}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+
+          <div className="gg-faq-more-row">
+            <a href={faqsHref} className="gg-inline-coral-link">
+              View all {location.city} FAQs →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. TWO-COLUMN QUOTE FORM + CTA BANNER */}
+      <MojoQuoteAndCtaBand location={location} />
     </>
   );
 };

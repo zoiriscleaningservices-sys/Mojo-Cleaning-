@@ -281,20 +281,17 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
                   <div className="location-card-media-wrap">
                     <a href={homeHref} tabIndex={-1} aria-hidden="true">
                       <picture>
-                        {loc.heroImage.webpMobile ? (
-                          <source
-                            media="(max-width: 640px)"
-                            srcSet={withSiteBasePath(loc.heroImage.webpMobile)}
-                            type="image/webp"
-                          />
-                        ) : null}
-                        <source srcSet={withSiteBasePath(loc.heroImage.webp)} type="image/webp" />
+                        <source
+                          srcSet={withSiteBasePath(loc.heroImage.webpMobile || loc.heroImage.webp)}
+                          type="image/webp"
+                        />
                         <img
                           src={withSiteBasePath(loc.heroImage.src)}
                           alt={loc.heroImage.alt}
-                          width={loc.heroImage.width}
-                          height={loc.heroImage.height}
+                          width={640}
+                          height={853}
                           loading="lazy"
+                          decoding="async"
                           className="location-card-photo"
                         />
                       </picture>
@@ -330,6 +327,7 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
                           <a
                             key={svc.id}
                             href={getLocationServiceDetailPath(loc.id, svc.slug)}
+                            aria-label={`${svc.shortName} in ${loc.city}`}
                             className="discovery-location-chip"
                           >
                             <span>{svc.shortName}</span>
@@ -501,8 +499,12 @@ export const RootHomePage: React.FC<RootHomePageProps> = ({ primaryLocation }) =
                     flexWrap: 'wrap',
                   }}
                 >
-                  <a href={item.href} className="btn btn-primary btn-sm">
-                    <span>Explore Service</span>
+                  <a
+                    href={item.href}
+                    aria-label={`Explore ${item.tier}`}
+                    className="btn btn-primary btn-sm"
+                  >
+                    <span>Explore {item.tier.split(' ')[0]}</span>
                     <ArrowRightIcon size={13} />
                   </a>
                   <a href={item.guideHref} className="btn btn-outline-dark btn-sm">

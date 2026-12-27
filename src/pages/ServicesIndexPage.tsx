@@ -39,12 +39,6 @@ export const ServicesIndexPage: React.FC<ServicesIndexPageProps> = ({ location }
   const [activeRoom, setActiveRoom] = useState<ChecklistRoom['id']>('kitchen');
   const [checklistExpanded, setChecklistExpanded] = useState<boolean>(false);
 
-  const currentRoom =
-    CLEANING_CHECKLIST.find((r) => r.id === activeRoom) || CLEANING_CHECKLIST[0];
-  const visibleTasks = checklistExpanded
-    ? currentRoom.tasks
-    : currentRoom.tasks.slice(0, 10);
-
   const homeHref = getLocationHomePath(location.id);
   const servicesHref = getLocationServicesPath(location.id);
   const checklistHref = getLocationChecklistPath(location.id);
@@ -167,7 +161,12 @@ export const ServicesIndexPage: React.FC<ServicesIndexPageProps> = ({ location }
                 </p>
               </div>
 
-              <div className="checklist-room-tabs" role="tablist" aria-label="Select room checklist">
+              <div
+                className="checklist-room-tabs"
+                role="tablist"
+                data-tab-explorer="services"
+                aria-label="Select room checklist"
+              >
                 {CLEANING_CHECKLIST.map((room) => {
                   const isSelected = room.id === activeRoom;
                   return (
@@ -176,6 +175,7 @@ export const ServicesIndexPage: React.FC<ServicesIndexPageProps> = ({ location }
                       type="button"
                       role="tab"
                       id={`services-tab-${room.id}`}
+                      data-tab-target={`services-panel-${room.id}`}
                       aria-selected={isSelected}
                       aria-controls={`services-panel-${room.id}`}
                       className={`checklist-tab-btn ${isSelected ? 'is-active' : ''}`}
@@ -189,118 +189,142 @@ export const ServicesIndexPage: React.FC<ServicesIndexPageProps> = ({ location }
               </div>
             </div>
 
-            <div
-              id={`services-panel-${currentRoom.id}`}
-              role="tabpanel"
-              aria-labelledby={`services-tab-${currentRoom.id}`}
-              className="checklist-table-wrapper"
-            >
-              <div className="checklist-room-summary-bar">
-                <div>
-                  <strong>{currentRoom.name} Standard</strong> — {currentRoom.summary}
-                </div>
-                <span className="checklist-custom-badge">100% Flexible Upon Request</span>
-              </div>
-
-              <div className="checklist-scroll-container">
-                <table className="checklist-table">
-                  <thead>
-                    <tr>
-                      <th scope="col" className="col-task">
-                        {currentRoom.name} Task ({currentRoom.count} items)
-                      </th>
-                      <th scope="col" className="col-tier">
-                        <span className="tier-label-mobile">Standard</span>
-                        <span className="tier-label-desktop">Standard / Recurring</span>
-                      </th>
-                      <th scope="col" className="col-tier is-highlighted">
-                        <span className="tier-label-mobile">Deep</span>
-                        <span className="tier-label-desktop">Deep Clean</span>
-                      </th>
-                      <th scope="col" className="col-tier">
-                        <span className="tier-label-mobile">Move</span>
-                        <span className="tier-label-desktop">Move-In / Out</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {visibleTasks.map((item) => (
-                      <tr key={item.task}>
-                        <th scope="row" className="cell-task">
-                          <span>{item.task}</span>
-                          {item.addOnNote ? (
-                            <span className="task-addon-pill">★ {item.addOnNote}</span>
-                          ) : null}
-                        </th>
-                        <td className="cell-tier">
-                          {item.standard ? (
-                            <span className="tier-included" aria-label="Included in Standard Clean">
-                              <CheckCircleIcon size={16} />
-                              <span className="sr-only">Included</span>
-                            </span>
-                          ) : (
-                            <span className="tier-optional">—</span>
-                          )}
-                        </td>
-                        <td className="cell-tier is-highlighted">
-                          {item.deep ? (
-                            <span className="tier-included" aria-label="Included in Deep Clean">
-                              <CheckCircleIcon size={16} />
-                              <span className="sr-only">Included</span>
-                            </span>
-                          ) : (
-                            <span className="tier-optional">Add-on</span>
-                          )}
-                        </td>
-                        <td className="cell-tier">
-                          {item.moveInOut ? (
-                            <span
-                              className="tier-included"
-                              aria-label="Included in Move-In/Out Clean"
-                            >
-                              <CheckCircleIcon size={16} />
-                              <span className="sr-only">Included</span>
-                            </span>
-                          ) : (
-                            <span className="tier-optional">—</span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="checklist-footer-bar">
-                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                  {currentRoom.tasks.length > 10 ? (
-                    <button
-                      type="button"
-                      className="btn btn-outline-dark btn-sm"
-                      onClick={() => setChecklistExpanded((prev) => !prev)}
-                      aria-expanded={checklistExpanded}
-                    >
-                      {checklistExpanded
-                        ? `Show Fewer ${currentRoom.name} Tasks`
-                        : `View All ${currentRoom.tasks.length} ${currentRoom.name} Tasks`}
-                    </button>
-                  ) : null}
-                  <a href={checklistHref} className="btn btn-primary btn-sm">
-                    <span>Full {location.city} 56-Point Checklist</span>
-                    <ArrowRightIcon size={14} />
-                  </a>
-                </div>
-
-                <a
-                  href="#quote"
-                  className="checklist-custom-cta"
-                  onClick={() => setSelectedServiceId('deep-house-cleaning')}
+            {CLEANING_CHECKLIST.map((room) => {
+              const isRoomActive = room.id === activeRoom;
+              return (
+                <div
+                  key={room.id}
+                  id={`services-panel-${room.id}`}
+                  role="tabpanel"
+                  data-tab-panel="services"
+                  aria-labelledby={`services-tab-${room.id}`}
+                  className="checklist-table-wrapper"
+                  hidden={!isRoomActive}
                 >
-                  <span>Need a custom {location.city} checklist? Request a quote</span>
-                  <ArrowRightIcon size={15} />
-                </a>
-              </div>
-            </div>
+                  <div className="checklist-room-summary-bar">
+                    <div>
+                      <strong>{room.name} Standard</strong> — {room.summary}
+                    </div>
+                    <span className="checklist-custom-badge">100% Flexible Upon Request</span>
+                  </div>
+
+                  <div className="checklist-scroll-container">
+                    <table className="checklist-table">
+                      <thead>
+                        <tr>
+                          <th scope="col" className="col-task">
+                            {room.name} Task ({room.count} items)
+                          </th>
+                          <th scope="col" className="col-tier">
+                            <span className="tier-label-mobile">Standard</span>
+                            <span className="tier-label-desktop">Standard / Recurring</span>
+                          </th>
+                          <th scope="col" className="col-tier is-highlighted">
+                            <span className="tier-label-mobile">Deep</span>
+                            <span className="tier-label-desktop">Deep Clean</span>
+                          </th>
+                          <th scope="col" className="col-tier">
+                            <span className="tier-label-mobile">Move</span>
+                            <span className="tier-label-desktop">Move-In / Out</span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {room.tasks.map((item, rowIdx) => {
+                          const isExtra = rowIdx >= 10;
+                          return (
+                            <tr
+                              key={item.task}
+                              data-extra-task={isExtra ? 'true' : undefined}
+                              hidden={isExtra && !checklistExpanded}
+                            >
+                              <th scope="row" className="cell-task">
+                                <span>{item.task}</span>
+                                {item.addOnNote ? (
+                                  <span className="task-addon-pill">★ {item.addOnNote}</span>
+                                ) : null}
+                              </th>
+                              <td className="cell-tier">
+                                {item.standard ? (
+                                  <span
+                                    className="tier-included"
+                                    aria-label="Included in Standard Clean"
+                                  >
+                                    <CheckCircleIcon size={16} />
+                                    <span className="sr-only">Included</span>
+                                  </span>
+                                ) : (
+                                  <span className="tier-optional">—</span>
+                                )}
+                              </td>
+                              <td className="cell-tier is-highlighted">
+                                {item.deep ? (
+                                  <span
+                                    className="tier-included"
+                                    aria-label="Included in Deep Clean"
+                                  >
+                                    <CheckCircleIcon size={16} />
+                                    <span className="sr-only">Included</span>
+                                  </span>
+                                ) : (
+                                  <span className="tier-optional">Add-on</span>
+                                )}
+                              </td>
+                              <td className="cell-tier">
+                                {item.moveInOut ? (
+                                  <span
+                                    className="tier-included"
+                                    aria-label="Included in Move-In/Out Clean"
+                                  >
+                                    <CheckCircleIcon size={16} />
+                                    <span className="sr-only">Included</span>
+                                  </span>
+                                ) : (
+                                  <span className="tier-optional">—</span>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="checklist-footer-bar">
+                    <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                      {room.tasks.length > 10 ? (
+                        <button
+                          type="button"
+                          data-toggle-extra-tasks={`services-panel-${room.id}`}
+                          data-room-name={room.name}
+                          data-room-count={room.tasks.length}
+                          className="btn btn-outline-dark btn-sm"
+                          onClick={() => setChecklistExpanded((prev) => !prev)}
+                          aria-expanded={checklistExpanded}
+                        >
+                          {checklistExpanded
+                            ? `Show Fewer ${room.name} Tasks`
+                            : `View All ${room.tasks.length} ${room.name} Tasks`}
+                        </button>
+                      ) : null}
+                      <a href={checklistHref} className="btn btn-primary btn-sm">
+                        <span>Full {location.city} 56-Point Checklist</span>
+                        <ArrowRightIcon size={14} />
+                      </a>
+                    </div>
+
+                    <a
+                      href="#quote"
+                      className="checklist-custom-cta"
+                      onClick={() => setSelectedServiceId('deep-house-cleaning')}
+                    >
+                      <span>Need a custom {location.city} checklist? Request a quote</span>
+                      <ArrowRightIcon size={15} />
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

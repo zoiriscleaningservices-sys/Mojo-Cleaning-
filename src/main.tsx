@@ -1,14 +1,9 @@
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import App from './App';
+/// <reference types="vite/client" />
 import './styles/main.css';
+import { initClientRuntime } from './client-runtime';
 
-const container = document.getElementById('root');
-
-if (container) {
-  createRoot(container).render(
-    <React.StrictMode>
-      <App />
-    </React.StrictMode>
-  );
+if (import.meta.env.DEV) {
+  import('./dev-entry');
+} else {
+  initClientRuntime();
 }

@@ -250,16 +250,23 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({ location }) => {
                 <span>Browse by Topic</span>
               </div>
               <h2 id="faq-directory-heading" className="section-title">
-                {location.name} frequently asked questions ({filteredFaqs.length})
+                {location.name} frequently asked questions (
+                <span data-faq-count="true">{filteredFaqs.length}</span>)
               </h2>
             </div>
 
-            <div className="checklist-room-tabs" role="tablist" aria-label="Filter FAQs by category">
+            <div
+              className="checklist-room-tabs"
+              role="tablist"
+              data-faq-filter-group="true"
+              aria-label="Filter FAQs by category"
+            >
               {categories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   role="tab"
+                  data-faq-cat-btn={cat}
                   aria-selected={selectedCategory === cat}
                   className={`checklist-tab-btn ${selectedCategory === cat ? 'is-active' : ''}`}
                   onClick={() => setSelectedCategory(cat)}
@@ -272,7 +279,12 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({ location }) => {
 
           <div className="faq-cards-grid">
             {filteredFaqs.map((faq) => (
-              <article key={faq.id} className="faq-static-card">
+              <article
+                key={faq.id}
+                data-faq-card="true"
+                data-faq-category={faq.category}
+                className="faq-static-card"
+              >
                 <span className="faq-category-tag">{CATEGORY_LABELS[faq.category]}</span>
                 <h3>{faq.question}</h3>
                 <p>{faq.answer}</p>

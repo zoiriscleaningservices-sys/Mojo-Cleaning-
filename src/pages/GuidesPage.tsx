@@ -164,12 +164,17 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({ activeLocation }) 
                   </div>
 
                   <div className="service-overview-actions">
-                    <a href={guide.urlPath} className="btn btn-coral">
+                    <a
+                      href={guide.urlPath}
+                      aria-label={`Read complete guide: ${guide.h1}`}
+                      className="btn btn-primary"
+                    >
                       <span>Read Complete Guide</span>
                       <ArrowRightIcon size={16} />
                     </a>
                     <a
                       href={getLocationQuotePath(activeLocation.id)}
+                      aria-label={`Get a quote after reading ${guide.categoryLabel}`}
                       className="btn btn-outline-dark"
                     >
                       <span>Get a Quote</span>
@@ -180,20 +185,17 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({ activeLocation }) 
                 <div className="service-overview-media">
                   <a href={guide.urlPath} tabIndex={-1} aria-hidden="true">
                     <picture>
-                      {guide.heroImage.webpMobile ? (
-                        <source
-                          media="(max-width: 640px)"
-                          srcSet={withSiteBasePath(guide.heroImage.webpMobile)}
-                          type="image/webp"
-                        />
-                      ) : null}
-                      <source srcSet={withSiteBasePath(guide.heroImage.webp)} type="image/webp" />
+                      <source
+                        srcSet={withSiteBasePath(guide.heroImage.webpMobile || guide.heroImage.webp)}
+                        type="image/webp"
+                      />
                       <img
                         src={withSiteBasePath(guide.heroImage.src)}
                         alt={guide.heroImage.alt}
-                        width={guide.heroImage.width}
-                        height={guide.heroImage.height}
+                        width={640}
+                        height={853}
                         loading="lazy"
+                        decoding="async"
                         className="rounded-photo shadow-lg"
                       />
                     </picture>

@@ -26,14 +26,14 @@ export const HeroTeamShowcase: React.FC<HeroTeamShowcaseProps> = ({
       return {
         primary: {
           src: '/images/team-pendant-care.jpg',
-          webp: '/images/team-pendant-care.webp',
+          webp: '/images/team-pendant-care-900w.webp',
           webpMobile: '/images/team-pendant-care-640w.webp',
           alt: `Mojo Cleaning specialist polishing glass kitchen pendant lighting in ${location.name}`,
           objectPosition: 'center 42%',
           tag: serviceTag || '47-Point Deep & 56-Point Turnover Care',
         },
         sub1: {
-          src: '/images/team-living-room-640w.webp',
+          src: '/images/team-living-room-360w.webp',
           fallback: '/images/team-living-room.jpg',
           alt: `Two Mojo Cleaning specialists caring for a ${location.name} kitchen and living room`,
           objectPosition: 'center 58%',
@@ -41,7 +41,7 @@ export const HeroTeamShowcase: React.FC<HeroTeamShowcaseProps> = ({
           subtitle: '37-Point Recurring Standard',
         },
         sub2: {
-          src: '/images/team-cabinet-detail-640w.webp',
+          src: '/images/team-cabinet-detail-360w.webp',
           fallback: '/images/team-cabinet-detail.jpg',
           alt: `Mojo Cleaning specialist detailing inside lower kitchen cabinetry in ${location.name}`,
           objectPosition: 'center 72%',
@@ -55,14 +55,14 @@ export const HeroTeamShowcase: React.FC<HeroTeamShowcaseProps> = ({
       return {
         primary: {
           src: '/images/team-cabinet-detail.jpg',
-          webp: '/images/team-cabinet-detail.webp',
+          webp: '/images/team-cabinet-detail-900w.webp',
           webpMobile: '/images/team-cabinet-detail-640w.webp',
           alt: `Mojo Cleaning specialist detailing inside lower kitchen cabinetry in ${location.name}`,
           objectPosition: 'center 72%',
           tag: serviceTag || `56-Point Empty-Home Turnover in ${location.city}`,
         },
         sub1: {
-          src: '/images/team-living-room-640w.webp',
+          src: '/images/team-living-room-360w.webp',
           fallback: '/images/team-living-room.jpg',
           alt: `Two Mojo Cleaning specialists caring for a ${location.name} residence`,
           objectPosition: 'center 58%',
@@ -70,7 +70,7 @@ export const HeroTeamShowcase: React.FC<HeroTeamShowcaseProps> = ({
           subtitle: 'Kitchens, Baths & Living Areas',
         },
         sub2: {
-          src: '/images/team-pendant-care-640w.webp',
+          src: '/images/team-pendant-care-360w.webp',
           fallback: '/images/team-pendant-care.jpg',
           alt: `Mojo Cleaning specialist polishing glass lighting fixtures in ${location.name}`,
           objectPosition: 'center 42%',
@@ -84,14 +84,14 @@ export const HeroTeamShowcase: React.FC<HeroTeamShowcaseProps> = ({
       return {
         primary: {
           src: '/images/team-post-construction.jpg',
-          webp: '/images/team-post-construction.webp',
+          webp: '/images/team-post-construction-900w.webp',
           webpMobile: '/images/team-post-construction-640w.webp',
           alt: `Mojo Cleaning specialist using a high-reach duster for post-construction cleaning in ${location.name}`,
           objectPosition: 'center 45%',
           tag: serviceTag || `Multi-Stage HEPA Dust Removal in ${location.city}`,
         },
         sub1: {
-          src: '/images/team-cabinet-detail-640w.webp',
+          src: '/images/team-cabinet-detail-360w.webp',
           fallback: '/images/team-cabinet-detail.jpg',
           alt: `Mojo Cleaning specialist wiping interior cabinet shelves in ${location.name}`,
           objectPosition: 'center 72%',
@@ -99,7 +99,7 @@ export const HeroTeamShowcase: React.FC<HeroTeamShowcaseProps> = ({
           subtitle: 'Drywall & Sawdust Extraction',
         },
         sub2: {
-          src: '/images/team-pendant-care-640w.webp',
+          src: '/images/team-pendant-care-360w.webp',
           fallback: '/images/team-pendant-care.jpg',
           alt: `Mojo Cleaning specialist polishing new glass pendant lighting in ${location.name}`,
           objectPosition: 'center 42%',
@@ -113,14 +113,14 @@ export const HeroTeamShowcase: React.FC<HeroTeamShowcaseProps> = ({
     return {
       primary: {
         src: '/images/team-living-room.jpg',
-        webp: '/images/team-living-room.webp',
+        webp: '/images/team-living-room-900w.webp',
         webpMobile: '/images/team-living-room-640w.webp',
         alt: `Two Mojo Cleaning specialists caring for an open-concept living room and kitchen in ${location.name}`,
         objectPosition: 'center 58%',
         tag: serviceTag || `Vetted ${location.city} Residential Specialists`,
       },
       sub1: {
-        src: '/images/team-cabinet-detail-640w.webp',
+        src: '/images/team-cabinet-detail-360w.webp',
         fallback: '/images/team-cabinet-detail.jpg',
         alt: `Mojo Cleaning specialist detailing inside lower kitchen cabinetry in ${location.name}`,
         objectPosition: 'center 72%',
@@ -128,7 +128,7 @@ export const HeroTeamShowcase: React.FC<HeroTeamShowcaseProps> = ({
         subtitle: 'Deep & Move-In/Out Standards',
       },
       sub2: {
-        src: '/images/team-pendant-care-640w.webp',
+        src: '/images/team-pendant-care-360w.webp',
         fallback: '/images/team-pendant-care.jpg',
         alt: `Mojo Cleaning specialist polishing glass kitchen pendant lighting in ${location.name}`,
         objectPosition: 'center 42%',
@@ -157,11 +157,12 @@ export const HeroTeamShowcase: React.FC<HeroTeamShowcaseProps> = ({
           <img
             src={withSiteBasePath(photos.primary.src)}
             alt={photos.primary.alt}
-            width={1080}
-            height={1440}
+            width={900}
+            height={1200}
             className="hero-bento-img"
             style={{ objectPosition: photos.primary.objectPosition }}
             fetchPriority="high"
+            decoding="async"
           />
         </picture>
         <figcaption className="hero-bento-overlay-bar">
@@ -183,9 +184,10 @@ export const HeroTeamShowcase: React.FC<HeroTeamShowcaseProps> = ({
             <img
               src={withSiteBasePath(photos.sub1.fallback)}
               alt={photos.sub1.alt}
-              width={640}
-              height={853}
-              loading="eager"
+              width={360}
+              height={480}
+              loading="lazy"
+              decoding="async"
               className="hero-bento-subimg"
               style={{ objectPosition: photos.sub1.objectPosition }}
             />
@@ -202,9 +204,10 @@ export const HeroTeamShowcase: React.FC<HeroTeamShowcaseProps> = ({
             <img
               src={withSiteBasePath(photos.sub2.fallback)}
               alt={photos.sub2.alt}
-              width={640}
-              height={853}
-              loading="eager"
+              width={360}
+              height={480}
+              loading="lazy"
+              decoding="async"
               className="hero-bento-subimg"
               style={{ objectPosition: photos.sub2.objectPosition }}
             />

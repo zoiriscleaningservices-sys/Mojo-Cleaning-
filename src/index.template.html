@@ -46,21 +46,35 @@
     />
     <meta name="twitter:image" content="https://mojocleaningservice.com/images/team-living-room.jpg" />
 
-    <!-- Font Preconnect & Mojo Brand Typography (Titan One + Plus Jakarta Sans) -->
+    <!-- Non-blocking Font Preconnect & Mojo Brand Typography (Titan One + Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
     <link
-      rel="stylesheet"
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Titan+One&display=swap"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Titan+One&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Titan+One&display=swap"
+      />
+    </noscript>
 
-    <!-- Preload critical LCP hero image -->
+    <!-- MOJO_HERO_PRELOAD_START -->
     <link
       rel="preload"
       as="image"
-      href="/images/team-living-room.webp"
+      href="/images/team-living-room-900w.webp"
       type="image/webp"
       media="(min-width: 641px)"
+      fetchpriority="high"
     />
     <link
       rel="preload"
@@ -68,7 +82,9 @@
       href="/images/team-living-room-640w.webp"
       type="image/webp"
       media="(max-width: 640px)"
+      fetchpriority="high"
     />
+    <!-- MOJO_HERO_PRELOAD_END -->
 
     <!-- Schema.org Structured Data (Verified Business Details & Visible FAQPage) -->
     <script id="mojo-schema-ld" type="application/ld+json">
@@ -285,7 +301,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <script defer src="https://link.msgsndr.com/js/form_embed.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

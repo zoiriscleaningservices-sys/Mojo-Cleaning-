@@ -108,8 +108,10 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
   );
 
   const [iframeHeight, setIframeHeight] = useState<number>(680);
+  const [formActivated, setFormActivated] = useState<boolean>(false);
 
   useEffect(() => {
+    if (!formActivated) return;
     ensureGhlEmbedScriptLoaded();
 
     const handleMessage = (event: MessageEvent) => {
@@ -135,7 +137,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
     return () => {
       window.removeEventListener('message', handleMessage);
     };
-  }, [preselectedLocationId]);
+  }, [formActivated, preselectedLocationId]);
 
   return (
     <section id="quote" className="quote-section" aria-labelledby="quote-heading">
@@ -226,38 +228,106 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
 
               <div
                 className="ghl-embed-container"
+                data-ghl-lazy-mount="true"
+                data-ghl-src={GHL_WIDGET_URL}
+                data-ghl-script={GHL_EMBED_SCRIPT_URL}
+                data-ghl-iframe-id={GHL_IFRAME_ID}
+                data-ghl-form-id={GHL_FORM_ID}
+                data-ghl-form-name={GHL_FORM_NAME}
+                data-ghl-title={`Mojo Cleaning ${preselectedLocation.name} Quote Request Form`}
                 style={{
                   minHeight: `${iframeHeight}px`,
-                  height: `${iframeHeight}px`,
+                  height: formActivated ? `${iframeHeight}px` : 'auto',
                   width: '100%',
                   position: 'relative',
                 }}
               >
-                <iframe
-                  src={GHL_WIDGET_URL}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    border: 'none',
-                    borderRadius: '0px',
-                  }}
-                  id={GHL_IFRAME_ID}
-                  data-layout="{'id':'INLINE'}"
-                  data-trigger-type="alwaysShow"
-                  data-trigger-value=""
-                  data-activation-type="alwaysActivated"
-                  data-activation-value=""
-                  data-deactivation-type="neverDeactivate"
-                  data-deactivation-value=""
-                  data-form-name={GHL_FORM_NAME}
-                  data-height="483"
-                  data-layout-iframe-id={GHL_IFRAME_ID}
-                  data-form-id={GHL_FORM_ID}
-                  data-cookie-consent="true"
-                  data-cookie-consent-provider="auto"
-                  title={GHL_FORM_NAME}
-                  className="ghl-iframe"
-                />
+                {formActivated ? (
+                  <iframe
+                    src={GHL_WIDGET_URL}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      border: 'none',
+                      borderRadius: '0px',
+                    }}
+                    id={GHL_IFRAME_ID}
+                    data-layout="{'id':'INLINE'}"
+                    data-trigger-type="alwaysShow"
+                    data-trigger-value=""
+                    data-activation-type="alwaysActivated"
+                    data-activation-value=""
+                    data-deactivation-type="neverDeactivate"
+                    data-deactivation-value=""
+                    data-form-name={GHL_FORM_NAME}
+                    data-height="483"
+                    data-layout-iframe-id={GHL_IFRAME_ID}
+                    data-form-id={GHL_FORM_ID}
+                    data-cookie-consent="true"
+                    data-cookie-consent-provider="auto"
+                    title={GHL_FORM_NAME}
+                    className="ghl-iframe"
+                  />
+                ) : (
+                  <div
+                    className="ghl-lazy-placeholder"
+                    style={{
+                      minHeight: '620px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      textAlign: 'center',
+                      padding: '2.5rem 1.75rem',
+                      gap: '1rem',
+                      background: 'var(--cream-50)',
+                      borderRadius: '12px',
+                      border: '1px solid var(--border-warm)',
+                    }}
+                  >
+                    <p
+                      style={{
+                        fontFamily: 'var(--font-heading)',
+                        fontWeight: 800,
+                        fontSize: '1.15rem',
+                        color: 'var(--burgundy-900)',
+                        maxWidth: '34ch',
+                      }}
+                    >
+                      Get Your Custom {preselectedLocation.city} Cleaning Estimate in Under 60
+                      Seconds
+                    </p>
+                    <p
+                      style={{
+                        fontSize: '0.95rem',
+                        color: 'var(--ink-body)',
+                        maxWidth: '42ch',
+                        lineHeight: 1.55,
+                      }}
+                    >
+                      Tell us your bedroom/bathroom count and preferred service tier. No obligation
+                      — we follow up promptly with transparent written pricing.
+                    </p>
+                    <button
+                      type="button"
+                      data-load-ghl-form="true"
+                      className="btn btn-primary btn-lg"
+                      onClick={() => setFormActivated(true)}
+                    >
+                      <span>Open Interactive Quote Form</span>
+                    </button>
+                    <p style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+                      Prefer to call or text now?{' '}
+                      <a
+                        href={BUSINESS_INFO.phoneHref}
+                        className="inline-editorial-link"
+                        style={{ fontWeight: 700 }}
+                      >
+                        {BUSINESS_INFO.phoneDisplay}
+                      </a>
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </div>

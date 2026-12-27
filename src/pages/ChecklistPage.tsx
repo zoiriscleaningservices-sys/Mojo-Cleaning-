@@ -199,10 +199,16 @@ export const ChecklistPage: React.FC<ChecklistPageProps> = ({ location }) => {
               </h2>
             </div>
 
-            <div className="checklist-room-tabs" role="tablist" aria-label="Filter checklist by room">
+            <div
+              className="checklist-room-tabs"
+              role="tablist"
+              data-checklist-filter-group="true"
+              aria-label="Filter checklist by room"
+            >
               <button
                 type="button"
                 role="tab"
+                data-room-filter="all"
                 aria-selected={selectedRoomId === 'all'}
                 className={`checklist-tab-btn ${selectedRoomId === 'all' ? 'is-active' : ''}`}
                 onClick={() => setSelectedRoomId('all')}
@@ -215,6 +221,7 @@ export const ChecklistPage: React.FC<ChecklistPageProps> = ({ location }) => {
                   key={room.id}
                   type="button"
                   role="tab"
+                  data-room-filter={room.id}
                   aria-selected={selectedRoomId === room.id}
                   className={`checklist-tab-btn ${selectedRoomId === room.id ? 'is-active' : ''}`}
                   onClick={() => setSelectedRoomId(room.id)}
@@ -228,7 +235,11 @@ export const ChecklistPage: React.FC<ChecklistPageProps> = ({ location }) => {
 
           <div className="checklist-rooms-stack" style={{ display: 'grid', gap: '2rem' }}>
             {displayedRooms.map((room) => (
-              <div key={room.id} className="checklist-explorer-card">
+              <div
+                key={room.id}
+                data-checklist-room-block={room.id}
+                className="checklist-explorer-card"
+              >
                 <div className="checklist-room-summary-bar">
                   <div>
                     <strong>

@@ -6,6 +6,28 @@
    Typography: Manrope (Headings) + DM Sans (Body)
    ========================================================================== */
 
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial'), local('Segoe UI'), local('Helvetica Neue');
+  ascent-override: 98%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+  size-adjust: 103%;
+}
+
+@font-face {
+  font-family: 'Titan One Fallback';
+  src: local('Arial Black'), local('Impact'), local('Arial');
+  ascent-override: 94%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  size-adjust: 102%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 :root {
   /* Core Brand Colors */
   --burgundy-950: #22070d;
@@ -18,7 +40,8 @@
   /* Coral Accent (Primary Action) */
   --coral-500: #ef4d58;
   --coral-600: #d93843;
-  --coral-700: #b82732; /* WCAG AA text contrast on warm cream */
+  --coral-700: #b82732; /* WCAG AA/AAA text & button contrast (6.22:1 with white) */
+  --coral-800: #991f28; /* Hover contrast (7.7:1 with white) */
 
   /* Warm Cream Surfaces */
   --cream-50: #fffaf4;
@@ -37,9 +60,9 @@
   --sage-700: #215c3e;
 
   /* Typography */
-  --font-display: 'Titan One', 'DynaPuff', 'Shrikhand', cursive;
-  --font-heading: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Titan One', 'Titan One Fallback', Impact, 'Arial Black', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Layout & Spacing */
   --container-max: 1280px;
@@ -289,13 +312,13 @@ div[id] {
 }
 
 .btn-primary {
-  background-color: var(--coral-500);
+  background-color: var(--coral-700);
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(239, 77, 88, 0.26);
+  box-shadow: 0 8px 20px rgba(184, 39, 50, 0.24);
 }
 
 .btn-primary:hover {
-  background-color: var(--coral-600);
+  background-color: var(--coral-800);
   box-shadow: 0 12px 26px rgba(239, 77, 88, 0.34);
 }
 
@@ -988,7 +1011,7 @@ div[id] {
 }
 
 .hero-headline-accent {
-  color: var(--coral-600);
+  color: var(--coral-700);
   display: inline-block;
 }
 
@@ -1612,7 +1635,7 @@ div[id] {
 }
 
 .checklist-tab-btn.is-active .checklist-tab-count {
-  background-color: var(--coral-500);
+  background-color: var(--coral-700);
   color: #ffffff;
 }
 
@@ -2197,7 +2220,7 @@ div[id] {
   font-family: var(--font-heading);
   font-size: 2.2rem;
   font-weight: 800;
-  color: var(--coral-600);
+  color: var(--coral-700);
   line-height: 1;
 }
 
@@ -2980,7 +3003,7 @@ div[id] {
 }
 
 .faq-details-item[open] .faq-toggle-indicator {
-  background-color: var(--coral-500);
+  background-color: var(--coral-700);
 }
 
 .faq-details-item[open] .faq-plus-horizontal {
@@ -3127,7 +3150,7 @@ div[id] {
   align-items: center;
   padding: 7px 12px;
   border-radius: 6px;
-  background-color: var(--coral-500);
+  background-color: var(--coral-700);
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 700;
@@ -3170,7 +3193,7 @@ div[id] {
   width: 38px;
   height: 38px;
   border-radius: 6px;
-  background-color: var(--coral-500);
+  background-color: var(--coral-700);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -3317,7 +3340,7 @@ div[id] {
 
 .pill-num {
   font-size: 0.68rem;
-  color: var(--coral-600);
+  color: var(--coral-700);
 }
 
 .service-select-pill.is-selected .pill-num {
@@ -3811,7 +3834,7 @@ div[id] {
   padding: 8px 12px;
   min-height: 46px;
   border-radius: var(--radius-xs);
-  background-color: var(--coral-500);
+  background-color: var(--coral-700);
   color: #ffffff;
   font-family: var(--font-heading);
   font-size: 0.86rem;
@@ -4915,7 +4938,7 @@ div[id] {
 .nav-dropdown-trigger.is-open,
 .nav-dropdown-trigger.is-active {
   background-color: var(--cream-100);
-  color: var(--coral-600);
+  color: var(--coral-700);
 }
 
 .nav-dropdown-chevron {
@@ -4981,7 +5004,7 @@ div[id] {
   font-family: var(--font-heading);
   font-size: 0.75rem;
   font-weight: 800;
-  color: var(--coral-600);
+  color: var(--coral-700);
 }
 
 .nav-dropdown-all-link:hover {
@@ -5058,7 +5081,7 @@ div[id] {
   font-size: 0.76rem;
   font-weight: 800;
   color: #ffffff;
-  background-color: var(--coral-500);
+  background-color: var(--coral-700);
   padding: 6px 10px;
   border-radius: 6px;
 }
@@ -5246,8 +5269,8 @@ div[id] {
 }
 
 .footer-back-to-top-btn:hover {
-  background: var(--coral-500);
-  border-color: var(--coral-500);
+  background: var(--coral-700);
+  border-color: var(--coral-700);
   color: #ffffff;
 }
 
@@ -5481,7 +5504,7 @@ div[id] {
 .desktop-dropdown-toggle-btn:hover,
 .desktop-dropdown-toggle-btn.is-open {
   background-color: var(--cream-200);
-  color: var(--coral-600);
+  color: var(--coral-700);
 }
 
 .desktop-dropdown-toggle-btn.is-open svg {
@@ -5550,7 +5573,7 @@ div[id] {
   font-family: var(--font-heading);
   font-size: 0.76rem;
   font-weight: 800;
-  color: var(--coral-600);
+  color: var(--coral-700);
 }
 
 .dropdown-services-list {
@@ -5619,7 +5642,7 @@ div[id] {
 }
 
 .dropdown-footer-checklist-link:hover {
-  color: var(--coral-600);
+  color: var(--coral-700);
 }
 
 /* Mobile Navigation Drawer Active Location & Accordion */
@@ -5775,7 +5798,7 @@ div[id] {
   gap: 8px;
   padding: 10px 18px;
   border-radius: var(--radius-xs);
-  background-color: var(--coral-500);
+  background-color: var(--coral-700);
   color: #ffffff;
   font-family: var(--font-heading);
   font-size: 0.86rem;
@@ -5785,7 +5808,7 @@ div[id] {
 }
 
 .footer-see-all-locations-link:hover {
-  background-color: var(--coral-600);
+  background-color: var(--coral-800);
   transform: translateY(-1px);
 }
 
@@ -6268,7 +6291,7 @@ h3,
 }
 
 .modern-service-title a:hover {
-  color: var(--coral-600);
+  color: var(--coral-700);
 }
 
 .modern-service-summary {
@@ -6815,7 +6838,7 @@ h3,
   gap: 5px;
   padding: 7px 11px;
   border-radius: 999px;
-  background-color: var(--coral-500);
+  background-color: var(--coral-700);
   color: #ffffff;
   font-family: var(--font-heading);
   font-size: 0.74rem;
@@ -7012,7 +7035,7 @@ h3,
 }
 
 .mojo-companion-close:hover {
-  background-color: var(--coral-500);
+  background-color: var(--coral-700);
   color: #ffffff;
 }
 
@@ -7037,7 +7060,7 @@ h3,
   gap: 5px;
   padding: 5px 10px;
   border-radius: 999px;
-  background-color: var(--coral-500);
+  background-color: var(--coral-700);
   color: #ffffff;
   font-family: var(--font-heading);
   font-size: 0.72rem;

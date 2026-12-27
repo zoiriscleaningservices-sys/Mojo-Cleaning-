@@ -416,20 +416,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({ location }) => {
                       0{index + 1}
                     </span>
                     <picture>
-                      {photo.webpMobile ? (
-                        <source
-                          media="(max-width: 640px)"
-                          srcSet={withSiteBasePath(photo.webpMobile)}
-                          type="image/webp"
-                        />
-                      ) : null}
-                      <source srcSet={withSiteBasePath(photo.webp)} type="image/webp" />
+                      <source
+                        srcSet={withSiteBasePath(photo.webpMobile || photo.webp)}
+                        type="image/webp"
+                      />
                       <img
                         src={withSiteBasePath(photo.image)}
                         alt={photo.alt}
-                        width={photo.width}
-                        height={photo.height}
+                        width={640}
+                        height={853}
                         loading="lazy"
+                        decoding="async"
                         className="team-photo-img"
                         style={{ objectPosition }}
                       />

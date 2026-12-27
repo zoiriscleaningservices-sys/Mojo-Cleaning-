@@ -239,17 +239,5 @@ export default defineConfig({
     target: 'es2020',
     cssMinify: true,
     minify: 'esbuild',
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            return 'vendor';
-          }
-          if (id.includes('/src/data/')) {
-            return 'content-data';
-          }
-        },
-      },
-    },
   },
 });

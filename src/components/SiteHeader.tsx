@@ -105,14 +105,14 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ currentPath, activeLocat
               aria-label="Mojo Cleaning — North Alabama Residential Cleaning Homepage"
             >
               <picture>
-                <source srcSet={withSiteBasePath('/images/mojo-logo.webp')} type="image/webp" />
+                <source srcSet={withSiteBasePath('/images/mojo-logo-300w.webp')} type="image/webp" />
                 <img
                   src={withSiteBasePath('/mojo-logo.png')}
                   alt="Mojo Cleaning"
                   width={150}
                   height={75}
                   className="brand-logo-img"
-                  fetchPriority="high"
+                  decoding="async"
                 />
               </picture>
             </a>
@@ -154,6 +154,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ currentPath, activeLocat
                         </a>
                         <button
                           type="button"
+                          data-services-dropdown-toggle="true"
                           className={`desktop-dropdown-toggle-btn ${servicesDropdownOpen ? 'is-open' : ''}`}
                           aria-expanded={servicesDropdownOpen}
                           aria-haspopup="true"
@@ -255,6 +256,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ currentPath, activeLocat
 
             <button
               type="button"
+              data-mobile-menu-toggle="true"
               className={`mobile-menu-toggle ${mobileMenuOpen ? 'is-open' : ''}`}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}

@@ -91,6 +91,38 @@ function injectPageMetadataAndMarkup(templateHtml, page, renderedMarkup, depth =
     );
   }
 
+  // Dynamically match hero LCP image preloads to each page's actual fetchpriority="high" hero picture
+  // (or remove unused preloads on pages without a primary hero photograph)
+  const heroPicMatch = renderedMarkup.match(
+    /<picture>[\s\S]*?fetchpriority="high"[\s\S]*?<\/picture>/i
+  );
+  let heroPreloadBlock = '';
+  if (heroPicMatch) {
+    const picHtml = heroPicMatch[0];
+    const mobileMatch = picHtml.match(/media="\(max-width:\s*640px\)"\s+srcSet="([^"]+)"/i) ||
+      picHtml.match(/srcSet="([^"]+-640w\.webp)"/i);
+    const desktopMatch = picHtml.match(/<source\s+srcSet="([^"]+-900w\.webp)"/i) ||
+      picHtml.match(/<source\s+srcSet="([^"]+\.webp)"/i);
+    const desktopHref = desktopMatch ? desktopMatch[1] : null;
+    const mobileHref = mobileMatch ? mobileMatch[1] : desktopHref;
+    const lines = [];
+    if (desktopHref) {
+      lines.push(
+        `    <link rel="preload" as="image" href="${escapeHtmlAttr(desktopHref)}" type="image/webp" media="(min-width: 641px)" fetchpriority="high" />`
+      );
+    }
+    if (mobileHref) {
+      lines.push(
+        `    <link rel="preload" as="image" href="${escapeHtmlAttr(mobileHref)}" type="image/webp" media="(max-width: 640px)" fetchpriority="high" />`
+      );
+    }
+    heroPreloadBlock = lines.join('\n');
+  }
+  html = html.replace(
+    /<!-- MOJO_HERO_PRELOAD_START -->[\s\S]*?<!-- MOJO_HERO_PRELOAD_END -->/,
+    heroPreloadBlock
+  );
+
   html = html.replace('<div id="root"></div>', `<div id="root">${renderedMarkup}</div>`);
 
   return rewriteHtmlAssetsRelativeToDepth(html, depth);

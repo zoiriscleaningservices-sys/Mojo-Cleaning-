@@ -23,31 +23,31 @@ interface MascotPoseConfig {
 
 export const MASCOT_POSES: Record<MascotPose, MascotPoseConfig> = {
   wave: {
-    webp: '/images/mascot-wave.webp',
+    webp: '/images/mascot-wave-240w.webp',
     png: '/images/mascot-wave.png',
-    width: 568,
-    height: 583,
+    width: 160,
+    height: 164,
     defaultAlt: 'Mojo Cleaning Sparkle Mascot waving hello with a pink microfiber cloth',
   },
   checklist: {
-    webp: '/images/mascot-checklist.webp',
+    webp: '/images/mascot-checklist-240w.webp',
     png: '/images/mascot-checklist.png',
-    width: 566,
-    height: 586,
+    width: 160,
+    height: 166,
     defaultAlt: 'Mojo Cleaning Sparkle Mascot holding the 56-point room checklist clipboard and giving a thumbs-up',
   },
   action: {
-    webp: '/images/mascot-action.webp',
+    webp: '/images/mascot-action-240w.webp',
     png: '/images/mascot-action.png',
-    width: 545,
-    height: 572,
+    width: 160,
+    height: 168,
     defaultAlt: 'Mojo Cleaning Sparkle Mascot stepping into action with a shine spray bottle and microfiber cloth',
   },
   'welcome-open': {
-    webp: '/images/mascot-welcome-open.webp',
+    webp: '/images/mascot-welcome-open-240w.webp',
     png: '/images/mascot-welcome-open.png',
-    width: 625,
-    height: 586,
+    width: 160,
+    height: 150,
     defaultAlt: 'Mojo Cleaning Sparkle Mascot welcoming you with open arms',
   },
 };
@@ -91,6 +91,7 @@ export const MojoMascotFigure: React.FC<MojoMascotFigureProps> = ({
           width={size}
           height={aspectHeight}
           loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
           className="mojo-mascot-img"
         />
       </picture>
@@ -300,6 +301,10 @@ export const MojoScrollMascotCompanion: React.FC<MojoScrollMascotCompanionProps>
 
   return (
     <aside
+      data-mojo-companion="true"
+      data-city={location.city}
+      data-quote-href={quoteHref}
+      data-checklist-href={checklistHref}
       className={`mojo-scroll-companion ${bubbleOpen ? 'is-expanded' : 'is-compact'} ${
         isCheering ? 'is-cheering' : ''
       }`}

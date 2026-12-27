@@ -78,23 +78,31 @@ export const LocationsIndexPage: React.FC = () => {
                     <span>{BUSINESS_INFO.phoneDisplay}</span>
                   </a>
                 </div>
-                {coverageResult ? (
-                  <div
-                    className={`zip-checker-result ${coverageResult.matched ? 'is-covered' : 'is-pending'}`}
-                    role="status"
-                    aria-live="polite"
-                  >
-                    <p>{coverageResult.message}</p>
-                    {coverageResult.locations[0] ? (
-                      <a
-                        href={getLocationHomePath(coverageResult.locations[0].id)}
-                        className="inline-editorial-link"
-                      >
-                        Explore {coverageResult.locations[0].city} Experience →
-                      </a>
-                    ) : null}
-                  </div>
-                ) : null}
+                <div
+                  data-zip-checker-output="true"
+                  className={
+                    coverageResult
+                      ? `zip-checker-result ${coverageResult.matched ? 'is-covered' : 'is-pending'}`
+                      : ''
+                  }
+                  role="status"
+                  aria-live="polite"
+                  hidden={!coverageResult}
+                >
+                  {coverageResult ? (
+                    <>
+                      <p>{coverageResult.message}</p>
+                      {coverageResult.locations[0] ? (
+                        <a
+                          href={getLocationHomePath(coverageResult.locations[0].id)}
+                          className="inline-editorial-link"
+                        >
+                          Explore {coverageResult.locations[0].city} Experience →
+                        </a>
+                      ) : null}
+                    </>
+                  ) : null}
+                </div>
               </div>
 
               <ul className="interior-hero-trust-strip" aria-label="Service-Area Business transparency">
@@ -123,15 +131,44 @@ export const LocationsIndexPage: React.FC = () => {
                   <span className="map-sab-badge">{LOCATIONS_DATA.length} Verified Communities</span>
                 </div>
 
-                <div className="map-iframe-container">
-                  <iframe
-                    src={BUSINESS_INFO.googleMaps.embedUrl}
-                    title="Mojo Cleaning Service Area Map — Huntsville, Madison, Hampton Cove, Owens Cross Roads, and Athens, Alabama"
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="service-area-iframe"
-                    allowFullScreen
-                  />
+                <div
+                  className="map-iframe-container"
+                  data-map-lazy-mount="true"
+                  data-map-src={BUSINESS_INFO.googleMaps.embedUrl}
+                  data-map-title="Mojo Cleaning Service Area Map — Huntsville, Madison, Hampton Cove, Owens Cross Roads, and Athens, Alabama"
+                  style={{
+                    minHeight: '320px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    textAlign: 'center',
+                    padding: '2rem 1.5rem',
+                    gap: '0.85rem',
+                    background: 'var(--cream-50)',
+                  }}
+                >
+                  <p
+                    style={{
+                      fontFamily: 'var(--font-heading)',
+                      fontWeight: 800,
+                      fontSize: '1.05rem',
+                      color: 'var(--burgundy-900)',
+                    }}
+                  >
+                    Interactive North Alabama Coverage Map
+                  </p>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--ink-body)', maxWidth: '38ch' }}>
+                    Huntsville • Madison • Hampton Cove • Owens Cross Roads • Athens • Harvest •
+                    Hazel Green • Meridianville • Decatur &amp; Surrounding Towns
+                  </p>
+                  <button
+                    type="button"
+                    data-load-map-btn="true"
+                    className="btn btn-primary btn-sm"
+                  >
+                    <span>Load Interactive Map</span>
+                  </button>
                 </div>
 
                 <div className="map-card-footer">
@@ -185,20 +222,17 @@ export const LocationsIndexPage: React.FC = () => {
                   <div className="location-card-media-wrap">
                     <a href={homeHref} tabIndex={-1} aria-hidden="true">
                       <picture>
-                        {loc.heroImage.webpMobile ? (
-                          <source
-                            media="(max-width: 640px)"
-                            srcSet={withSiteBasePath(loc.heroImage.webpMobile)}
-                            type="image/webp"
-                          />
-                        ) : null}
-                        <source srcSet={withSiteBasePath(loc.heroImage.webp)} type="image/webp" />
+                        <source
+                          srcSet={withSiteBasePath(loc.heroImage.webpMobile || loc.heroImage.webp)}
+                          type="image/webp"
+                        />
                         <img
                           src={withSiteBasePath(loc.heroImage.src)}
                           alt={loc.heroImage.alt}
-                          width={loc.heroImage.width}
-                          height={loc.heroImage.height}
+                          width={640}
+                          height={853}
                           loading="lazy"
+                          decoding="async"
                           className="location-card-photo"
                         />
                       </picture>
@@ -245,12 +279,17 @@ export const LocationsIndexPage: React.FC = () => {
                           <a
                             key={svc.id}
                             href={getLocationServiceDetailPath(loc.id, svc.slug)}
+                            aria-label={`${svc.shortName} in ${loc.city}`}
                             className="discovery-location-chip"
                           >
                             <span>{svc.shortName}</span>
                           </a>
                         ))}
-                        <a href={servicesHref} className="discovery-location-chip">
+                        <a
+                          href={servicesHref}
+                          aria-label={`View all 13 services in ${loc.city}`}
+                          className="discovery-location-chip"
+                        >
                           <span>All 13 Services →</span>
                         </a>
                       </div>

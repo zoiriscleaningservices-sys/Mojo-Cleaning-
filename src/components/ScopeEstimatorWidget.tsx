@@ -131,6 +131,8 @@ export const ScopeEstimatorWidget: React.FC<ScopeEstimatorWidgetProps> = ({
   return (
     <section
       id="estimate-calculator"
+      data-scope-estimator="true"
+      data-location-slug={location.slug}
       className="editorial-section scope-estimator-section"
       aria-labelledby="scope-estimator-heading"
     >
@@ -160,6 +162,7 @@ export const ScopeEstimatorWidget: React.FC<ScopeEstimatorWidgetProps> = ({
                   <button
                     key={item.id}
                     type="button"
+                    data-est-size={item.id}
                     className={`estimator-option-btn ${sizeId === item.id ? 'is-selected' : ''}`}
                     aria-pressed={sizeId === item.id}
                     onClick={() => setSizeId(item.id)}
@@ -178,6 +181,7 @@ export const ScopeEstimatorWidget: React.FC<ScopeEstimatorWidgetProps> = ({
                   <button
                     key={item.id}
                     type="button"
+                    data-est-tier={item.id}
                     className={`estimator-option-btn ${tierId === item.id ? 'is-selected' : ''}`}
                     aria-pressed={tierId === item.id}
                     onClick={() => setTierId(item.id)}
@@ -196,6 +200,7 @@ export const ScopeEstimatorWidget: React.FC<ScopeEstimatorWidgetProps> = ({
                   <button
                     key={item.id}
                     type="button"
+                    data-est-freq={item.id}
                     className={`estimator-freq-pill ${freqId === item.id ? 'is-selected' : ''}`}
                     aria-pressed={freqId === item.id}
                     onClick={() => setFreqId(item.id)}
@@ -213,33 +218,33 @@ export const ScopeEstimatorWidget: React.FC<ScopeEstimatorWidgetProps> = ({
               <span>Recommended {areaLabel} Scope</span>
             </div>
 
-            <h3 className="estimator-summary-title">{estimate.tier.label}</h3>
-            <p className="estimator-summary-desc">{estimate.tier.summary}</p>
+            <h3 className="estimator-summary-title" data-est-out="title">{estimate.tier.label}</h3>
+            <p className="estimator-summary-desc" data-est-out="desc">{estimate.tier.summary}</p>
 
             <dl className="estimator-summary-metrics">
               <div>
                 <dt>Checklist Standard</dt>
-                <dd>{estimate.tier.checkpoints}</dd>
+                <dd data-est-out="checkpoints">{estimate.tier.checkpoints}</dd>
               </div>
               <div>
                 <dt>Estimated Crew &amp; Time</dt>
-                <dd>
+                <dd data-est-out="crew">
                   {estimate.crewLabel} • ~{estimate.minHours}–{estimate.maxHours} hrs
                 </dd>
               </div>
               <div>
                 <dt>Home Profile</dt>
-                <dd>{estimate.size.label}</dd>
+                <dd data-est-out="size">{estimate.size.label}</dd>
               </div>
               <div>
                 <dt>Cadence</dt>
-                <dd>
+                <dd data-est-out="freq">
                   {estimate.freq.label} ({estimate.freq.note})
                 </dd>
               </div>
             </dl>
 
-            <ul className="estimator-summary-list">
+            <ul className="estimator-summary-list" data-est-out="highlights">
               {estimate.tier.highlights.map((hl) => (
                 <li key={hl}>
                   <CheckCircleIcon size={15} className="text-coral" />
@@ -263,7 +268,7 @@ export const ScopeEstimatorWidget: React.FC<ScopeEstimatorWidgetProps> = ({
                 <ArrowRightIcon size={16} />
               </a>
               <div className="estimator-summary-secondary-links">
-                <a href={detailHref} className="inline-editorial-link">
+                <a href={detailHref} data-est-out="detail-link" className="inline-editorial-link">
                   View full service scope →
                 </a>
                 <a href={checklistHref} className="inline-editorial-link">

@@ -371,20 +371,17 @@ export const AvailableServicesCatalog: React.FC<AvailableServicesCatalogProps> =
                 aria-hidden="true"
               >
                 <picture>
-                  {service.image.webpMobile ? (
-                    <source
-                      media="(max-width: 640px)"
-                      srcSet={withSiteBasePath(service.image.webpMobile)}
-                      type="image/webp"
-                    />
-                  ) : null}
-                  <source srcSet={withSiteBasePath(service.image.webp)} type="image/webp" />
+                  <source
+                    srcSet={withSiteBasePath(service.image.webpMobile || service.image.webp)}
+                    type="image/webp"
+                  />
                   <img
                     src={withSiteBasePath(service.image.src)}
                     alt={`${service.name} in ${location.name} — ${service.image.alt}`}
-                    width={960}
-                    height={640}
+                    width={640}
+                    height={853}
                     loading="lazy"
+                    decoding="async"
                     className="modern-service-img"
                     style={{ objectPosition: service.image.objectPosition }}
                   />
@@ -419,12 +416,17 @@ export const AvailableServicesCatalog: React.FC<AvailableServicesCatalogProps> =
                 </ul>
 
                 <div className="modern-service-footer">
-                  <a href={serviceDetailHref} className="btn btn-primary btn-sm">
+                  <a
+                    href={serviceDetailHref}
+                    aria-label={`View details for ${service.name} in ${location.city}`}
+                    className="btn btn-primary btn-sm"
+                  >
                     <span>View Details</span>
                     <ArrowRightIcon size={14} />
                   </a>
                   <a
                     href={serviceQuoteHref}
+                    aria-label={`Request quote for ${service.name} in ${location.city}`}
                     className="btn btn-outline-dark btn-sm"
                     onClick={() =>
                       onSelectServiceId?.(mapServiceIdToLegacyId(service.linkedServiceId))

@@ -40,7 +40,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ activeLocationId }) => {
               aria-label="Mojo Cleaning — Return to North Alabama Homepage"
             >
               <picture>
-                <source srcSet={withSiteBasePath('/images/mojo-logo.webp')} type="image/webp" />
+                <source srcSet={withSiteBasePath('/images/mojo-logo-300w.webp')} type="image/webp" />
                 <img
                   src={withSiteBasePath('/mojo-logo.png')}
                   alt="Mojo Cleaning"
@@ -48,6 +48,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ activeLocationId }) => {
                   height={72}
                   className="footer-logo-img"
                   loading="lazy"
+                  decoding="async"
                 />
               </picture>
             </a>

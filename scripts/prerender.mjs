@@ -191,6 +191,22 @@ ${entries}
 `;
 }
 
+function copyFileWithRetry(src, dest, retries = 6) {
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      fs.writeFileSync(dest, fs.readFileSync(src));
+      return;
+    } catch (err) {
+      if (attempt === retries) throw err;
+      const waitUntil = Date.now() + 120 * (attempt + 1);
+      while (Date.now() < waitUntil) {
+        // brief backoff for Windows OneDrive file handle release
+      }
+    }
+  }
+}
+
 function copyRecursiveSync(src, dest) {
   const stat = fs.statSync(src);
   if (stat.isDirectory()) {
@@ -199,8 +215,7 @@ function copyRecursiveSync(src, dest) {
       copyRecursiveSync(path.join(src, entry), path.join(dest, entry));
     }
   } else {
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.copyFileSync(src, dest);
+    copyFileWithRetry(src, dest);
   }
 }
 

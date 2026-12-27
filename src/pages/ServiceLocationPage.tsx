@@ -308,6 +308,7 @@ export const ServiceLocationPage: React.FC<ServiceLocationPageProps> = ({
               id="direct-answer"
               className="local-guidance-callout"
               style={{ marginBottom: '1.5rem' }}
+              role="region"
               aria-label={`Summary of what is included in ${service.name}`}
             >
               <h3>Scope Overview ({service.checklistPointsLabel})</h3>

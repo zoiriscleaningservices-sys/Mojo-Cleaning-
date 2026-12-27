@@ -303,12 +303,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                               </th>
                               <td className="cell-tier">
                                 {item.standard ? (
-                                  <span
-                                    className="tier-included"
-                                    aria-label="Included in Standard Clean"
-                                  >
+                                  <span className="tier-included">
                                     <CheckCircleIcon size={16} />
-                                    <span className="sr-only">Included</span>
+                                    <span className="sr-only">Included in Standard Clean</span>
                                   </span>
                                 ) : (
                                   <span className="tier-optional">—</span>
@@ -316,12 +313,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                               </td>
                               <td className="cell-tier is-highlighted">
                                 {item.deep ? (
-                                  <span
-                                    className="tier-included"
-                                    aria-label="Included in Deep Clean"
-                                  >
+                                  <span className="tier-included">
                                     <CheckCircleIcon size={16} />
-                                    <span className="sr-only">Included</span>
+                                    <span className="sr-only">Included in Deep Clean</span>
                                   </span>
                                 ) : (
                                   <span className="tier-optional">Add-on</span>
@@ -329,12 +323,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                               </td>
                               <td className="cell-tier">
                                 {item.moveInOut ? (
-                                  <span
-                                    className="tier-included"
-                                    aria-label="Included in Move-In/Out Clean"
-                                  >
+                                  <span className="tier-included">
                                     <CheckCircleIcon size={16} />
-                                    <span className="sr-only">Included</span>
+                                    <span className="sr-only">Included in Move-In/Out Clean</span>
                                   </span>
                                 ) : (
                                   <span className="tier-optional">—</span>
@@ -547,7 +538,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             {VERIFIED_REVIEWS.map((review) => (
               <article key={review.id} className="review-card">
                 <div className="review-card-top">
-                  <div className="review-stars" aria-label="5 out of 5 stars">
+                  <div className="review-stars" role="img" aria-label="5 out of 5 stars">
                     {[0, 1, 2, 3, 4].map((idx) => (
                       <StarIcon key={idx} size={15} className="review-star-svg" />
                     ))}

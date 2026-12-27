@@ -128,7 +128,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ location }) => {
           <div className="reviews-grid">
             {VERIFIED_REVIEWS.map((review) => (
               <article key={review.id} className="review-card">
-                <div className="review-stars" aria-label="Verified client feedback">
+                <div className="review-stars" role="img" aria-label="Verified client feedback">
                   {[...Array(5)].map((_, idx) => (
                     <StarIcon key={idx} size={16} className="text-coral" />
                   ))}

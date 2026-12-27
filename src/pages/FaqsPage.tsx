@@ -360,7 +360,7 @@ export const FaqsPage: React.FC<FaqsPageProps> = ({ location }) => {
                   <span>Open 56-Point Checklist</span>
                   <ArrowRightIcon size={15} />
                 </a>
-                <a href="/guides/" className="btn btn-coral">
+                <a href="/guides/" className="btn btn-primary">
                   <span>All Homeowner Guides</span>
                   <ArrowRightIcon size={15} />
                 </a>

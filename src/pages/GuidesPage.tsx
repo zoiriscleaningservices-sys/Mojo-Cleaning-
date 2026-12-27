@@ -70,7 +70,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({ activeLocation }) 
               <div className="page-hero-actions">
                 <a
                   href={getLocationQuotePath(activeLocation.id)}
-                  className="btn btn-coral btn-lg"
+                  className="btn btn-primary btn-lg"
                 >
                   <span>Request a Custom Quote</span>
                   <ArrowRightIcon size={18} />
@@ -85,7 +85,7 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({ activeLocation }) 
             </div>
 
             <aside className="page-hero-card">
-              <h3>What You’ll Find in Our Guides</h3>
+              <h2>What You’ll Find in Our Guides</h2>
               <ul className="hero-card-list">
                 <li>
                   <CheckCircleIcon className="text-coral" size={18} />
@@ -299,7 +299,7 @@ export const GuideArticlePage: React.FC<GuideArticlePageProps> = ({
                 <div className="page-hero-actions">
                   <a
                     href={getLocationQuotePath(activeLocation.id)}
-                    className="btn btn-coral btn-lg"
+                    className="btn btn-primary btn-lg"
                   >
                     <span>Request Your Custom Quote</span>
                     <ArrowRightIcon size={18} />
@@ -312,7 +312,7 @@ export const GuideArticlePage: React.FC<GuideArticlePageProps> = ({
               </div>
 
               <aside className="page-hero-card">
-                <h3>Key Takeaways at a Glance</h3>
+                <h2>Key Takeaways at a Glance</h2>
                 <ul className="hero-card-list">
                   {guide.keyTakeaways.map((point) => (
                     <li key={point}>

@@ -92,7 +92,7 @@ export const ResidentialServicesSuite: React.FC<ResidentialServicesSuiteProps> =
             </p>
           </div>
 
-          <div className="modern-property-pills-row" aria-label="Residential property types served">
+          <div className="modern-property-pills-row" role="group" aria-label="Residential property types served">
             {RESIDENTIAL_PROPERTY_TYPES.map((propType) => (
               <span key={propType} className="modern-property-pill">
                 <ShieldCheckIcon size={14} className="text-coral" />

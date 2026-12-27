@@ -27,7 +27,7 @@ function escapeHtmlAttr(str) {
 function rewriteHtmlAssetsRelativeToDepth(html, depth) {
   const prefix = depth <= 0 ? './' : '../'.repeat(depth);
   return html.replace(
-    /\b(href|src|srcset)="\/(assets\/|images\/|favicon|apple-touch-icon|mojo-logo\.png)/gi,
+    /\b(href|src|srcset)="\/(assets\/|images\/|fonts\/|favicon|apple-touch-icon|mojo-logo\.png)/gi,
     (_, attr, rest) => `${attr}="${prefix}${rest}`
   );
 }
@@ -374,6 +374,7 @@ async function runPrerender() {
   const rootStaticDirsToClean = [
     'assets',
     'images',
+    'fonts',
     'huntsville-al',
     'madison-al',
     'hampton-cove-al',
